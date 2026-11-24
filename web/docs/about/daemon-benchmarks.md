@@ -1,6 +1,6 @@
 ---
 title: Daemon Benchmarks
-description: 'Benchmarks of the Calagopus daemon against Pterodactyl and Pelican Wings: archive compression, file operations, directory listings, SFTP transfers, throughput, latency, and CPU cost.'
+description: 'Calagopus Wings benchmarked against Pterodactyl and Pelican Wings on archives, file operations, SFTP transfers, request throughput, latency and CPU cost.'
 ---
 
 <script setup>
@@ -140,7 +140,9 @@ const gaps = daemonScenarios
 
 # Daemon benchmarks
 
-Performance results for the Calagopus daemon, measured against Pterodactyl Wings and Pelican Wings on identical hardware. The daemon is the node agent that runs game servers: it serves the file manager and SFTP, streams archives, and reports system state. These numbers measure the daemon's own work, not how the game servers it manages perform; the daemon affects those servers only through the CPU and memory it takes from the same node.
+Performance results for the Calagopus daemon, measured against Pterodactyl Wings and Pelican Wings on identical hardware. The daemon is the node agent that runs game servers: it serves the file manager and SFTP, streams archives, and reports system state.
+
+These numbers measure the daemon's own work, not how the game servers it manages perform. The daemon affects those servers only through the CPU and memory it takes from the same node.
 
 For the web panel and its API, see [panel benchmarks](./benchmarks.md).
 
@@ -170,7 +172,7 @@ For the web panel and its API, see [panel benchmarks](./benchmarks.md).
     <SegmentedControl v-model="archiveStat" :data="[{ value: 'median', label: 'wall clock' }, { value: 'rate', label: 'throughput' }]" size="xs" aria-label="Archive statistic" />
     <SegmentedControl v-model="selectedArchive" :data="archiveScenarios.map((s) => s.name)" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">{{ archiveStat === 'median' ? '↓ Lower is better - median wall clock for one run.' : '↑ Higher is better - bytes processed per second.' }}</p>
+  <p class="chart-sub">{{ archiveStat === 'median' ? '↓ Lower is better: median wall clock for one run.' : '↑ Higher is better: bytes processed per second.' }}</p>
   <template v-for="s in archiveCharts" :key="`arc-${s.name}`">
     <BenchChart :option="s.median" :height="chartHeight" :active="s.name === selectedArchive && archiveStat === 'median'" />
     <BenchChart :option="s.rate" :height="chartHeight" :active="s.name === selectedArchive && archiveStat === 'rate'" />
@@ -215,7 +217,7 @@ Mostly the deflate implementation: Calagopus uses zlib-ng and splits the work ac
 
 <Card class="chart-card">
   <div class="chart-cap"><span>Resting (idle)</span></div>
-  <p class="chart-sub">↓ Lower is better - footprint with no traffic, sampled before the run.</p>
+  <p class="chart-sub">↓ Lower is better: footprint with no traffic, sampled before the run.</p>
   <BenchChart :option="idleMem" :height="chartHeight" />
 </Card>
 
@@ -224,7 +226,7 @@ Mostly the deflate implementation: Calagopus uses zlib-ng and splits the work ac
     <span>Peak while serving</span>
     <SegmentedControl v-model="selectedLoad" :data="loadScenarios.map((s) => s.name)" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↓ Lower is better - peak footprint while serving this scenario.</p>
+  <p class="chart-sub">↓ Lower is better: peak footprint while serving this scenario.</p>
   <BenchChart v-for="s in loadCharts" :key="`mem-${s.name}`" :option="s.peakMem" :height="chartHeight" :active="s.name === selectedLoad" />
 </Card>
 
@@ -241,7 +243,7 @@ The daemon competes with your game servers for the same CPU. A game server that 
     <span>Requests per second</span>
     <SegmentedControl v-model="selectedLoad" :data="loadScenarios.map((s) => s.name)" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↑ Higher is better - more requests served per second.</p>
+  <p class="chart-sub">↑ Higher is better: more requests served per second.</p>
   <BenchChart v-for="s in loadCharts" :key="`rps-${s.name}`" :option="s.rps" :height="chartHeight" :active="s.name === selectedLoad" />
 </Card>
 
@@ -252,7 +254,7 @@ The daemon competes with your game servers for the same CPU. A game server that 
     <span>Mean response time</span>
     <SegmentedControl v-model="selectedLoad" :data="loadScenarios.map((s) => s.name)" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↓ Lower is better - faster average response.</p>
+  <p class="chart-sub">↓ Lower is better: faster average response.</p>
   <BenchChart v-for="s in loadCharts" :key="`lat-${s.name}`" :option="s.latMean" :height="chartHeight" :active="s.name === selectedLoad" />
 </Card>
 
@@ -263,7 +265,7 @@ The daemon competes with your game servers for the same CPU. A game server that 
     <span>CPU time per response</span>
     <SegmentedControl v-model="selectedLoad" :data="loadScenarios.map((s) => s.name)" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↓ Lower is better - less CPU burned per response, with the idle floor removed.</p>
+  <p class="chart-sub">↓ Lower is better: less CPU burned per response, with the idle floor removed.</p>
   <BenchChart v-for="s in loadCharts" :key="`cpu-${s.name}`" :option="s.cpuCost" :height="chartHeight" :active="s.name === selectedLoad" />
 </Card>
 

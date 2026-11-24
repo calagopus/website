@@ -5,7 +5,7 @@ description: Install and configure a MongoDB server as a Calagopus database host
 
 # MongoDB
 
-This guide explains how to install and configure a **MongoDB** database server to use as a database host in the Calagopus Panel. Once set up, your users will be able to create MongoDB databases for their game servers directly from the panel.
+Set up a MongoDB server as a database host in the Calagopus Panel, so your users can create MongoDB databases for their game servers directly from the panel.
 
 ::: info
 The panel connects using a connection string and a privileged account to provision databases and users on demand. Each game server then receives its own isolated credentials.
@@ -207,7 +207,7 @@ mongosh --username calagopus --password --authenticationDatabase admin
 
 ## Adding the Host to the Panel
 
-The panel uses a **connection string** to connect to MongoDB.
+The panel connects to MongoDB with a connection string.
 
 1. Go to **Admin → Database Hosts → Create**.
 2. Select **MongoDB** as the database type.

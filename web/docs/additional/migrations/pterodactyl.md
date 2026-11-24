@@ -1,13 +1,15 @@
 ---
 title: Migrating from Pterodactyl
-description: Migrate from Pterodactyl to Calagopus. The built-in importer copies users, servers, nodes, and eggs from your Pterodactyl database to a fresh Calagopus instance.
+description: 'Migrate from Pterodactyl to Calagopus with the built-in importer, which copies users, servers, nodes and eggs into a fresh install.'
 ---
 
 # Migrating from Pterodactyl
 
-Calagopus includes an importer that reads a Pterodactyl database and writes equivalent records into a fresh Calagopus database. The import plan includes users, servers, nodes, and eggs. Review any repaired or skipped records before writing it; users whose accounts import successfully can sign in with their existing credentials.
+Calagopus includes an importer that reads a Pterodactyl database and writes equivalent records into a fresh Calagopus database. The import plan includes users, servers, nodes, and eggs; review any repaired or skipped records before writing it.
 
-API keys and active login sessions do not migrate. Users need to sign in again. Generate new API keys and update your integrations: the Calagopus API differs from Pterodactyl's, so existing API scripts also need changes.
+Users whose accounts import successfully can sign in with their existing credentials. Active login sessions do not migrate, so everyone needs to sign in again.
+
+API keys do not migrate either. Generate new ones and update your integrations: the Calagopus API differs from Pterodactyl's, so existing API scripts also need changes.
 
 This guide covers the panel database migration only. Your nodes already run Pterodactyl Wings, so they don't need a fresh install: follow [Migrating Wings Nodes](./wings.md) on each one once the panel is done.
 

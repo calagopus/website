@@ -6,7 +6,9 @@ description: License information for every Calagopus repository, including the n
 # Licenses
 
 Calagopus is open source, and most repositories are licensed under the **MIT
-License**. The copyright holder varies between repositories (`Calagopus`,
+License**.
+
+The copyright holder varies between repositories (`Calagopus`,
 `Calagopus, 0x7d8`, and in one case an outside contributor), and a handful of
 repositories are not MIT at all. The tables below are authoritative; when in
 doubt, read the `LICENSE` file in the repository itself.

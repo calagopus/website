@@ -23,7 +23,7 @@ The `ExtensionRouteBuilder` has seven routers, each mounted at a different base 
 | `add_remote_api_router`        | `/api/remote`                  | Node token                         | Endpoints called by Wings nodes                                   |
 | `add_remote_server_api_router` | `/api/remote/servers/{server}` | Node token + server scope          | Endpoints called by Wings about a specific server                 |
 
-The important thing to understand is that **authentication and permission middleware is already applied by the parent router** for every method except `add_global_router` and `add_auth_api_router`. You don't write auth code; you only check specific permissions inside your handler (see below). The admin middleware only lets through admin accounts and roles holding at least one admin permission (anyone else gets a 401), and the client-server middleware also answers 409 while the server is installing, transferring or suspended, for every path except the server's own GET, its websocket, install cancellation and backup unlock; admins stay exempt from the suspended case. Your server routes inherit that gate.
+For every method except `add_global_router` and `add_auth_api_router`, the parent router already applies authentication and permission middleware. You don't write auth code; you only check specific permissions inside your handler (see below). The admin middleware only lets through admin accounts and roles holding at least one admin permission (anyone else gets a 401), and the client-server middleware also answers 409 while the server is installing, transferring or suspended, for every path except the server's own GET, its websocket, install cancellation and backup unlock; admins stay exempt from the suspended case. Your server routes inherit that gate.
 
 All seven methods return `Self`, so you can chain as many as you like. Calling the same method twice is additive: the second call receives the router you built in the first, so you can split registration across files if your extension grows.
 
@@ -71,7 +71,7 @@ Each builder method takes a closure that receives an `OpenApiRouter<State>` and 
 
 ## The File-System Convention
 
-Nothing forces a file layout, and you could put every route in `lib.rs`. The convention below matches how the core Panel is laid out and keeps larger extensions easy to navigate: **your file tree mirrors your URL tree**. For an example extension that registers routes at `/api/client/servers/{server}/my-feature/...` and `/api/admin/extensions/dev.yourname.test/...`, the backend would look like this:
+Nothing forces a file layout, and you could put every route in `lib.rs`. The convention below matches how the core Panel is laid out and keeps larger extensions easy to navigate: your file tree mirrors your URL tree. For an example extension that registers routes at `/api/client/servers/{server}/my-feature/...` and `/api/admin/extensions/dev.yourname.test/...`, the backend would look like this:
 
 ```bash
 backend/src/
@@ -97,7 +97,7 @@ The rules:
 
 - Each directory has a `mod.rs` that nests its children.
 - Leaf files contain the actual handlers for that URL segment.
-- **A filename or folder wrapped in underscores like `_item_`** marks a path parameter. It still has to be wired up as `{item}` in the parent's `.nest(...)` call; the underscores only show at a glance which files are parameterized.
+- A filename or folder wrapped in underscores like `_item_` marks a path parameter. It still has to be wired up as `{item}` in the parent's `.nest(...)` call; the underscores only show at a glance which files are parameterized.
 - A `mod.rs` can also have its own handlers, not just nests. For example, `items/mod.rs` responds to `GET /items` _and_ nests `/{item}`, with no separate `index.rs`.
 
 ::: info
@@ -403,7 +403,7 @@ All three work the same way: extract one in your handler and call `.log(event_na
 
 Every pattern above uses `OpenApiRouter` + `routes!(...)`, which automatically generates OpenAPI documentation. Sometimes you don't want that, for example for a public callback URL that shouldn't appear in the API reference, or an internal endpoint only your frontend calls.
 
-To opt a route out of OpenAPI docs, register it with **plain axum routing** instead of `routes!`:
+To opt a route out of OpenAPI docs, register it with plain axum routing instead of `routes!`:
 
 ```rs
 .add_global_router(|routes| {

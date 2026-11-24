@@ -8,7 +8,7 @@ description: Install Calagopus on umbrelOS from the Calagopus Community App Stor
 Calagopus is available for [umbrelOS](https://umbrel.com/umbrelos) through the [Calagopus Community App Store](https://github.com/calagopus/umbrel-community-store). Each app bundles its own PostgreSQL and Valkey containers, and umbrelOS generates the encryption key for you, so there is nothing to configure before installing.
 
 ::: info Running game servers on a home server
-Wings will run fine on umbrelOS, but game servers are CPU- and RAM-intensive workloads that compete with your other Umbrel apps. This is well-suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
+Wings will run fine on umbrelOS, but game servers are CPU- and RAM-intensive workloads that compete with your other Umbrel apps. This is well suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
 :::
 
 ## 1. Add the Community App Store

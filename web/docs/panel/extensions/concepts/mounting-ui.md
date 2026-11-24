@@ -5,9 +5,7 @@ description: Render your extension React components inside the Panel pages.
 
 # Mounting UI
 
-This page covers how your extension gets React components onto pages in the Panel.
-
-Two things do the work:
+Your extension gets React components onto Panel pages through two things:
 
 1. **The `Extension` class** you export from `src/index.ts`, which declares a couple of default mount points (the admin extension card, the admin extension configuration page).
 2. **The `ExtensionRegistry`**, accessed via `ctx.extensionRegistry` inside your `initialize()` method, which lets you push components into existing Panel pages and add entirely new routes to the sidebar.
@@ -189,7 +187,7 @@ public initialize(ctx: ExtensionContext): void {
 
 ### Route Definition Fields
 
-The definition types form a small hierarchy, each level adding fields. These are the fields you'll actually fill in:
+The definition types form a small hierarchy, each level adding fields. These are the fields you'll fill in:
 
 **Always (`GlobalRouteDefinition` and everything that extends it):**
 
@@ -199,7 +197,7 @@ The definition types form a small hierarchy, each level adding fields. These are
 - **`filter?: () => boolean`**: called at render time; if it returns `false` the route is skipped as though it wasn't registered. Useful for feature flags ("only show this route if the extension's setting is enabled") or environment checks. The route tree re-evaluates it on every render, but the sidebar lists are memoised and only re-run it when the route list, the admin's route order or the language changes, so keep it cheap and don't expect a flag that flips at runtime to move the sidebar entry straight away.
 
 ::: warning
-`filter` is not for egg route filtering, The Panel already has such system built-in via Egg Configurations. Use `filter` for extension-specific conditions only.
+`filter` is not for filtering routes by egg. The Panel already has a built-in system for that: Egg Configurations. Use `filter` for extension-specific conditions only.
 :::
 
 **Additionally for named routes (`RouteDefinition`: account, admin, server):**
@@ -270,7 +268,7 @@ These containers have a `registry` prop. **Extensions don't need it**; the Panel
 
 ### Ordering Routes
 
-Admins can reorder the account sidebar (from the admin user settings) and the server sidebar (per egg configuration). **That order is the source of truth.** If an admin has set a custom order, that wins. The admin sidebar has no custom order: it follows the static category order, then registration order within a category. You usually don't need to think about where your route lands; admins can move it.
+Admins can reorder the account sidebar (from the admin user settings) and the server sidebar (per egg configuration). If an admin has set a custom order, that order wins. The admin sidebar has no custom order: it follows the static category order, then registration order within a category. You usually don't need to think about where your route lands; admins can move it.
 
 To influence the default order (before an admin customizes it), use an interceptor, described in the next section.
 
@@ -333,8 +331,8 @@ This is standard Zustand; the [Zustand docs](https://zustand.docs.pmnd.rs/) are 
 
 ## The Rest of the Registry
 
-This page covered the two patterns most extensions use: slotting components into existing pages and adding new routes. The `ExtensionRegistry` can do much more; the typedocs are the full reference:
+Slotting components into existing pages and adding new routes are the two patterns most extensions use. The `ExtensionRegistry` can do much more; the typedocs are the full reference:
 
 **[ExtensionRegistry typedocs](https://typedocs.calagopus.com/classes/extensions_shared_src_registries.ExtensionRegistry)**
 
-Start there when you need something beyond what's shown on this page. Most slot points and registries follow the same `enter*()` / `add*()` shape as the two patterns above, so once you've used one, the rest are mostly discoverable.
+Most slot points and registries follow the same `enter*()` / `add*()` shape as the two patterns above, so once you've used one, the rest are mostly discoverable.

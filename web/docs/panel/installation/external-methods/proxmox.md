@@ -1,6 +1,6 @@
 ---
 title: Proxmox VE Panel Installation
-description: How to install Calagopus on Proxmox VE using the community-scripts helper script. Creates a Debian LXC container running the All-in-One binary, bundling the Panel and Wings, with PostgreSQL and Valkey installed natively.
+description: 'Install Calagopus on Proxmox VE with the community-scripts helper, which creates a Debian LXC running the All-in-One binary with PostgreSQL and Valkey.'
 ---
 
 # Proxmox VE Panel Installation
@@ -12,7 +12,7 @@ The script installs Calagopus as a native binary, the same way as the [Binary In
 :::
 
 ::: info Running game servers on a homelab host
-Wings will run fine in this setup, but game servers are CPU- and RAM-intensive workloads that compete with your other guests on the Proxmox host. This is well-suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
+Wings will run fine in this setup, but game servers are CPU- and RAM-intensive workloads that compete with your other guests on the Proxmox host. This is well suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
 :::
 
 ## What gets installed

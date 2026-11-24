@@ -1,6 +1,6 @@
 ---
 title: Docker Panel Installation
-description: Step-by-step guide to installing the Calagopus Panel with Docker. Covers the All-in-One image for single-node setups and standalone images for multi-node deployments.
+description: 'Install the Calagopus Panel with Docker Compose, using the All-in-One image for a single node or the standalone images for several nodes.'
 ---
 
 # Docker Panel Installation
@@ -11,7 +11,7 @@ Those requirements cover the Panel itself. For an AIO host, also leave room for 
 
 ## Which image should I use?
 
-If you only plan to run a **single node** (Panel + Wings on the same host), use the **All-in-One (AIO)** image. It ships the Panel and Wings together in one container, which makes the setup noticeably simpler: one compose file, one service to start, no separate node to register, no additional Wings reverse proxy configuration. **This is the recommended path for most users.**
+If you only plan to run a **single node** (Panel + Wings on the same host), use the **All-in-One (AIO)** image. It ships the Panel and Wings together in one container, which makes the setup noticeably simpler: one compose file, one service to start, no separate node to register, no additional Wings reverse proxy configuration. This is the recommended path for most users.
 
 If you plan to run **multiple nodes**, or want to keep the Panel and Wings on separate hosts, use one of the standalone Panel images (`:latest` or `:heavy`) and install Wings separately following the [Wings Docker Installation](../../wings/installation/docker.md) guide.
 
@@ -129,7 +129,7 @@ To use a different tag than what your chosen compose file ships with (for exampl
 For the other settings, review the environment variables on the `web` service. See the [Environment Configuration documentation](../environment.md) for details on each variable.
 
 ::: warning Switching between the AIO and Heavy AIO tracks needs more than the tag
-`:heavy-aio` also needs four extra volume mounts for the build artifacts it produces. Without them the container refuses to start and tells you which path is missing. If you started on the Basic AIO compose and later want extensions, don't just retag - follow [Switching to the Heavy Image](../extensions/switching-to-the-heavy-image.md), which lists the mounts to add.
+`:heavy-aio` also needs four extra volume mounts for the build artifacts it produces. Without them the container refuses to start and tells you which path is missing. If you started on the Basic AIO compose and later want extensions, changing the tag isn't enough. Follow [Switching to the Heavy Image](../extensions/switching-to-the-heavy-image.md), which lists the mounts to add.
 :::
 
 ## Option B: Standalone Panel (multi-node or split-host setups)

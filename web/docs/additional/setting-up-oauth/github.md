@@ -5,8 +5,6 @@ description: Set up GitHub OAuth login for your Calagopus Panel, from registerin
 
 # GitHub OAuth Setup
 
-This guide walks through setting up GitHub OAuth for your Calagopus Panel.
-
 ### Prerequisites
 
 To set up GitHub OAuth, you need:

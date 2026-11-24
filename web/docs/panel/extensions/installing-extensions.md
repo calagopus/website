@@ -5,7 +5,7 @@ description: Install a .c7s.zip extension into your Calagopus Panel.
 
 # Installing Extensions
 
-Extensions ship as `.c7s.zip` files, a single archive containing both backend and frontend code. This page covers installing one.
+Extensions ship as `.c7s.zip` files, a single archive containing both backend and frontend code.
 
 ::: warning Requires the `:heavy` image or a development environment
 Installing extensions requires the Panel to compile new code (yours, plus whatever the extension brings) at install time. The regular `:latest` and `:nightly` Docker images don't include the toolchain for that. You need either:

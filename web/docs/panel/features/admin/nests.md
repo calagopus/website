@@ -110,7 +110,7 @@ The script that runs when a server using this egg is installed or reinstalled. *
 
 #### Reporting Progress
 
-Wings gives the install container an `INSTALL_PROGRESS_FILE` environment variable pointing at a file inside the container. Write a line to that file and the server's installing banner turns into a progress bar with a label, instead of an indefinite "installing" message. Wings re-reads the file every 500 ms and uses the **last non-empty line**, so appending as you go is fine.
+Wings gives the install container an `INSTALL_PROGRESS_FILE` environment variable pointing at a file inside the container. Write a line to that file and the server's installing banner turns into a progress bar with a label, instead of an indefinite "installing" message. Wings re-reads the file every 500 ms and uses the last non-empty line, so appending as you go is fine.
 
 Each line is a progress value, optionally followed by a space and a label:
 
@@ -120,7 +120,7 @@ echo "42 Downloading" > "$INSTALL_PROGRESS_FILE"        # 42%, labeled
 echo "512/2048 Downloading" > "$INSTALL_PROGRESS_FILE"  # explicit total
 ```
 
-With no `/`, the total is assumed to be 100, so the number is a percentage. Two things to watch out for. A trailing `%` makes the line **invalid**, and it is dropped without an error. When the total is anything other than 100, the panel renders the pair as a byte count, so `512/2048` shows as bytes: right for a download, misleading for anything else. Only the last 4096 bytes of the file are read, and labels are capped at 255 characters.
+With no `/`, the total is assumed to be 100, so the number is a percentage. A trailing `%` makes the line invalid, and it is dropped without an error. When the total is anything other than 100, the panel renders the pair as a byte count, so `512/2048` shows as bytes: right for a download, misleading for anything else. Only the last 4096 bytes of the file are read, and labels are capped at 255 characters.
 
 There is a matching `INSTALL_STATUS_FILE` for the final status of the install.
 

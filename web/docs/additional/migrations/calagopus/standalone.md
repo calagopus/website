@@ -5,7 +5,7 @@ description: Move an existing Calagopus Docker Compose installation to a standal
 
 # Migrating to Standalone
 
-This guide covers migrating an existing Calagopus Docker Compose installation to a standalone binary install without losing your users, servers, or configuration. You copy your encryption key, then move the PostgreSQL database from Docker into the host's PostgreSQL. No data transformation is required, the schema is identical between installations.
+This guide covers migrating an existing Calagopus Docker Compose installation to a standalone binary install without losing your users, servers, or configuration. You copy your encryption key, then move the PostgreSQL database from Docker into the host's PostgreSQL. The schema is identical between installations, so no data transformation is required.
 
 ::: info This guide assumes
 - You are currently running the standard Docker Compose setup
@@ -61,7 +61,7 @@ sudo -u postgres pg_restore -d panel --role=calagopus --no-owner --clean --if-ex
 sudo systemctl start calagopus-panel
 ```
 
-You may see some harmless notices about dropping objects that don't exist yet. That's normal. The restore is successful as long as the command exits without errors.
+You may see harmless notices about dropping objects that don't exist yet. The restore is successful as long as the command exits without errors.
 
 The panel runs any pending database migrations automatically on first boot.
 

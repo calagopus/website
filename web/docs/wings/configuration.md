@@ -72,7 +72,7 @@ Default: `8080`
 
 ### api.ssl.enabled <Badge type="info" text="Optional" />
 
-Determines whether HTTPS is enabled for the Wings API to ensure encrypted communication.
+Whether the Wings API is served over HTTPS.
 
 Default: `false`
 
@@ -209,7 +209,7 @@ Default: `0`
 
 ### api.max_jwt_uses <Badge type="info" text="Optional" />
 
-The number of times a single JWT can be used for a download or backup before it is invalidated. This provides a security layer to prevent the reuse of temporary access tokens for file and backup downloads.
+The number of times a single JWT can be used for a download or backup before it is invalidated. This limits how often a temporary access token for a file or backup download can be reused.
 
 Default: `5`
 
@@ -380,7 +380,7 @@ The Group ID (GID) on the host system that Wings uses when managing server files
 
 ### system.passwd.enabled <Badge type="info" text="Optional" /> <Badge type="info" text="Unix only" />
 
-Whether to enable dynamic generation of `/etc/passwd` files inside containers to ensure proper username resolution.
+Whether to enable dynamic generation of `/etc/passwd` files inside containers, so usernames resolve correctly.
 
 Default: `false`
 
@@ -1134,7 +1134,7 @@ Default: `1500`
 
 ### docker.network.interfaces.v4.enabled <Badge type="info" text="Optional" />
 
-Whether to enable IPv4 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true` - Wings refuses to create the network if both are disabled.
+Whether to enable IPv4 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true`; Wings refuses to create the network if both are disabled.
 
 Default: `true`
 
@@ -1152,7 +1152,7 @@ Default: `"172.18.0.1"`
 
 ### docker.network.interfaces.v6.enabled <Badge type="info" text="Optional" />
 
-Whether to enable IPv6 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true` - Wings refuses to create the network if both are disabled.
+Whether to enable IPv6 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true`; Wings refuses to create the network if both are disabled.
 
 Default: `true`
 
@@ -1436,13 +1436,13 @@ Default: `1.05`
 
 ### docker.overhead.multipliers <Badge type="info" text="Optional" />
 
-A map of specific memory thresholds to custom multipliers, allowing for granular overhead control based on server size.
+A map of specific memory thresholds to custom multipliers, so the overhead can vary with server size.
 
 Default: `{}`
 
 ### docker.userns_mode <Badge type="info" text="Optional" />
 
-The user namespace mode for containers, used to isolate container users from host users for enhanced security. Left empty with `system.user.rootless.enabled` on, Wings derives `keep-id:uid=<container_uid>,gid=<container_gid>` from the rootless settings; setting it explicitly opts out of that and is passed through untouched.
+The user namespace mode for containers, used to isolate container users from host users. Left empty with `system.user.rootless.enabled` on, Wings derives `keep-id:uid=<container_uid>,gid=<container_gid>` from the rootless settings; setting it explicitly opts out of that and is passed through untouched.
 
 Default: `""`
 
@@ -1680,7 +1680,7 @@ sudo systemctl restart wings
 
 ## Example Config
 
-The following is an example of a standard generated `config.yml` for Wings with standard values. A handful of defaults differ between platforms (mainly paths and the Unix-only `passwd`/`machine_id` sections), so both are shown below.
+This is a standard generated `config.yml` for Wings with default values. A handful of defaults differ between platforms (mainly paths and the Unix-only `passwd`/`machine_id` sections), so both are shown below.
 
 ::::: details Show the example config
 

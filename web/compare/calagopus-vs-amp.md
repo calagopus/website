@@ -10,9 +10,11 @@ pageClass: compare-page compare-versus
 
 # Calagopus vs AMP
 
-AMP (Application Management Panel) by CubeCoders has been in development since 2014 and works quite differently from the Pterodactyl family. It runs natively on Windows and Linux, doesn't need Docker for most applications, and has per-game integrations instead of a generic server console. WebAuthn and OIDC single sign-on are built in. In return, AMP is closed source and commercially licensed, priced by the number of game-server instances.
+AMP (Application Management Panel) by CubeCoders has been in development since 2014 and works quite differently from the Pterodactyl family. Because the two are different kinds of products, this page compares them on licensing, architecture and feature depth.
 
-Calagopus is the opposite on licensing: it's MIT-licensed, free at any scale, and uses the same Docker-per-server model as Pterodactyl and Pelican, written from scratch in Rust. The two are different kinds of products, so this page compares them on licensing, architecture and feature depth.
+AMP runs natively on Windows and Linux, doesn't need Docker for most applications, and has per-game integrations instead of a generic server console. WebAuthn and OIDC single sign-on are built in. In return, AMP is closed source and commercially licensed, priced by the number of game-server instances.
+
+Calagopus is MIT-licensed and free at any scale. It uses the same Docker-per-server model as Pterodactyl and Pelican, written from scratch in Rust.
 
 ## Quick Summary
 
@@ -47,7 +49,7 @@ AMP isn't included in our [benchmarking suite](/docs/about/benchmarks). It doesn
 
 ## Feature Comparison
 
-The table below is based on the [full feature reference](/docs/about/features) and focuses specifically on Calagopus and AMP.
+These rows come from the [full feature reference](/docs/about/features), limited to Calagopus and AMP.
 
 **Platform**
 
@@ -95,9 +97,7 @@ The table below is based on the [full feature reference](/docs/about/features) a
 
 ### Licensing and Cost
 
-This is the biggest difference between the two.
-
-Calagopus is MIT-licensed and free for personal or commercial use. There are no per-instance fees and no limits on the number of servers or nodes you can operate.
+Licensing is the biggest difference between the two. Calagopus is MIT-licensed and free for personal or commercial use. There are no per-instance fees and no limits on the number of servers or nodes you can operate.
 
 AMP's Standard, Professional, and Advanced editions are one-time purchases rather than subscriptions. They're licensed by instance count, but can't be used to resell game-server hosting.
 
@@ -126,6 +126,6 @@ AMP can run these databases too, except Redis, as separate instances, but is les
 
 There is no AMP importer like the ones for Pterodactyl and Pelican. AMP's instance model doesn't map cleanly onto Calagopus's nodes and servers, so moving means [installing Calagopus](/docs/panel/installation/) and recreating your servers by hand. For small and medium setups that is manageable.
 
-If AMP's per-game integrations or native Windows processes are central to how you work, that is a good reason to stay on it. The two do different things.
+If AMP's per-game integrations or native Windows processes are central to how you work, that is a good reason to stay on it.
 
 <CompareFaq />

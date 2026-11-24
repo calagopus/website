@@ -1,12 +1,12 @@
 ---
 prev: false
 next: false
-description: Step-by-step guide to migrating a standalone Pterodactyl install to Calagopus with the built-in importer, keeping users, servers, nodes and eggs.
+description: 'Migrate a standalone Pterodactyl install to Calagopus with the built-in importer, keeping users, servers, nodes and eggs.'
 ---
 
 # Migrating from Pterodactyl (Standalone)
 
-This guide is for Pterodactyl installs running directly on the host, no Docker, no containers, typically at `/var/www/pterodactyl`. If you're using Docker, use the [Dockerized](./docker.md) guide instead.
+This guide is for Pterodactyl installs running directly on the host without Docker, typically at `/var/www/pterodactyl`. If you're using Docker, use the [Dockerized](./docker.md) guide instead.
 
 You'll install Calagopus alongside your existing Pterodactyl, then point the importer at Pterodactyl's `.env` file. It reads everything from Pterodactyl's database and writes matching records into Calagopus's fresh database. Users log in afterward with the same credentials they already have.
 
@@ -59,7 +59,7 @@ sudo rm /tmp/pterodactyl.env
 
 :::: details Allowing the Database User to Connect from Docker
 
-Only read this if the import failed with a host or auth error. The cause: Pterodactyl's MySQL/MariaDB user is restricted to specific source hosts, usually `localhost` or `127.0.0.1`, but the Calagopus container connects from a different IP, the Docker bridge gateway. To MySQL, `pterodactyl@'localhost'` and `pterodactyl@'172.17.0.1'` are different users, and only the first one exists.
+Only read this if the import failed with a host or auth error. It happens because Pterodactyl's MySQL/MariaDB user is restricted to specific source hosts, usually `localhost` or `127.0.0.1`, but the Calagopus container connects from a different IP, the Docker bridge gateway. To MySQL, `pterodactyl@'localhost'` and `pterodactyl@'172.17.0.1'` are different users, and only the first one exists.
 
 The fix is to grant that user access from any host (`'%'`), run the import, then revoke the grant once you're done. Use the real user, password, and database name from Pterodactyl's `.env`:
 

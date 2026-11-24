@@ -1,12 +1,12 @@
 ---
 prev: false
 next: false
-description: Step-by-step guide to migrating a standalone (non-Docker) Pelican Panel install to Calagopus with the built-in importer, keeping users, servers and nodes.
+description: 'Migrate a standalone (non-Docker) Pelican Panel install to Calagopus with the built-in importer, keeping users, servers and nodes.'
 ---
 
 # Migrating from Pelican (Standalone)
 
-This guide is for Pelican installs running directly on the host, no Docker, no containers. If you're using Docker, use the [Dockerized](./docker.md) guide instead.
+This guide is for Pelican installs running directly on the host without Docker. If you're using Docker, use the [Dockerized](./docker.md) guide instead.
 
 You'll install Calagopus alongside your existing Pelican, then point the importer at Pelican's `.env` file. It reads everything from Pelican's database and writes matching records into Calagopus's fresh database. Users log in afterward with the same credentials they already have.
 
@@ -81,7 +81,7 @@ sudo rm /tmp/pelican.env
 
 :::: details Allowing the Database User to Connect from Docker
 
-Only read this if the import failed with a host or auth error. The cause: Pelican's MySQL/MariaDB user is restricted to specific source hosts, usually `localhost` or `127.0.0.1`, but the Calagopus container connects from a different IP, the Docker bridge gateway. To MySQL, `pelican@'localhost'` and `pelican@'172.17.0.1'` are different users, and only the first one exists.
+Only read this if the import failed with a host or auth error. It happens because Pelican's MySQL/MariaDB user is restricted to specific source hosts, usually `localhost` or `127.0.0.1`, but the Calagopus container connects from a different IP, the Docker bridge gateway. To MySQL, `pelican@'localhost'` and `pelican@'172.17.0.1'` are different users, and only the first one exists.
 
 The fix is to grant that user access from any host (`'%'`), run the import, then revoke the grant once you're done. Use the real user, password, and database name from Pelican's `.env`:
 

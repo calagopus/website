@@ -5,7 +5,7 @@ description: Install and configure a PostgreSQL server as a Calagopus database h
 
 # PostgreSQL
 
-This guide explains how to install and configure a **PostgreSQL** database server to use as a database host in the Calagopus Panel. Once set up, your users will be able to create databases for their game servers directly from the panel.
+Set up a PostgreSQL server as a database host in the Calagopus Panel, so your users can create databases for their game servers directly from the panel.
 
 ::: info
 The panel connects to this host using a privileged account to provision databases and roles on demand. Each game server then receives its own isolated credentials.

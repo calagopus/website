@@ -1,11 +1,13 @@
 ---
 title: Package Manager DB Agent Installation
-description: How to install Calagopus DB Agent via a system package manager (APT, RPM, APK). The simplest installation method for supported Linux distributions.
+description: 'Install Calagopus DB Agent from the APT, RPM or APK repository on supported Linux distributions.'
 ---
 
 # Package Manager DB Agent Installation
 
-Install DB Agent directly from the APT, RPM or APK repository, or from the Arch User Repository (AUR). Select your package manager. Run `sudo -v` first so a password prompt doesn't swallow the rest of a pasted block. If your system doesn't have `sudo`, like Alpine, run the commands as root and leave it out.
+Install DB Agent from the APT, RPM or APK repository, or from the Arch User Repository (AUR). Select your package manager below.
+
+Run `sudo -v` first so a password prompt doesn't swallow the rest of a pasted block. If your system doesn't have `sudo`, like Alpine, run the commands as root and leave it out.
 
 ::::tabs key:pkg
 === APT (Debian / Ubuntu)

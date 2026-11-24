@@ -5,7 +5,7 @@ prev: false
 
 # Panel
 
-The Panel is the web interface and API that ties everything together: managing users, servers, nodes, and settings. This section covers everything from first install through day-to-day operation.
+The Panel is the web interface and API for managing users, servers, nodes, and settings. This section covers everything from first install through day-to-day operation.
 
 | Page                                    | Description                                                                            |
 | --------------------------------------- | -------------------------------------------------------------------------------------- |

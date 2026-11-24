@@ -15,7 +15,7 @@ Use the Panel's preconfigured axios instance. Auth tokens, the base URL and erro
 import { axiosInstance } from '@/api/axios.ts';
 ```
 
-The instance does **no key transformation**: what the backend sends is what you get, and what you send goes out unchanged. Key conversion between the backend's `snake_case` and idiomatic frontend `camelCase` is handled per-endpoint by schema-driven helpers, described next.
+The instance does no key transformation: what the backend sends is what you get, and what you send goes out unchanged. Key conversion between the backend's `snake_case` and idiomatic frontend `camelCase` is handled per-endpoint by schema-driven helpers, described next.
 
 ::: info Coming from an older Panel version?
 Earlier builds auto-camelCased every JSON response in an interceptor and shipped a second `untransformedAxiosInstance` for opting out. Both are gone. The interceptor transform was replaced by the schema-based system below, which knows exactly which keys are field names (transform them) and which are data (leave them alone).
@@ -29,7 +29,7 @@ Every response and request body flows through a Zod schema plus one of these hel
 import { parseFromApi, parsePaginationFromApi, serializeForApi } from '@/lib/serialization/api-transform.ts';
 ```
 
-You define a schema per resource with **camelCase keys**, matching the snake_case keys your backend returns:
+You define a schema per resource with camelCase keys, matching the snake_case keys your backend returns:
 
 ```ts
 import { z } from 'zod';
@@ -50,7 +50,7 @@ Fields a backend extension added to a _core_ response need no special helper: th
 
 Two things to know about the transform:
 
-- **It's schema-guided, not blind.** Only keys that appear in the schema (or in one of the `extraSchemas`) are transformed, and for `serializeForApi`, only those keys are _sent_; anything else in the object is dropped. A field typed as `z.record(...)` has its keys passed through verbatim in both directions, so maps whose keys are data (user-provided names, UUIDs, enum constants) survive untouched. Older builds mangled such map keys; that no longer happens.
+- **The transform follows the schema.** Only keys that appear in the schema (or in one of the `extraSchemas`) are transformed, and for `serializeForApi`, only those keys are _sent_; anything else in the object is dropped. A field typed as `z.record(...)` has its keys passed through verbatim in both directions, so maps whose keys are data (user-provided names, UUIDs, enum constants) survive untouched. Older builds mangled such map keys; that no longer happens.
 - **Requests and responses are symmetric.** Define the schema once and use it in both directions; there's no need to snake_case request bodies by hand.
 
 ## One File Per Endpoint

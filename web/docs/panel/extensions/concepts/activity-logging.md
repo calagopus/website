@@ -68,7 +68,7 @@ Event names follow a convention; match it so your entries fit the rest of the au
 - **Colons separate scopes**, narrowing from broadest to most specific.
 - **Dots separate the sub-action** at the end.
 
-So `server:version.install` reads as "in the server scope, under version, the install sub-action was performed". `settings:extensions:update` reads as "in the settings scope, under extensions, update". Colons separate namespaces, dots separate actions.
+So `server:version.install` reads as "in the server scope, under version, the install sub-action was performed". `settings:extensions:update` reads as "in the settings scope, under extensions, update".
 
 Some examples of well-formed event names:
 

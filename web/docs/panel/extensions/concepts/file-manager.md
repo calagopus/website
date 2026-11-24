@@ -25,7 +25,7 @@ The same registry drives three different screens, and a slot point rarely appear
 | **Tree workspace** | `/server/<id>/files`          | The same page with the tree sidebar and editor panes, toggled by the user |
 | **Editor page**    | `/server/<id>/files/<action>` | One file, full screen, its own route                                      |
 
-List and tree are the same route. Which one a user gets is a per-user preference they flip with the two buttons in the toolbar, so **you cannot assume either**. A component slotted into the list toolbar appears in both; a component slotted into the tree toolbar appears in one of them.
+List and tree are the same route. Which one a user gets is a per-user preference they flip with the two buttons in the toolbar, so you cannot assume either. A component slotted into the list toolbar appears in both; a component slotted into the tree toolbar appears in one of them.
 
 The editor page is a separate route, and the tree workspace embeds the _same_ editor component inside a pane. That pairing shows up throughout the registry as `surface: 'page'` versus `surface: 'inline'`.
 
@@ -115,10 +115,10 @@ Every context menu registry takes two kinds:
 - **`addItemInterceptor(fn)`**: a plain function, `(items, props) => void`. Cannot use hooks.
 - **`addComponentItemInterceptor(Component)`**: a React component rendered with `{ items, ...props }`. Mutates `items` during its own render, and can use hooks to get there.
 
-For the mass context menu the component form is not a preference, it is the only thing that works: that menu passes **no props at all**, so a plain function has no way to learn which files are selected. A component interceptor can call `useFileManager` and read `selectedFiles` itself.
+For the mass context menu only the component form works: that menu passes no props at all, so a plain function has no way to learn which files are selected. A component interceptor can call `useFileManager` and read `selectedFiles` itself.
 
 ::: warning
-Push your items **during render, on every render**. The item array is rebuilt from scratch each time the menu's props change, so an interceptor that adds its entries once (from a `useEffect`, or behind a "have I run yet" flag) loses them on the next rebuild.
+Push your items during render, on every render. The item array is rebuilt from scratch each time the menu's props change, so an interceptor that adds its entries once (from a `useEffect`, or behind a "have I run yet" flag) loses them on the next rebuild.
 :::
 
 Two more things about the items themselves: an item with an `items` array opens a submenu, and menu items only fire on real user clicks, which is worth knowing if you drive the Panel from a test script. Before Panel 1.2.11 submenus were exactly one level deep. Since 1.2.11 a submenu's `items` can hold further submenus, nested as deep as you need, so an interceptor that walks the tree to find an entry should recurse instead of stopping at the second level.
@@ -239,7 +239,7 @@ Both receive `{ diskBytes, limitBytes }`. The usual hook rules apply to the hook
 
 ## Icons and Openability
 
-Two handler lists decide how an entry looks and what happens when a user opens it. The pair reads as symmetric and behaves differently in ways that matter.
+Two handler lists decide how an entry looks and what happens when a user opens it. They look symmetric, but they run at different points in the Panel's checks.
 
 ```ts
 import { faScroll } from '@fortawesome/free-solid-svg-icons';
@@ -272,8 +272,6 @@ Claiming an oversized file only gets you past the _frontend_ check. The same lim
 1. **The list view** calls it with real `navigate` and `setSearchParams`.
 2. **The tree workspace** calls it to resolve a workspace tab. `handleFileOpen` opens a pane tab instead of navigating anywhere.
 3. **`fileOpenUrl`** calls it against stub callbacks that record where you wanted to go, then hands the resulting URL to a new browser tab, a popup or a virtual window.
-
-Which gives one rule:
 
 ::: warning
 **Route through `handleFileOpen` and `handleDirectoryOpen`, and treat `handleOpen` as pure.** Calling `navigate()` or `setSearchParams()` yourself works in the list view and then breaks everywhere else: in the tree workspace it navigates the user out of their workspace rather than opening a tab, and under `fileOpenUrl` any side effect you perform runs while the Panel is merely _computing a URL_ for a middle-click. Side effects belong in the component you open, not in the handler that opens it.
@@ -371,7 +369,7 @@ An action name the Panel does not recognise renders a 404 screen on the editor p
 
 ## Reading File Manager State
 
-The file manager's store is **scoped to a React context**, not global like `useServerStore`. `useFileManager(selector)` and `useFileManagerApi()` only work inside `FileManagerProvider`, which is why the `container` slot cannot use them and every other slot can.
+The file manager's store is scoped to a React context, not global like `useServerStore`. `useFileManager(selector)` and `useFileManagerApi()` only work inside `FileManagerProvider`, which is why the `container` slot cannot use them and every other slot can.
 
 ```tsx
 import { useFileManager } from '@/providers/contexts/fileManagerContext.ts';
@@ -415,7 +413,7 @@ ctx.extensionRegistry.elements
   );
 ```
 
-The file manager is the only place in the Panel that offers a second editor engine: users pick Monaco or **Pierre** in the editor settings, and only the handlers for the engine they picked run. Every other editor in the Panel (the YAML editors, the email template editor, the database query console, the node log viewer and the egg installation script editor) always uses Monaco. A feature that only hooks Monaco therefore goes missing for Pierre users on this one screen without any error, so hook both engines.
+The file manager is the only place in the Panel that offers a second editor engine: users pick Monaco or Pierre in the editor settings, and only the handlers for the engine they picked run. Every other editor in the Panel (the YAML editors, the email template editor, the database query console, the node log viewer and the egg installation script editor) always uses Monaco. A feature that only hooks Monaco therefore goes missing for Pierre users on this one screen without any error, so hook both engines.
 
 The Pierre handler receives the Panel's `PierreEditorHandle` (`getValue`, `setValue`, `applyEdits`, `setCarets`, `focus`) and the raw `@pierre/diffs` `Editor` instance behind it, which is where `setMarkers`, `setSelections`, `undo` and `getViewState` live. Both registries also take `addDiffOnMountHandler` for the diff views, meaning the revision comparison and the save-conflict modal. The Pierre diff view is read-only and hands its handler only the handle.
 

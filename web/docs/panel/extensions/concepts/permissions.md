@@ -5,7 +5,7 @@ description: Gate your extension routes and UI behind the Panel permission syste
 
 # Permissions
 
-Every mutating route in your extension should check a permission at the top of the handler, such as `permissions.has_server_permission("settings.egg-changer")?`. The [routing page](./routing.md) covers the check itself. This page covers **where those permission strings come from** and how to register them so admins can grant or revoke them in the UI.
+Every mutating route in your extension should check a permission at the top of the handler, such as `permissions.has_server_permission("settings.egg-changer")?`. The [routing page](./routing.md) covers the check itself. This page covers where those permission strings come from and how to register them so admins can grant or revoke them in the UI.
 
 Extensions declare permissions through the `ExtensionPermissionsBuilder` in their `initialize_permissions` method, the same way routes are declared through `ExtensionRouteBuilder` in `initialize_router`. The Panel then lists them in the permission picker, so users assigning subusers and admins configuring roles can toggle each one.
 
@@ -84,7 +84,7 @@ permissions.has_server_permission("my-feature.update")?;
 
 New groups show up in the permission picker without an icon. An icon is optional, but it makes the group easier to spot next to the core Panel's groups.
 
-Icons are attached **from the frontend**, on the extension registry, not in the backend permission builder:
+Icons are attached from the frontend, on the extension registry, not in the backend permission builder:
 
 ```tsx
 import { faCube } from '@fortawesome/free-solid-svg-icons';
@@ -108,7 +108,7 @@ The registry exposes one method per scope, matching the three on the backend bui
 - `addAdminPermissionIcon(groupName, icon)`
 - `addServerPermissionIcon(groupName, icon)`
 
-Each takes the **group name** (icons are per group, not per permission) and an [`IconLike`](./icons.md). A Font Awesome icon matches the rest of the Panel, though an element or your own icon component works too. Before Panel 1.2.11 the icon was a `ReactNode`, so wrap it as `<FontAwesomeIcon icon={faCube} />` there.
+Each takes the group name (icons are per group, not per permission) and an [`IconLike`](./icons.md). A Font Awesome icon matches the rest of the Panel, though an element or your own icon component works too. Before Panel 1.2.11 the icon was a `ReactNode`, so wrap it as `<FontAwesomeIcon icon={faCube} />` there.
 
 ::: info
 Registering an icon for a group name that doesn't exist is harmless: the icon is never rendered. Normally you add the icon for the same group name you registered in `initialize_permissions` on the backend.
@@ -118,7 +118,7 @@ It also works for core groups you've mutated. If you add a permission to the exi
 
 ## Mutating Core Permission Groups
 
-Instead of creating a new group for one or two permissions, you can **add your permission to an existing core group**. That is usually the right choice when the permission belongs to an existing area. For example, a permission that lets a subuser change their server's egg fits into the existing `settings` group on server permissions.
+Instead of creating a new group for one or two permissions, you can add your permission to an existing core group. That is usually the right choice when the permission belongs to an existing area. For example, a permission that lets a subuser change their server's egg fits into the existing `settings` group on server permissions.
 
 The builder exposes `mutate_*_permission_group` methods for this:
 
@@ -144,9 +144,9 @@ Your check then reads `permissions.has_server_permission("settings.egg-changer")
 The `settings` group is a common target, since many extensions add configuration that belongs there.
 
 ::: warning
-**You can also remove permissions from core groups.** The `ExtensionPermissionsBuilder` fields are `pub`, and `PermissionGroup.permissions` is a mutable `IndexMap`, which means nothing at the API level stops you from calling `.remove(...)` inside a `mutate_*` closure to strip permissions the core Panel defined.
+**You can also remove permissions from core groups, but don't.** The `ExtensionPermissionsBuilder` fields are `pub`, and `PermissionGroup.permissions` is a mutable `IndexMap`, which means nothing at the API level stops you from calling `.remove(...)` inside a `mutate_*` closure to strip permissions the core Panel defined.
 
-**Don't.** Removing a permission the Panel defined breaks core UI that depends on it, silently locks users out of features they should have, and makes other extensions' behavior depend on load order. It is possible only because the API is consistent, not because it is supported. If you think you need it, you probably want to _check_ a different permission in your own code, or add an admin-level toggle your extension checks itself.
+Removing a permission the Panel defined breaks core UI that depends on it, silently locks users out of features they should have, and makes other extensions' behavior depend on load order. It is possible only because the API is consistent, not because it is supported. If you think you need it, you probably want to _check_ a different permission in your own code, or add an admin-level toggle your extension checks itself.
 
 Changing existing permissions, such as a description, is possible too, but it changes UI that the rest of the Panel and other extensions see. Do it rarely.
 :::
@@ -204,9 +204,9 @@ If the user has the permission, the children render. If they don't, the whole bl
 
 ### Choosing between "hide" and "show disabled"
 
-Hiding is usually right for **whole features**: if a subuser can't use your egg changer at all, a grayed-out card is just noise.
+Hiding is usually right for whole features: if a subuser can't use your egg changer at all, a grayed-out card is just noise.
 
-For **actions inside a feature the user can otherwise see**, a disabled button with a tooltip is often better. The user sees what exists and can ask an admin for the permission. That is what `cantSave` and `cantDelete` on `AdminCan` do: they render a disabled button with a "you don't have permission to save" tooltip:
+For actions inside a feature the user can otherwise see, a disabled button with a tooltip is often better. The user sees what exists and can ask an admin for the permission. That is what `cantSave` and `cantDelete` on `AdminCan` do: they render a disabled button with a "you don't have permission to save" tooltip:
 
 ```tsx
 <AdminCan action='extensions.manage' cantSave>
@@ -275,7 +275,7 @@ The same module also exports `useServerCan(action, matchAny?)` and `useAdminCan(
 Prefer the `<Can>` components for rendering decisions and the hooks only for cases where the JSX wrapper is awkward.
 
 ::: warning
-Frontend permission checks are a UX layer, not a security layer. Never skip the backend check because the UI is wrapped in `<ServerCan>`; anyone can call your API with curl. The `<Can>` components decide what's _visible_; `has_server_permission(...)?` on the backend decides what's _allowed_. You need both.
+Frontend permission checks are a UX layer, not a security layer. Never skip the backend check because the UI is wrapped in `<ServerCan>`; anyone can call your API with curl. The `<Can>` components decide what's _visible_; `has_server_permission(...)?` on the backend decides what's _allowed_.
 :::
 
 ## Design Guidelines

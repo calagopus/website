@@ -5,11 +5,11 @@ description: Connect Wings to the Panel with a pairing code, an enrollment comma
 
 # Configuring a New Node
 
-A node connects Wings on a remote or local host to the Panel. A fresh Wings installation can start without a configuration file and wait for you to pair it. You can also create the node first and use an enrollment command or the generated YAML.
+A node connects Wings on a remote or local host to the Panel. You can add one during the **OOBE** (first-time setup) or anytime later from the **Admin panel**. The steps are the same either way, with differences noted below.
+
+A fresh Wings installation can start without a configuration file and wait for you to pair it. You can also create the node first and use an enrollment command or the generated YAML.
 
 If you use the Panel's All-in-One image, its integrated node is already configured. Use that existing node; these steps are for adding a separate Wings installation.
-
-You can do this during the **OOBE** (first-time setup) or anytime later from the **Admin panel**. The steps are the same either way, just noted below where they differ.
 
 ## Create a location
 
