@@ -5,7 +5,9 @@ description: Put Nginx, Apache or Caddy in front of the Calagopus DB Agent manag
 
 # Putting DB Agent Behind a Reverse Proxy
 
-A reverse proxy can only front DB Agent's management API, the HTTP connection the Panel uses to manage the agent. The database proxies on ports `5432`, `3306`, `27017`, `6379` and `9000` speak the databases' own protocols, not HTTP, so they stay on their own ports; encrypt them with [DB Agent's built-in TLS](./ssl.md) instead. For how a proxy fits into the request path in general, see [Setting up a Reverse Proxy](../../additional/reverse-proxies.md).
+A reverse proxy can only front DB Agent's management API, the HTTP connection the Panel uses to manage the agent. For how a proxy fits into the request path in general, see [Setting up a Reverse Proxy](../../additional/reverse-proxies.md).
+
+The database proxies on ports `5432`, `3306`, `27017`, `6379` and `9000` speak the databases' own protocols, not HTTP, so they stay on their own ports. Encrypt them with [DB Agent's built-in TLS](./ssl.md) instead.
 
 Most agents don't need a proxy at all: DB Agent can serve HTTPS itself. Use a proxy when one already runs on the machine, or you want one place to manage certificates.
 
@@ -267,7 +269,7 @@ Check with `apache2 -v` (or `httpd -v`). Older releases don't understand the `up
 
 === Caddy
 
-Caddy obtains and renews the certificate on its own, passes WebSockets through, sets `X-Forwarded-For`, and neither limits nor buffers a whole body unless you ask it to. Make sure ports `80` and `443` are reachable from the internet before starting it, because that is how Caddy proves it owns the domain.
+Caddy obtains and renews the certificate on its own, passes WebSockets through, sets `X-Forwarded-For`, and neither limits nor buffers a whole body unless you ask it to. The `header_up` line replaces any `X-Real-IP` a client sent, which Caddy would otherwise pass on to DB Agent. Make sure ports `80` and `443` are reachable from the internet before starting it, because that is how Caddy proves it owns the domain.
 
 Add this to `/etc/caddy/Caddyfile`:
 

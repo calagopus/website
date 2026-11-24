@@ -1,6 +1,6 @@
 ---
 title: Reverse Proxy for Wings
-description: Put Nginx, Apache, Caddy, Traefik or Nginx Proxy Manager in front of a standalone Calagopus Wings node, serve it over HTTPS on port 443, and keep real client IPs working.
+description: 'Put Nginx, Apache, Caddy, Traefik or Nginx Proxy Manager in front of a Calagopus Wings node, with HTTPS on port 443 and real client IPs.'
 ---
 
 # Putting Wings Behind a Reverse Proxy
@@ -312,7 +312,7 @@ Check with `apache2 -v` (or `httpd -v`). Older releases don't understand the `up
 
 === Caddy
 
-Caddy obtains and renews the certificate on its own, passes WebSockets through, sets `X-Forwarded-For`, and neither limits nor buffers a whole body unless you ask it to, so the site block is short. Don't add a `request_body` limit here. It would cut off server transfers. Make sure ports `80` and `443` are reachable from the internet before starting it, because that is how Caddy proves it owns the domain.
+Caddy obtains and renews the certificate on its own, passes WebSockets through, sets `X-Forwarded-For`, and neither limits nor buffers a whole body unless you ask it to, so the site block is short. Its one extra line replaces any `X-Real-IP` a client sent, which Caddy would otherwise pass on to Wings. Don't add a `request_body` limit here. It would cut off server transfers. Make sure ports `80` and `443` are reachable from the internet before starting it, because that is how Caddy proves it owns the domain.
 
 Add this to `/etc/caddy/Caddyfile`:
 

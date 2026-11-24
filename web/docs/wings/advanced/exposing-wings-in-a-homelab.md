@@ -5,20 +5,23 @@ description: Three ways to make a Wings node on a home network reachable by the 
 
 # Exposing Wings in a Homelab
 
-A node at home sits behind a router that hands out private addresses. Nothing outside your network can reach it until you open a path in, and the path you pick decides how much of the node ends up on the internet, whether you need a domain, and where the certificate goes. This page walks through the three options.
+A node at home sits behind a router that hands out private addresses. Nothing outside your network can reach it until you open a path in.
+
+The path you pick decides how much of the node ends up on the internet, whether you need a domain, and where the certificate goes.
 
 ## What Needs to Reach the Node
 
-Four kinds of traffic arrive at a Wings node, and an HTTP reverse proxy only carries the first two:
+Five kinds of traffic arrive at a Wings node, and an HTTP reverse proxy only carries the first three:
 
 | Who connects         | What for                                                     | Default port            | Carried by a reverse proxy? |
 | -------------------- | ------------------------------------------------------------ | ----------------------- | --------------------------- |
 | The Panel            | Wings API: power actions, installs, backups, file operations | `8080` TCP              | Yes                         |
 | Your users' browsers | Console, live statistics, uploads and downloads (WebSockets) | `8080` TCP              | Yes                         |
+| Other Wings nodes    | Server transfers and file copies to this node                | `8080` TCP              | Yes                         |
 | SFTP clients         | File access over SFTP                                        | `2022` TCP              | No                          |
 | Players              | The game servers' allocations                                | Per server, TCP and UDP | No                          |
 
-Player and SFTP ports are forwarded on the router no matter which method you choose. The methods below differ in how the first two rows get in.
+Player and SFTP ports are forwarded on the router no matter which method you choose. The methods below differ in how the first three rows get in. Other nodes always use the node's **URL**, the same address the Panel uses.
 
 ## Prerequisites
 
@@ -73,6 +76,7 @@ This works when the Panel can reach Wings privately, which in a homelab means th
 | One domain, one certificate, one proxy configuration | Slightly more latency, since the Panel sits in the middle                               |
 | No router changes for Wings                          | Needs `APP_ENABLE_WINGS_PROXY` on the Panel                                             |
 |                                                      | SFTP still connects to the node directly; forward `2022` or use it on the LAN only      |
+|                                                      | Nodes outside your network can't transfer servers or copy files to this node            |
 
 **1. Enable proxy mode on the Panel.** Set [`APP_ENABLE_WINGS_PROXY`](../../panel/environment.md#app-enable-wings-proxy) to `true`. On a Docker installation, add it to the `web` service in `compose.yml` and run `sudo docker compose up -d`:
 
@@ -85,7 +89,7 @@ services:
 
 The compose files shipped with the Panel already set this to `true`.
 
-**2. Give the node its LAN address and the proxy URL.** In **Admin → Nodes → (your node) → General**, set **URL** to the address the Panel uses to reach Wings on your network, for example `http://192.168.1.50:8080`. Then click the globe button at the right of **Public URL** (**Use Wings Proxy URL**). It fills in `<panel URL>/wings-proxy/<node uuid>`, the address browsers will use from now on. Save.
+**2. Give the node its LAN address and the proxy URL.** In **Admin → Nodes → (your node) → General**, set **URL** to the address the Panel uses to reach Wings on your network, for example `http://192.168.1.50:8080`. Then click the globe button at the right of **Public URL** (**Use Wings Proxy URL**). It fills in `<panel URL>/wings-proxy/<node uuid>`, the address browsers will use from now on. Save. Transfers and file copies from other nodes don't go through the Panel; they still connect to the LAN address in **URL**, so only nodes on the same network (or VPN) can send servers here.
 
 ![Node connection settings with a LAN URL and the Wings proxy Public URL](./images/exposing-wings-in-a-homelab/proxy-mode.webp)
 
