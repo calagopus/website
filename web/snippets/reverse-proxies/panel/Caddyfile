@@ -1,8 +1,12 @@
 # Replace <domain> with your domain.
 # Change 127.0.0.1:8000 below if the Panel listens elsewhere.
 <domain> {
-    # Largest request body the proxy accepts, except under /api/remote/backups/
-    @limited not path /api/remote/backups/*
+    # Largest request body the proxy accepts, except for Wings' backup requests
+    # and managed database imports, which arrive as one streamed request
+    @limited {
+        not path /api/remote/backups/*
+        not path_regexp ^/api/client/servers/[^/]+/databases/instances/[^/]+/(databases/[^/]+/)?(import|export)$
+    }
     request_body @limited {
         max_size 128MiB
     }
@@ -14,5 +18,8 @@
         # Strict-Transport-Security "max-age=15768000; preload;"
     }
 
-    reverse_proxy 127.0.0.1:8000
+    reverse_proxy 127.0.0.1:8000 {
+        # Replace any X-Real-IP the client sent with the address Caddy sees
+        header_up X-Real-IP {remote_host}
+    }
 }

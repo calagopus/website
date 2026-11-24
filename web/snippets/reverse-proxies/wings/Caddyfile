@@ -6,5 +6,8 @@
         Referrer-Policy        "same-origin"
     }
 
-    reverse_proxy 127.0.0.1:8080
+    reverse_proxy 127.0.0.1:8080 {
+        # Replace any X-Real-IP the client sent with the address Caddy sees
+        header_up X-Real-IP {remote_host}
+    }
 }
