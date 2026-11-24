@@ -70,7 +70,7 @@ Prefixes filter the results by type:
 
 ![The Quick Actions palette evaluating a math expression after the = prefix](./images/release-1.2/quick-actions-calculator.png)
 
-The best part? This can be extended. Read more about
+Extensions can add their own entries to the palette. Read more about
 [extending Quick Actions](/docs/panel/extensions/concepts/quick-actions).
 
 ## File Tree Editor

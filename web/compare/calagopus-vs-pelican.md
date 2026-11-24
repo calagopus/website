@@ -43,13 +43,13 @@ Pelican inherited Pterodactyl's PHP/Laravel foundation and has modernized parts 
 
 In Calagopus, both the panel and the node daemon are written from scratch in Rust. There's no PHP interpreter or request-per-process worker pool, and memory safety is enforced at compile time instead of being left to runtime checks.
 
-The benchmarks show the difference. Under the same CPU limits, Calagopus serves between **358x and 1552x** Pelican's panel API throughput, depending on the hardware, as of v1.2.11 (November 2026). That figure is measured on the public settings endpoint under concurrent load, the one scenario both panels answer with real `200`s rather than rate-limit rejections, and it is not game-server tick rate or player capacity. The [benchmarks page](/docs/about/benchmarks) has the full methodology and raw results, and lets you compare specific panels and hardware.
+Under the same CPU limits, Calagopus serves between **358x and 1552x** Pelican's panel API throughput, depending on the hardware, as of v1.2.11 (November 2026). That figure is measured on the public settings endpoint under concurrent load, the one scenario both panels answer with real `200`s rather than rate-limit rejections, and it is not game-server tick rate or player capacity. The [benchmarks page](/docs/about/benchmarks) has the full methodology and raw results, and lets you compare specific panels and hardware.
 
 This only matters once the workload is large enough. A Discord community running a handful of servers won't put much load on either panel. A hosting provider with hundreds of customers online at once is far more likely to notice.
 
 ## Feature Comparison
 
-The table below is based on the [full feature reference](/docs/about/features) and focuses specifically on Calagopus and Pelican.
+These rows come from the [full feature reference](/docs/about/features), limited to Calagopus and Pelican.
 
 **Platform**
 
@@ -138,9 +138,7 @@ Pelican's scheduler is time-based. Anything event-driven needs an external scrip
 
 ### Databases
 
-Pelican's own panel database can use MySQL, PostgreSQL or SQLite, where Pterodactyl requires MySQL.
-
-For databases provisioned **for game servers**, however, Pelican still limits the available options to MySQL/MariaDB.
+Pelican's own panel database can use MySQL, PostgreSQL or SQLite, where Pterodactyl requires MySQL. Databases provisioned for game servers are still limited to MySQL/MariaDB.
 
 Calagopus adds PostgreSQL, MongoDB and Redis as server databases, provisioned through a dedicated [database agent](/docs/db-agent/overview) instead of being configured by hand on each node.
 

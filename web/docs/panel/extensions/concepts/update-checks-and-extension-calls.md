@@ -161,8 +161,6 @@ Values passed in and out of calls are type-erased Rust values, not serialized JS
 pub type ExtensionCallValue = Box<dyn std::any::Any + Send + Sync>;
 ```
 
-This has two big implications.
-
 **You can pass any Rust type that's `Send + Sync + 'static`.** Strings, numbers, your own structs, `Vec<T>`, `HashMap<K, V>`. There's no `serde::Serialize` bound, no JSON round-trip and no field renaming. The value goes from caller to callee as a pointer.
 
 **Both sides must agree on the concrete type at the downcast site.** The caller boxes up a `String`; the callee does `.downcast_ref::<String>()`. If the callee asks for `.downcast_ref::<&str>()` instead, the downcast returns `None`: the data is a string, but the type tag doesn't match. There's no structural matching or coercion; the types have to match exactly.

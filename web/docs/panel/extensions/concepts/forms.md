@@ -5,7 +5,9 @@ description: Let your extension participate in the Panel form system.
 
 # Forms
 
-Panel forms are used everywhere: creating servers, editing users, configuring nodes, defining backup targets, tweaking application settings. The forms extension system lets your extension participate in any of those forms, adding new fields, providing their validation rules and default values, or tweaking properties of existing fields, without touching the built-in form components.
+The forms extension system lets your extension add fields to Panel forms, with their validation rules and default values, or tweak properties of existing fields, without touching the built-in form components.
+
+That covers the forms for creating servers, editing users, configuring nodes, defining backup targets and tweaking application settings.
 
 Every extensible form has a string ID. You call `enterForms` in your `initialize` method, call `extend` with the form ID and a slot describing your changes, and the Panel merges your slot into the form the next time it renders.
 
@@ -74,7 +76,7 @@ import { insertFieldsAfter, insertFieldsBefore, removeField, updateField } from 
 | `updateField(fields, name, (field) => field)` | Replace the named field with the result of the callback      |
 | `removeField(fields, name)`                   | Drop the named field from the list                           |
 
-The insert helpers return the field list **unchanged** when the anchor field isn't present. That's deliberate: some form IDs render their fields in multiple sections (server create/update, for example), and your transform runs against each section, and the no-op behavior means your field only lands in the section that contains your anchor. To unconditionally add a field at the start or end, spread the array yourself: `(fields) => [...fields, myField]` appends, `(fields) => [myField, ...fields]` prepends.
+The insert helpers return the field list unchanged when the anchor field isn't present. Some form IDs render their fields in multiple sections (server create/update, for example) and your transform runs against each section, so this no-op behavior means your field only lands in the section that contains your anchor. To unconditionally add a field at the start or end, spread the array yourself: `(fields) => [...fields, myField]` appends, `(fields) => [myField, ...fields]` prepends.
 
 Overriding an existing field is `updateField` with a spread:
 
@@ -106,7 +108,7 @@ zodShape: {
 
 Forms using `useFormEngine` validate while you edit and parse submitted values through the merged schema, applying its transforms and defaults before the submit handler runs.
 
-Only provide entries for **new fields your extension adds**. To prevent conflicts, don't overwrite built-in field names.
+Only provide entries for new fields your extension adds. To prevent conflicts, don't overwrite built-in field names.
 
 ### `initialValues`
 
@@ -304,7 +306,7 @@ A titled, collapsible block that renders whatever `render` returns, the way the 
 }
 ```
 
-For anything the built-in types don't cover. The `render` prop receives the full Mantine form object so you can call `form.getInputProps`, `form.setFieldValue`, read `form.values`, and so on. Use this as an escape hatch, not a default, the built-in types cover most cases and compose more predictably.
+For anything the built-in types don't cover. The `render` prop receives the full Mantine form object so you can call `form.getInputProps`, `form.setFieldValue`, read `form.values`, and so on. Use it as an escape hatch rather than a default: the built-in types cover most cases and compose more predictably.
 
 ## A Complete Example
 
@@ -374,4 +376,4 @@ transform: (fields) => [
 ],
 ```
 
-`when` is called on every render with the latest form values. The field is rendered when it returns `true` and omitted when it returns `false`. This is pure display logic, the field's value stays in the form state even when `when` returns `false`, so it can be safely submitted without losing user input if the condition toggles.
+`when` is called on every render with the latest form values. The field is rendered when it returns `true` and omitted when it returns `false`. `when` only affects display. The field's value stays in the form state even when `when` returns `false`, so it can still be submitted and user input isn't lost if the condition toggles.

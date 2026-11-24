@@ -1,11 +1,9 @@
 ---
 title: Discord OAuth Setup
-description: Set up Discord OAuth login for your Calagopus Panel, from registering the application on the Discord developer portal to configuring the provider in the admin area.
+description: 'Let users log in to Calagopus with Discord: register an application in the Discord developer portal and add it as an OAuth provider.'
 ---
 
 # Discord OAuth Setup
-
-This guide walks through setting up Discord OAuth for your Calagopus Panel.
 
 ### Prerequisites
 

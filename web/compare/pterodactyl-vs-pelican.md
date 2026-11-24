@@ -11,7 +11,7 @@ pageClass: compare-page compare-versus
 
 # Pterodactyl vs Pelican
 
-Pelican is a fork of Pterodactyl that started in March 2024. If you run Pterodactyl today, the question is not which panel is better in the abstract, but whether Pelican's changes solve the problem you actually have, and whether that problem is one a PHP fork can solve at all.
+Pelican is a fork of Pterodactyl that started in March 2024. If you run Pterodactyl today, the question is whether Pelican's changes solve the problem you actually have, and whether that problem is one a PHP fork can solve at all.
 
 This page is written by the Calagopus project. Calagopus is a third option, and we cover it at the end, but the comparison between the two PHP panels is on its own terms.
 

@@ -5,7 +5,9 @@ description: Connect Git repositories full of eggs to your panel, then browse, i
 
 # Egg Repositories
 
-Egg repositories are Git repositories that store collections of eggs, the configuration files that tell the panel how to install and run a specific game server type. Calagopus has a built-in egg repository system that lets you browse and import eggs directly from the admin UI, similar to what Blueprint's Eggify extension provided for Pterodactyl.
+Egg repositories are Git repositories that store collections of eggs, the configuration files that tell the panel how to install and run a specific game server type.
+
+The built-in egg repository system lets you browse and import eggs directly from the admin UI, similar to what Blueprint's Eggify extension provided for Pterodactyl.
 
 Calagopus has backwards compatibility for Pterodactyl eggs, so you can use the official Pterodactyl egg repositories as a starting point:
 

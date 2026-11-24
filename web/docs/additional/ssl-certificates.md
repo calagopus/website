@@ -5,7 +5,9 @@ description: Get a free Let's Encrypt certificate for the Calagopus Panel and Wi
 
 # Generating SSL Certificates
 
-Passkeys, secure session cookies and several browser features only work over HTTPS. The browser connects to the Panel and, unless a node uses Wings Proxy Mode, to each Wings node directly, so each of them needs a certificate that is valid for its hostname. This guide gets one from [Let's Encrypt](https://letsencrypt.org), which issues certificates for free, with the ACME client of your choice. Certificates from [other sources](#other-sources-of-certificates) are covered at the end.
+Passkeys, secure session cookies and several browser features only work over HTTPS. This guide gets a certificate from [Let's Encrypt](https://letsencrypt.org), which issues them for free, with the ACME client of your choice.
+
+The browser connects to the Panel and, unless a node uses Wings Proxy Mode, to each Wings node directly, so each of them needs a certificate that is valid for its hostname. Certificates from [other sources](#other-sources-of-certificates) are covered at the end.
 
 You need this before you:
 
@@ -22,7 +24,7 @@ Whichever method you pick, the result is a pair of files:
 | `fullchain.pem` | Your certificate plus the intermediate chain browsers need to verify it | The `cert` side of every configuration |
 | `privkey.pem`   | The private key. Never share it or commit it anywhere                   | The `key` side of every configuration  |
 
-Certbot stores them under `/etc/letsencrypt/live/<domain>/`; acme.sh copies them wherever you tell it. Let's Encrypt certificates are valid for **90 days**, so the renewal step at the end of each method is not optional. Both tools set up automatic renewal for you; the guide shows how to check that it actually works.
+Certbot stores them under `/etc/letsencrypt/live/<domain>/`; acme.sh copies them wherever you tell it. Let's Encrypt certificates are valid for 90 days, so the renewal step at the end of each method is not optional. Both tools set up automatic renewal for you; the guide shows how to check that it actually works.
 
 ## Before You Begin
 
@@ -322,7 +324,7 @@ Let's Encrypt is the default because it is free and renews itself, but any certi
 
 Caddy, Traefik and Nginx Proxy Manager all talk to Let's Encrypt on their own for every hostname they serve. If the Panel and Wings both sit behind such a proxy, you never touch a certificate file: point the proxy at the hostname and it issues, installs and renews the certificate itself. The [Panel](../panel/next-steps/reverse-proxy.md) and [Wings](../wings/next-steps/reverse-proxy.md) reverse proxy guides cover the configuration for each.
 
-The catch is that these proxies keep the certificate in their own storage, in a layout that changes between versions, so reusing it for Wings' [built-in SSL](../wings/next-steps/ssl.md) is fragile. Put Wings behind the proxy as well, or issue a separate certificate for the node with one of the methods above.
+These proxies keep the certificate in their own storage, in a layout that changes between versions, so reusing it for Wings' [built-in SSL](../wings/next-steps/ssl.md) is fragile. Put Wings behind the proxy as well, or issue a separate certificate for the node with one of the methods above.
 
 ### Cloudflare Origin CA
 

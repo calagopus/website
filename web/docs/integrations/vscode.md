@@ -5,14 +5,16 @@ description: Browse and edit server files and attach to the live console from VS
 
 # VS Code
 
-The **Calagopus** extension lets you browse and edit your server's files and attach to its live console directly from your editor. Files are mounted as a workspace folder over a virtual `calagopus://` filesystem, so multi-cursor editing, search, extensions, and the integrated terminal all work against your server like a local project.
+The **Calagopus** extension lets you browse and edit your server's files and attach to its live console directly from your editor.
+
+Files are mounted as a workspace folder over a virtual `calagopus://` filesystem, so multi-cursor editing, search, extensions, and the integrated terminal all work against your server like a local project.
 
 ## Supported editors
 
 The extension is published to both major registries, so it works in Visual Studio Code and the wider ecosystem of compatible editors:
 
-- [**Visual Studio Code Marketplace**](https://marketplace.visualstudio.com/items?itemName=calagopus.calagopus) - for Visual Studio Code.
-- [**Open VSX Registry**](https://open-vsx.org/extension/calagopus/calagopus) - for editors that cannot use the Microsoft marketplace, including [VSCodium](https://vscodium.com), [code-server](https://github.com/coder/code-server), [Ona (formerly Gitpod)](https://ona.com), Cursor, Windsurf, and most other VS Code forks.
+- [**Visual Studio Code Marketplace**](https://marketplace.visualstudio.com/items?itemName=calagopus.calagopus): for Visual Studio Code.
+- [**Open VSX Registry**](https://open-vsx.org/extension/calagopus/calagopus): for editors that cannot use the Microsoft marketplace, including [VSCodium](https://vscodium.com), [code-server](https://github.com/coder/code-server), [Ona (formerly Gitpod)](https://ona.com), Cursor, Windsurf, and most other VS Code forks.
 
 ::: info
 Pick the registry that matches your editor. The extension is identical on both; only the distribution channel differs. Any editor that can install from Open VSX is supported.
@@ -57,7 +59,7 @@ The quickest way to get started is straight from your server's file manager. Ope
 Your editor opens, mounts the server's files as a workspace folder, and attaches to the console automatically. The same **Connect** dropdown is available in the header while editing a file, which will open that exact file in your editor once the server is mounted.
 
 ::: info
-The first time you connect to a panel, the extension signs you in through your browser: it provisions a scoped API key for you and stores it securely in your editor's secret storage, then reuses it on future connections. No copy-pasting keys required. See [Authentication](#authentication) for the full flow.
+The first time you connect to a panel, the extension signs you in through your browser: it provisions a scoped API key for you and stores it securely in your editor's secret storage, then reuses it on future connections, so you never paste a key yourself. See [Authentication](#authentication) for the full flow.
 :::
 
 ## Connecting from within the editor
@@ -100,9 +102,9 @@ When the editor's proposed search APIs are enabled, you can search across your s
 
 Right-clicking server files and folders in the Explorer adds Calagopus entries for the file operations you would otherwise run from the panel's file manager:
 
-- **Compress to Archive...** - pick a format (`.tar.gz`, `.zip`, `.tar`, `.tar.xz`, `.tar.lz`, `.tar.bz2`, `.tar.lz4`, `.tar.zst`, or `.7z`) and a name, then archive the selection. Select multiple entries to put them all in one archive - they must live in the same folder.
-- **Extract Archive Here** - unpack an archive into the folder it sits in. This entry only appears on files with a recognized archive extension, and you can select several archives at once.
-- **Change Permissions...** - set the octal mode (for example `755`) on the selection. When a folder is included, you are asked whether to apply it recursively to its contents.
+- **Compress to Archive...**: pick a format (`.tar.gz`, `.zip`, `.tar`, `.tar.xz`, `.tar.lz`, `.tar.bz2`, `.tar.lz4`, `.tar.zst`, or `.7z`) and a name, then archive the selection. Select multiple entries to put them all in one archive; they must live in the same folder.
+- **Extract Archive Here**: unpack an archive into the folder it sits in. This entry only appears on files with a recognized archive extension, and you can select several archives at once.
+- **Change Permissions...**: set the octal mode (for example `755`) on the selection. When a folder is included, you are asked whether to apply it recursively to its contents.
 
 Compression, extraction, and other long-running file operations report progress in a notification that you can cancel, which cancels the operation on the server. Operations someone else started on the same server show up too, marked _started elsewhere_, and the affected folders refresh in the Explorer once they finish.
 
@@ -116,7 +118,7 @@ Besides **Calagopus: Open Server Console**, the extension registers a **Calagopu
 
 ### Command snippets
 
-Command snippets are the commands you keep re-running on your servers, saved to your Calagopus account. When a server is mounted, a **Command Snippets** view appears in the Explorer sidebar listing the snippets that apply to it, a snippet is either scoped to a specific egg or available on every egg, and the view only shows the ones that match the mounted servers.
+Command snippets are the commands you keep re-running on your servers, saved to your Calagopus account. When a server is mounted, a **Command Snippets** view appears in the Explorer sidebar listing the snippets that apply to it. A snippet is either scoped to a specific egg or available on every egg, and the view only shows the ones that match the mounted servers.
 
 From the view you can:
 
@@ -146,9 +148,9 @@ Saves are coordinated through the panel: when you save a collaborative file, the
 
 If a file you have open changes on the server outside the session (someone edits it over SFTP, or a process rewrites it), the extension notices, marks the file with a warning badge in the Explorer, and asks what to do:
 
-- **View Diff** - compare the version on disk against the contents in your editor.
-- **Load Disk Version** - throw away the session's contents and reload from disk. Since everyone in the session shares one document, this replaces the contents for all participants, so you are asked to confirm when others are editing with you.
-- **Keep Editor Version** - save what is in the editor over the file on disk.
+- **View Diff**: compare the version on disk against the contents in your editor.
+- **Load Disk Version**: throw away the session's contents and reload from disk. Since everyone in the session shares one document, this replaces the contents for all participants, so you are asked to confirm when others are editing with you.
+- **Keep Editor Version**: save what is in the editor over the file on disk.
 
 If the file was deleted on the server, keeping the editor version is the only option offered. You can also reload from disk at any time with **Calagopus: Revert File to Version on Disk**.
 
@@ -168,9 +170,9 @@ Every Calagopus server file keeps a history of revisions. When a server is mount
 
 From a revision's inline actions (or by clicking it) you can:
 
-- **View Diff Against Current File** - open a diff between the selected revision and the file as it is now.
-- **Compare to Previous Revision** - diff the selected revision against the one immediately before it.
-- **Restore Revision into Editor** - load the revision's contents back into the open editor (you still save to write it back to the server).
+- **View Diff Against Current File**: open a diff between the selected revision and the file as it is now.
+- **Compare to Previous Revision**: diff the selected revision against the one immediately before it.
+- **Restore Revision into Editor**: load the revision's contents back into the open editor (you still save to write it back to the server).
 
 ![Diff between a past revision and the current file](./images/vscode/revision-diff.png)
 
@@ -226,7 +228,7 @@ This flow works across editors, including VS Code forks that don't register a cu
 
 The key the extension provisions is scoped to exactly what it needs: reading your servers, reading and writing files, creating archives, the console and power controls, and managing your command snippets. When a new version of the extension needs a permission your existing key does not have, features backed by it start failing.
 
-Run **Calagopus: Update API Key Permissions**, pick the panel (if you are signed in to more than one), and the extension opens the panel's key page in your browser with the updated permission set pre-filled. Approve it there and the same key keeps working - you do not get a new key and nothing needs to be re-entered in your editor.
+Run **Calagopus: Update API Key Permissions**, pick the panel (if you are signed in to more than one), and the extension opens the panel's key page in your browser with the updated permission set pre-filled. Approve it there and the same key keeps working. You do not get a new key, and nothing needs to be re-entered in your editor.
 
 ### Signing out
 

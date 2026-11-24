@@ -1,6 +1,6 @@
 ---
 title: Package Manager Panel Installation
-description: How to install the Calagopus Panel via a system package manager (APT, RPM, APK, AUR). The simplest installation method for supported Linux distributions.
+description: 'Install the Calagopus Panel from the APT, RPM or APK repository, or from the AUR.'
 ---
 
 # Package Manager Panel Installation

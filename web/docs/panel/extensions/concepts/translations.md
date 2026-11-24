@@ -11,7 +11,7 @@ This page covers declaring translation keys for your extension, using them in yo
 
 ## Defining Translations
 
-All Panel translations use English as the base language. Every key needs an English translation; the framework uses that as the fallback if a translation for the user's selected language is unavailable. Practically speaking, this means **English is non-negotiable, every other language is optional**.
+All Panel translations use English as the base language. Every key needs an English translation; the framework uses that as the fallback if a translation for the user's selected language is unavailable. English is required, and every other language is optional.
 
 Create a `translations.ts` file in your extension's frontend `src/` directory:
 
@@ -170,18 +170,18 @@ return (
 
 **Pick by what you're putting in, not by what you're rendering:**
 
-- All your interpolation values are strings or numbers? → use `t(...)`, optionally with `.md()` if you need markdown
-- One or more interpolation values is a React node? → use `tReact(...)`
+- If all your interpolation values are strings or numbers, use `t(...)`, optionally with `.md()` if you need markdown.
+- If one or more interpolation values is a React node, use `tReact(...)`.
 
 `tReact` _also_ renders markdown for the non-ReactNode parts of the translation, so a translation like `'Welcome **{name}**'` works through `tReact` even with a string `name`, but if you don't need React interpolation, `t(...).md()` is simpler.
 
 ### Missing Keys
 
-If you call `t`, `tReact`, or `tItem` with a key that doesn't exist in the English base, the call **throws an Error**. A key that is only missing from the active language falls back to English, so the throw is reserved for keys nobody defined. There is no fallback to the key name, no empty string and no warning; the error goes up to the nearest error boundary.
+If you call `t`, `tReact`, or `tItem` with a key that doesn't exist in the English base, the call throws an Error. A key that is only missing from the active language falls back to English, so the throw is reserved for keys nobody defined. There is no fallback to the key name, no empty string and no warning; the error goes up to the nearest error boundary.
 
-This is intentional. With TypeScript-inferred key types, missing keys are caught at compile time. The runtime throw covers keys built dynamically (such as `t(\`status.${state}\`, {})`where`state` comes from an API): it is better to find out immediately than to show users a literal "status.frobnicated".
+This is intentional. With TypeScript-inferred key types, missing keys are caught at compile time. The runtime throw covers keys built dynamically (such as ``t(`status.${state}`, {})`` where `state` comes from an API): it is better to find out immediately than to show users a literal "status.frobnicated".
 
-If you have genuinely-dynamic keys, narrow the input set with a TypeScript union or a runtime check before calling the translation function:
+If you have genuinely dynamic keys, narrow the input set with a TypeScript union or a runtime check before calling the translation function:
 
 ```ts
 const STATES = ['running', 'stopped', 'starting'] as const;
@@ -245,19 +245,19 @@ The JSON file is **flat**: `items` and `translations` at the top level, with key
 }
 ```
 
-For non-English item translations, you fill in **each plural category your language uses individually**. English collapses into singular and plural; Spanish does the same; Russian uses three or more distinct forms (`one`, `few`, `many`); Japanese only has `other`. The [Unicode CLDR plural rules table](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) is the authoritative reference for which categories your language needs.
+For non-English item translations, you fill in each plural category your language uses individually. English collapses into singular and plural; Spanish does the same; Russian uses three or more distinct forms (`one`, `few`, `many`); Japanese only has `other`. The [Unicode CLDR plural rules table](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html) is the authoritative reference for which categories your language needs.
 
 If an item is missing the category the count needs, `tItem` falls back to that item's `other`, then to the English item's matching category and its `other`. Before Panel 1.2.10 a translated item without the needed category threw during render, so on older Panels fill in every category your language uses.
 
 ::: warning Never ship incomplete translations
-If you ship a Spanish translation file, every translation key your extension uses needs a Spanish value. Users with their language set to Spanish will see your Spanish file, and any missing key falls back to the **English** translation, which gives a mixed-language UI. Shipping no Spanish at all is better than shipping 80% of it: users then get English for the whole extension, which is at least consistent.
+If you ship a Spanish translation file, every translation key your extension uses needs a Spanish value. Users with their language set to Spanish will see your Spanish file, and any missing key falls back to the English translation, which gives a mixed-language UI. Shipping no Spanish at all is better than shipping 80% of it: users then get English for the whole extension, which is at least consistent.
 
 The Panel's `pnpm diff:translations` script compares the Panel's _own_ language files, which carry every namespace at once, so pointing it at a per-extension file reports every one of your keys as extra. To find gaps in your file, diff it against the generated English file yourself; the two share a structure, so any JSON diff tool shows the missing keys.
 :::
 
 ## Using Base Panel Translations
 
-You don't have to redefine translations the base Panel already provides. Common strings like "Save", "Cancel", "Delete", "Loading..." and "Are you sure?" are all in [the base Panel translation file](https://github.com/calagopus/panel/blob/main/frontend/src/translations.ts) and accessible from your extension via the **base** translation hook (not the extension-specific one):
+You don't have to redefine translations the base Panel already provides. Common strings like "Save", "Cancel", "Delete", "Loading..." and "Are you sure?" are all in [the base Panel translation file](https://github.com/calagopus/panel/blob/main/frontend/src/translations.ts) and accessible from your extension via the base translation hook (not the extension-specific one):
 
 ```tsx
 import { useTranslations } from '@/providers/TranslationProvider.tsx';

@@ -5,9 +5,11 @@ description: Attach your extension data to the Panel models and API objects.
 
 # Extending Models
 
+**Model extensions** add your extension's data to a core model (`Server`, `Node`, `User` and so on). To core code and other extensions, your data looks like part of the model.
+
 Routes, settings and UI all live _next to_ the Panel's data model. A setting can say "the subdomain limit for server X is 5", but it can't add a column to the `servers` table that everything loading a server sees, and it doesn't show up in API responses or the admin "create server" form.
 
-**Model extensions** do that. Your extension registers against a core model (`Server`, `Node`, `User` and so on), declares the extra columns it owns, hooks into the create, update and delete flows, and can extend the API structs sent over the wire. To core code and other extensions, your data looks like part of the model.
+A model extension registers against a core model, declares the extra columns it owns, hooks into the create, update and delete flows, and can extend the API structs sent over the wire.
 
 This page builds one example from start to finish: a per-server subdomain limit that plugs into the existing feature limits. It covers how to:
 
@@ -136,7 +138,7 @@ pub struct ExtendedApiServerFeatureLimits {
 
 It is a normal API struct: `ToSchema` for the OpenAPI documentation, `Validate` from garde so request bodies are validated like any other payload (see [Request Bodies and Validation](./routing.md#request-bodies-and-validation)), and `Serialize`/`Deserialize` for the wire format.
 
-The settable field is wrapped in `Option<T>` **on purpose**. Existing API clients, such as the Panel's own frontend, third-party integrations and scripts written before your extension was installed, don't know your field exists, so their update requests don't include `subdomains`. With `Option<T>`, a missing field deserializes to `None`, your update handler skips the column, and the stored value stays as it was.
+The settable field is wrapped in `Option<T>` on purpose. Existing API clients, such as the Panel's own frontend, third-party integrations and scripts written before your extension was installed, don't know your field exists, so their update requests don't include `subdomains`. With `Option<T>`, a missing field deserializes to `None`, your update handler skips the column, and the stored value stays as it was.
 
 Don't use a non-optional field with `#[serde(default)]` instead. Every update from a client that doesn't know your field would then write the default: with `subdomains: i32` defaulting to `0`, any unrelated update silently resets the limit to zero. `Option<T>` makes "the client didn't send this" a distinct case from "the client wants this set to 0," and your handler treats them differently.
 
@@ -220,7 +222,7 @@ impl Extension for ExtensionStruct {
 
 The `register_create_handler` and `register_update_handler` calls are part of the `CreatableModel` / `UpdatableModel` lifecycle handler systems, which are documented fully on the [Events](./events.md) page along with `register_delete_handler`. The closure parameters are listed there.
 
-What matters here is how they work with model extensions. Both closures receive an `options` argument carrying the incoming payload, the same one the core create and update logic uses. When that payload includes an extended struct (here, `feature_limits`), you call `parse_extended::<YourExtensionStruct>()` to pull out _your_ extension's slice of it as a typed Rust struct.
+With model extensions, both closures receive an `options` argument carrying the incoming payload, the same one the core create and update logic uses. When that payload includes an extended struct (here, `feature_limits`), you call `parse_extended::<YourExtensionStruct>()` to pull out _your_ extension's slice of it as a typed Rust struct.
 
 ### Create
 
@@ -297,9 +299,9 @@ ApiServerFeatureLimits::extend_validated(
 );
 ```
 
-The **first closure** is the "fetch": given the parent struct (here, a `Server`), produce your extension's data. Usually this is one call to `parse_model_extension` to read the data your `ModelExtension` already loaded. If your data isn't backed by a model extension (because it's computed, say), compute it here.
+The first closure is the "fetch": given the parent struct (here, a `Server`), produce your extension's data. Usually this is one call to `parse_model_extension` to read the data your `ModelExtension` already loaded. If your data isn't backed by a model extension (because it's computed, say), compute it here.
 
-The **second closure** is the "project": given the original `ApiServerFeatureLimits` and your extension's data, produce the extended struct. This is where you decide which fields to expose and how to shape them. The original `_limits` is passed in but unused in this example; if your fields depend on the core ones, combine them here.
+The second closure is the "project": given the original `ApiServerFeatureLimits` and your extension's data, produce the extended struct. This is where you decide which fields to expose and how to shape them. The original `_limits` is passed in but unused in this example; if your fields depend on the core ones, combine them here.
 
 Once registered, the extended struct gets merged into the JSON that flows in and out of any endpoint that uses `ApiServerFeatureLimits`. Inbound, your fields are validated by garde; outbound, they appear alongside the core fields. The OpenAPI spec is updated automatically.
 
@@ -373,7 +375,7 @@ export default new SubdomainsExtension();
 
 Field `name`s are Mantine form paths, so the dotted `featureLimits.subdomains` binds into the nested `featureLimits` object in the form's values, the same shape the core fields use. `insertFieldsAfter` anchors your field right after the built-in schedules limit; if the anchor isn't present in a particular render of the form, the transform leaves the fields untouched, which keeps it safe on forms that render their fields in multiple sections.
 
-The `zodShape` and `initialValues` do more than validation and defaults. Both are **deep-merged** into the core form's schema and initial values, which is why the nested `featureLimits` object extends the built-in feature-limit validation instead of replacing it. And the core create/update API files pass the registered zod shapes to `serializeForApi` (via `formExtensionSchemas(formId)`), so declaring your field in `zodShape` is what puts its value into the request body, as `feature_limits.subdomains`, right where your backend's `parse_extended` expects it. A field that only exists in `transform` renders and validates, but never leaves the browser.
+The `zodShape` and `initialValues` are both deep-merged into the core form's schema and initial values, which is why the nested `featureLimits` object extends the built-in feature-limit validation instead of replacing it. And the core create/update API files pass the registered zod shapes to `serializeForApi` (via `formExtensionSchemas(formId)`), so declaring your field in `zodShape` is what puts its value into the request body, as `feature_limits.subdomains`, right where your backend's `parse_extended` expects it. A field that only exists in `transform` renders and validates, but never leaves the browser.
 
 ## Reading Your Extension's Data
 
@@ -504,7 +506,7 @@ export default function SubdomainsCard() {
 
 Parse `server.featureLimits`, not `server`: extension fields sit on the node your backend extension extended. Keys arrive camelCased like every other response field: the backend's `subdomains` column arrives as `subdomains`, and a hypothetical `custom_flag` would arrive as `customFlag`. Mark fields `.optional()` if older panel versions, or a panel running without your extension, might not send them.
 
-- **Parse, don't trust.** The values are on the object unvalidated, because the core schema declares nothing about them. Running your own schema over the node is what turns them into typed data, and it fails loudly when your extension and the panel disagree.
+- **Parse the values before you use them.** The values are on the object unvalidated, because the core schema declares nothing about them. Running your own schema over the node is what turns them into typed data, and it fails loudly when your extension and the panel disagree.
 - **This is read-only**, same as `parse_model_extension` on the backend. To change the value, submit it through the update flow like any other field.
 
 ## Rewriting Variable Rules
@@ -527,7 +529,7 @@ ServerVariable::register_rules_handler(ListenerPriority::Normal, |server, env_va
 });
 ```
 
-The rules do more than validate. They also decide **which input widget the panel renders**: `boolean` (or an `in:` of `1,0` / `true,false`) becomes a switch, any other `in:a,b,c` becomes a dropdown built from that list, `numeric` or `integer` becomes a number input, and so on. Rewriting `in:` at request time is therefore how you build something like a version selector whose options come from an upstream API rather than being baked into the egg.
+Besides validating input, the rules decide which input widget the panel renders: `boolean` (or an `in:` of `1,0` / `true,false`) becomes a switch, any other `in:a,b,c` becomes a dropdown built from that list, `numeric` or `integer` becomes a number input, and so on. Rewriting `in:` at request time is therefore how you build something like a version selector whose options come from an upstream API rather than being baked into the egg.
 
 Two caveats. The handler only runs on the client startup endpoints, meaning reading and updating a server's variables. It does not run on admin variable routes, server creation, or the remote endpoint Wings uses, so it shapes what the user sees rather than what ends up stored. You also cannot invent new rule _types_: the rule set is fixed, so your handler composes existing rules rather than adding a validator of its own. Like the other lifecycle registrations, this one returns nothing, so a registered rules handler cannot be unregistered.
 

@@ -5,11 +5,13 @@ description: Set up the private network between Wings nodes, so servers reach ea
 
 # The Private Network
 
-Servers on different nodes normally reach each other the same way anyone else does: over the public internet, through published ports. The private network gives them a second path. A server that is connected to another one gets a private hostname and address for it inside its own container, and traffic to that address is carried node to node over an encrypted tunnel that never touches the public internet.
+Servers on different nodes normally reach each other the same way anyone else does: over the public internet, through published ports. The private network gives them a second path that never touches the public internet.
+
+A server connected to another one gets a private hostname and address for it inside its own container. Traffic to that address travels node to node over an encrypted tunnel.
 
 A connection is one-way and explicit. Granting `A -> B` lets A reach the ports B offers; it does not let B reach A.
 
-This guide covers the operator side: what has to be true on each node, how to enable it for every way Wings can be installed, and how to check it works. The panel side of connecting servers is documented under [Connections](../../panel/features/server/network/connections.md).
+This page covers node setup for operators. The panel side of connecting servers is documented under [Connections](../../panel/features/server/network/connections.md).
 
 ## What Runs Where
 
@@ -63,7 +65,7 @@ The configuration is `config/config.yml` next to your `compose.yml`.
 sudo docker compose restart wings
 ```
 
-Wings is itself in a container here, but the daemon is still started on the host's container engine through the mounted Docker socket, exactly as with a package install. The one thing to keep right is paths: Wings tells the engine to mount the daemon's data directory and the vmounts directory by the paths it sees _inside its own container_, so those paths must be mounted at the same location on both sides. The shipped `compose.yml` mounts `/var/lib/calagopus-wings/` to the same path, which covers both, so nothing extra is needed.
+Wings is itself in a container here, but the daemon is still started on the host's container engine through the mounted Docker socket, exactly as with a package install. Paths need care: Wings tells the engine to mount the daemon's data directory and the vmounts directory by the paths it sees _inside its own container_, so those paths must be mounted at the same location on both sides. The shipped `compose.yml` mounts `/var/lib/calagopus-wings/` to the same path, which covers both, so nothing extra is needed.
 
 If you split `/var/lib/calagopus-wings` into separate volumes, the `tundra` and `vmounts` directories both have to stay covered by one, at an identical absolute path. Mount the **directory** that holds the daemon's control socket, never the socket file itself. A file bind mount pins the inode it was created from, so the daemon would keep talking to a dead socket after Wings restarts and rebinds it.
 
@@ -125,7 +127,7 @@ From here on, the work moves to the users of the servers. Each server joins from
 On the operator side:
 
 - **Servers that were already running** when you enabled the daemon need a restart before they can resolve `.tunnel` hostnames. Wings mounts a managed `/etc/hosts` into each server container when the daemon is enabled, and that mount is only added when the container is created.
-- **Port planning matters.** A destination's private address is bound _inside the source server's container_ on the destination's port. A game server listening on all addresses (`0.0.0.0` or `[::]`, which is how nearly all of them bind) already holds that port for every address in its container, so it cannot reach a peer on a port it listens on itself with the same protocol. Two Minecraft servers both on `25565` cannot be connected to each other on that port. TCP and UDP are separate, so a server listening on UDP `25565` can still reach a peer's TCP `25565`. The panel refuses connections and offered ports that clash with a server's allocations, but it only looks at the port number, and it does not see listeners that have no allocation, such as an RCON or query port. Distinct ports across servers you intend to connect saves the trouble. How many connections and offered ports a server may have is set under [Settings > Server](../../panel/features/admin/settings.md#server).
+- **Ports can collide.** A destination's private address is bound _inside the source server's container_ on the destination's port. A game server listening on all addresses (`0.0.0.0` or `[::]`, which is how nearly all of them bind) already holds that port for every address in its container, so it cannot reach a peer on a port it listens on itself with the same protocol. Two Minecraft servers both on `25565` cannot be connected to each other on that port. TCP and UDP are separate, so a server listening on UDP `25565` can still reach a peer's TCP `25565`. The panel refuses connections and offered ports that clash with a server's allocations, but it only looks at the port number, and it does not see listeners that have no allocation, such as an RCON or query port. Distinct ports across servers you intend to connect saves the trouble. How many connections and offered ports a server may have is set under [Settings > Server](../../panel/features/admin/settings.md#server).
 
   Lifting this limit in the daemon is possible and may be done in the future, but for now plan ports around it.
 
@@ -172,7 +174,7 @@ The hosts file has a `# tundra begin` block with a `127.0.x.y <name>.tunnel` lin
 sudo docker rm -f calagopus-wings-tundra
 ```
 
-**When the panel is unreachable**, established tunnels keep carrying traffic; the panel is not in the data path. What stops is change: nodes cannot dial a new peer, and connection or port changes made in the panel do not reach them, until it is back. Wings holds the daemon's control link open for three minutes after its last successful panel contact and then drops it, and the daemon reconnects on its own once Wings can reach the panel again.
+**When the panel is unreachable**, established tunnels keep carrying traffic; the panel is not in the data path. Until it is back, nodes cannot dial a new peer, and connection or port changes made in the panel do not reach them. Wings holds the daemon's control link open for three minutes after its last successful panel contact and then drops it, and the daemon reconnects on its own once Wings can reach the panel again.
 
 ## Troubleshooting
 

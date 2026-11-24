@@ -5,9 +5,11 @@ description: Store per-user preferences that sync across devices, without writin
 
 # User Settings
 
-The [Settings](/docs/panel/extensions/concepts/settings) page covers configuration the _operator_ manages: one value for the whole installation, behind the admin area. Many preferences belong to the user instead, such as a view mode, a collapsed sidebar section, or a per-user toggle in your extension's UI. Stored in `localStorage`, they reset as soon as the user opens the Panel on another device.
+User settings are a per-user key-value store on the Panel. Values are arbitrary JSON and sync across every device the user logs in on.
 
-User settings are a per-user key-value store on the Panel. Values are arbitrary JSON and sync across every device the user logs in on. Unlike global settings, you don't declare a struct, register a deserializer or write backend code: pick a key and write a value.
+They are for preferences that belong to the user, such as a view mode, a collapsed sidebar section, or a per-user toggle in your extension's UI. Stored in `localStorage`, those reset as soon as the user opens the Panel on another device.
+
+The [Settings](/docs/panel/extensions/concepts/settings) page covers configuration the _operator_ manages: one value for the whole installation, behind the admin area. Unlike those global settings, you don't declare a struct, register a deserializer or write backend code: pick a key and write a value.
 
 ## How It Works
 

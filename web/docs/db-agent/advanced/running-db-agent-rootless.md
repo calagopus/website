@@ -6,7 +6,9 @@ description: Run Calagopus DB Agent as an unprivileged user under rootless Podma
 
 # Running DB Agent Rootless
 
-DB Agent talks to its container engine through the Docker API, and rootless Podman exposes a compatible socket under your user account. This guide sets DB Agent up to run entirely as a normal user: the binary, its config, its data and the database containers all belong to that user, and nothing runs as root.
+DB Agent can run entirely as a normal user under rootless Podman. The binary, its config, its data and the database containers all belong to that user, and nothing runs as root.
+
+This works because DB Agent talks to its container engine through the Docker API, and rootless Podman exposes a compatible socket under your user account.
 
 Root is still needed once, to install Podman and to let the user's services run without an open login session. After that, DB Agent and every database container run unprivileged.
 

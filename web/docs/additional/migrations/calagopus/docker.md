@@ -5,7 +5,7 @@ description: Move an existing standalone Calagopus installation into Docker Comp
 
 # Migrating to Docker Compose
 
-This guide covers migrating an existing Calagopus standalone installation into Docker without losing your users, servers, or configuration. You copy your encryption key, then move your PostgreSQL database into the new Docker-managed one. No data transformation is required, the schema is identical between installations.
+This guide covers migrating an existing Calagopus standalone installation into Docker without losing your users, servers, or configuration. You copy your encryption key, then move your PostgreSQL database into the new Docker-managed one. The schema is identical between installations, so no data transformation is required.
 
 ::: info
 This guide covers the standalone panel compose setup only. If you want to migrate to an All-in-One setup instead, follow the [Docker installation guide](../../../panel/installation/docker.md) first, then return here for the database migration steps.
@@ -93,7 +93,7 @@ sudo docker compose ps
 
 ::::
 
-You may see some harmless notices about dropping objects that don't exist yet; that's normal. The restore is successful as long as the command exits without errors.
+You may see harmless notices about dropping objects that don't exist yet. The restore is successful as long as the command exits without errors.
 
 The web container runs any pending database migrations automatically on first boot (`DATABASE_MIGRATE=true`).
 

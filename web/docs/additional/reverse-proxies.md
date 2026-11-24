@@ -1,11 +1,13 @@
 ---
 title: Reverse Proxies
-description: Put Nginx, Apache, Caddy, Traefik or Nginx Proxy Manager in front of the Calagopus Panel, Wings and DB Agent, serve them over HTTPS on port 443, and keep real client IPs working.
+description: 'How a reverse proxy fits in front of the Calagopus Panel, Wings and DB Agent, and which guide to follow for each.'
 ---
 
 # Setting up a Reverse Proxy
 
-A reverse proxy is a web server that sits between the internet and the Panel, a Wings node or DB Agent. Clients talk to the proxy on the standard HTTPS port (443), and the proxy forwards each request to the service behind it, which keeps listening on its own port where nobody else can reach it.
+A reverse proxy is a web server that sits between the internet and the Panel, a Wings node or DB Agent.
+
+Clients talk to the proxy on the standard HTTPS port (443), and the proxy forwards each request to the service behind it, which keeps listening on its own port where nobody else can reach it.
 
 You want one because it:
 
