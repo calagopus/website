@@ -55,6 +55,15 @@ function fetchSponsors(): Promise<ApiSponsors> {
   return pending;
 }
 
+export async function sponsorProfilesByDiscordId(): Promise<Map<string, ApiProfile>> {
+  const api = await fetchSponsors();
+  return new Map(
+    api.sponsors.flatMap((sponsor) =>
+      sponsor.profile?.discord_user_id ? [[sponsor.profile.discord_user_id, sponsor.profile] as const] : [],
+    ),
+  );
+}
+
 function toSponsor(sponsor: ApiSponsor): Sponsor {
   return {
     provider: sponsor.provider,
