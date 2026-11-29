@@ -5,50 +5,73 @@ description: 'Extend the Calagopus panel with native Rust extensions: installing
 
 # Extensions
 
-Extensions add backend logic, frontend UI and database migrations to the Panel, and can hook into most of its systems.
+Extensions add backend logic, frontend UI and database migrations to the Panel, and can hook into most of its systems. For how they fit into the Panel's architecture, see the [Technical Overview](../overview.md#technical-overview).
 
-For a high-level architectural breakdown of how extensions work within the system, see the [Technical Overview section](../overview.md#technical-overview).
+## Using Extensions
 
-## Getting Started
+For operators running a Panel:
 
-If you are new to extensions, start here:
+| Guide                                                             | What it covers                                                         |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [Installing Extensions](./installing-extensions.md)               | Install a `.c7s.zip` extension                                         |
+| [Disabling Extensions](./disabling-extensions.md)                 | Turn an extension off without uninstalling or recompiling it           |
+| [Uninstalling Extensions](./uninstalling-extensions.md)           | Remove an extension, and what happens to its data                      |
+| [Switching to the Heavy Image](./switching-to-the-heavy-image.md) | Move to the `:heavy` Docker image, which supports extensions           |
+| [Patching and Adding Translations](./patching-translations.md)    | Override the Panel's translations or add a language on the heavy image |
 
-- [Installing Extensions](./installing-extensions.md) - Install `.c7s.zip` extensions in the Panel
-- [Uninstalling Extensions](./uninstalling-extensions.md) - How to remove extensions and what happens to their data
-- [Disabling Extensions](./disabling-extensions.md) - Turn an extension off without uninstalling or recompiling it
-- [Switching to the Heavy Image](./switching-to-the-heavy-image.md) - Use the `:heavy` Docker image variant to enable extension support in a containerized setup
-- [Patching and Adding Translations](./patching-translations.md) - Override the Panel's built-in translations or add a new language on the heavy image
-- [Development Environment](./dev-environment.md) - Set up a local environment for building extensions
-- [Extension File Structure](./file-structure.md) - How extensions are structured across frontend, backend, and database layers
+## Building Extensions
+
+In the order you need them:
+
+| Guide                                                             | What it covers                                                               |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Development Environment](./dev-environment.md)                   | Set up a local environment for building extensions                           |
+| [Extension File Structure](./file-structure.md)                   | How an extension is laid out across its frontend, backend and database parts |
+| [Getting your Extension ready](./getting-your-extension-ready.md) | Checks and packaging steps that produce the `.c7s.zip` users install         |
 
 ## Concepts
 
-Guides for each part of the extension API:
+Guides for each part of the extension API, grouped by where the code runs.
 
-- [Theming](./concepts/theming.md) - Customize the look and feel of the Panel interface
-- [File Overrides](./concepts/file-overrides.md) - Replace a whole Panel frontend file with your own at build time
-- [Events](./concepts/events.md) - React to system and user actions
-- [Settings](./concepts/settings.md) - Define configurable extension options
-- [Routing](./concepts/routing.md) - Add custom backend routes
-- [Permissions](./concepts/permissions.md) - Control access to extension features
-- [CLI Commands](./concepts/cli-commands.md) - Extend the Panel command line interface
-- [Background Tasks and Shutdown Handlers](./concepts/background-tasks-and-shutdown-handlers.md) - Run async or lifecycle-based logic
-- [Update Checks and Extension Calls](./concepts/update-checks-and-extension-calls.md) - Communicate between extensions and system services
-- [Frontend API Calls](./concepts/frontend-api.md) - Interact with backend APIs from the UI
-- [Activity Logging](./concepts/activity-logging.md) - Record extension-related actions
-- [Translations](./concepts/translations.md) - Provide multi-language support
-- [Mounting UI](./concepts/mounting-ui.md) - Inject UI elements into the Panel interface
-- [Quick Actions](./concepts/quick-actions.md) - Add entries, categories and prefix modes to the command palette
-- [File Manager](./concepts/file-manager.md) - Slot components, context menu items, file icons and custom editors into the file manager
-- [Toasts](./concepts/toasts.md) - Show transient feedback to the user
-- [Icons](./concepts/icons.md) - Pass icons in any form and replace the Panel's own icons
-- [Frontend Events](./concepts/frontend-events.md) - Change or cancel toasts, websocket frames, API requests, clipboard use and more before the Panel acts on them
-- [Extending Models](./concepts/extending-models.md) - Add fields to existing data models
-- [Email Templates](./concepts/email-templates.md) - Define custom email templates for notifications and communications
-- [Speaking Game Protocols](./concepts/speaking-game-protocols.md) - Open raw TCP/UDP tunnels to a server's port to query it directly
-- [File Storage](./concepts/file-storage.md) - Store extension-owned files on the local disk or an S3 bucket
-- [Forms](./concepts/forms.md) - Add fields to the Panel's existing forms
-- [User Settings](./concepts/user-settings.md) - Store per-user preferences that sync across devices
+### Backend
+
+| Guide                                                                                          | What it covers                                                                |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [Routing](./concepts/routing.md)                                                               | Register backend HTTP routes and wire the frontend to them                    |
+| [Permissions](./concepts/permissions.md)                                                       | Gate routes and UI behind your own permission keys                            |
+| [Settings](./concepts/settings.md)                                                             | Store extension configuration in the Panel settings system                    |
+| [Events](./concepts/events.md)                                                                 | Run code when Panel events fire                                               |
+| [Extending Models](./concepts/extending-models.md)                                             | Add fields to the Panel's models and API objects                              |
+| [Background Tasks and Shutdown Handlers](./concepts/background-tasks-and-shutdown-handlers.md) | Run work on a schedule and clean up when the Panel shuts down                 |
+| [CLI Commands](./concepts/cli-commands.md)                                                     | Add commands to the Panel command line                                        |
+| [Activity Logging](./concepts/activity-logging.md)                                             | Write audit log entries operators can see                                     |
+| [Email Templates](./concepts/email-templates.md)                                               | Add or override the templates emails are rendered from                        |
+| [File Storage](./concepts/file-storage.md)                                                     | Store and serve files on local disk or an S3-compatible bucket                |
+| [Update Checks and Extension Calls](./concepts/update-checks-and-extension-calls.md)           | Implement the `check_for_updates` and `process_call` hooks                    |
+| [Speaking Game Protocols](./concepts/speaking-game-protocols.md)                               | Query the game inside a server directly over TCP or UDP                       |
+| [Index HTML Variables](./concepts/index-html-variables.md)                                     | Put backend values into the Panel's `index.html` and allow sources in its CSP |
+
+### Frontend
+
+| Guide                                            | What it covers                                                                                                |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| [Mounting UI](./concepts/mounting-ui.md)         | Render your React components inside Panel pages                                                               |
+| [Frontend API Calls](./concepts/frontend-api.md) | Call your backend routes from React components                                                                |
+| [Forms](./concepts/forms.md)                     | Add fields to the Panel's existing forms                                                                      |
+| [Toasts](./concepts/toasts.md)                   | Show transient feedback to the user                                                                           |
+| [Quick Actions](./concepts/quick-actions.md)     | Add entries, categories and prefix modes to the command palette (`Mod+Space`)                                 |
+| [File Manager](./concepts/file-manager.md)       | Add slots, context menu items, file icons and custom editors to the file manager                              |
+| [Frontend Events](./concepts/frontend-events.md) | Change or cancel toasts, websocket frames, API requests, clipboard use and more before the Panel acts on them |
+| [Icons](./concepts/icons.md)                     | Pass icons in any form and replace the Panel's own icons                                                      |
+| [User Settings](./concepts/user-settings.md)     | Store per-user preferences that sync across devices                                                           |
+| [Translations](./concepts/translations.md)       | Declare and use translated strings                                                                            |
+
+### Look and Feel
+
+| Guide                                          | What it covers                                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Theming](./concepts/theming.md)               | Restyle the Panel through the Mantine theme, CSS variables and hookable components |
+| [File Overrides](./concepts/file-overrides.md) | Replace a whole Panel frontend file with your own at build time                    |
 
 ## Installation Methods
 
