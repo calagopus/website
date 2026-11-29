@@ -4,7 +4,7 @@ description: Set up any OIDC-compatible OAuth provider such as Authentik or Pock
 
 # Generic OAuth Setup
 
-This guide covers setting up a generic OIDC OAuth provider for your Calagopus Panel. It first explains how to locate the required identifiers from your provider, then walks through the integration configuration.
+To add a generic OIDC OAuth provider to your Calagopus Panel, find the required identifiers from your provider, then enter them in the Panel's provider settings.
 
 ### Example files
 
@@ -63,7 +63,7 @@ Once you have your URLs, your claims and your scopes, head to your Calagopus Pan
 Then, click on the Create button and you should arrive to a page similar to this:
 ![Create OAuth provider page](./files/images/create.webp)
 
-On that page, fill out these fields according to the guide below. It will explain what each field represents and give you some examples for <a href="/oauth2/pocket-id.yml" download>Download <code>pocket-id.yml</code> ➚</a>.
+Fill out the fields on that page. The sections below explain each one, with examples from <a href="/oauth2/pocket-id.yml" download>Download <code>pocket-id.yml</code> ➚</a>.
 
 ## General Information
 

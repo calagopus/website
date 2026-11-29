@@ -9,13 +9,13 @@ The Firewall page controls who is allowed to reach this server's allocations. It
 
 An administrator can switch the firewall off for a server through an [egg configuration](../../admin/egg-configurations.md#feature-configuration). The Firewall tab is then hidden, and any rules you already had are kept but no longer enforced until it is switched back on.
 
-With no rules configured, the page tells you as much: "Every connection to this server's allocations is allowed. Add a rule to start restricting who can reach it." Nothing is filtered until you add the first rule.
+With no rules configured, the page tells you as much: "Every connection to this server's allocations is allowed. Add a rule to start restricting who can reach it."
 
 ## How Rules Are Evaluated
 
-Rules are checked from top to bottom, and **the first one that matches decides**. That makes the order they sit in as important as the rules themselves; drag a rule by its grip handle to move it.
+Rules are checked from top to bottom, and the first one that matches decides, so their order changes what the ruleset does. Drag a rule by its grip handle to move it.
 
-Anything that matches no rule at all is **allowed**. The page warns about this:
+Anything that matches no rule at all is allowed. The page warns about this:
 
 > Traffic that matches none of these rules is **allowed**. Add a deny rule at the bottom that matches everything to turn this into a default deny firewall.
 

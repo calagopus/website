@@ -1,11 +1,13 @@
 ---
 title: Index HTML Variables
-description: Render values from your backend extension into the Panel's index.html, readable before any request is made, and allow third-party sources in its content security policy.
+description: "Put values from your backend extension into the Panel's index.html before any request is made, and allow third-party sources in its CSP."
 ---
 
 # Index HTML Variables
 
-Some values are needed before your frontend has made a single request, like a brand color for the boot screen or a feature flag that changes the first render. Fetching them from a route costs a loading state and a round trip on every page load. Your backend extension can put them into the `index.html` the Panel serves instead, and your frontend reads them synchronously.
+Your backend extension can put values into the `index.html` the Panel serves, and your frontend reads them synchronously.
+
+This is for values needed before your frontend has made a single request, like a brand color for the boot screen or a feature flag that changes the first render. Fetching them from a route instead costs a loading state and a round trip on every page load.
 
 ::: warning
 `index.html` is served to everyone, including visitors who are not logged in. Never put secrets, tokens or anything user-specific into an index variable.

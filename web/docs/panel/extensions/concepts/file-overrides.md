@@ -1,11 +1,14 @@
 ---
 title: File Overrides
+next: false
 description: Swap a whole Panel frontend module for your own at build time with overrides.ts and defineOverride.
 ---
 
 # File Overrides
 
-Slots, interceptors and [hookable components](./theming.md#hookable-components) all work by plugging into places the Panel opened up for extensions. Sometimes the thing you want to change has no such opening, like a modal that isn't built from hookable pieces or a page whose layout you want to rethink. For those cases an extension can replace a whole frontend file.
+An extension can replace a whole frontend file, such as a modal that isn't built from hookable pieces or a page whose layout you want to rethink.
+
+Use this when slots, interceptors and [hookable components](./theming.md#hookable-components) can't reach what you want to change. Those only plug into places the Panel opened up for extensions.
 
 You declare the swap in `src/overrides.ts`, and a Vite plugin in the Panel's build rewrites every import of the original file to point at yours instead. Nothing is registered at runtime, because the replacement is baked into the bundle.
 

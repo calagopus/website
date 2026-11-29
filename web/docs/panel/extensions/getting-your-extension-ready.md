@@ -81,4 +81,4 @@ Before you publish a release, quickly run through:
 - `panel-rs extensions export <package_name>` produced a `.c7s.zip` in `./exported-extensions/`.
 - You've test-installed the exported `.c7s.zip` into a clean Panel instance to confirm it works end-to-end.
 
-The last step is the one most often skipped and most often responsible for broken releases. Do it.
+The last step is the one most often skipped, and skipping it is the most common cause of broken releases.

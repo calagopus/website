@@ -17,9 +17,9 @@ If you're on a tight VPS or a low-spec home server, you may want to scale up bef
 
 ## Handle Your Encryption Key Carefully
 
-This is the one part of the migration that's actually dangerous to mess up.
+This is the one part of the migration where a mistake can cost you data.
 
-Both the stock and heavy compose files contain `APP_ENCRYPTION_KEY=CHANGEME` as a placeholder. **You almost certainly already replaced that with a real key when you first set up the Panel.** That key is what encrypts secrets in your database (API tokens, SMTP passwords, anything sensitive). If you lose or change the key, every value encrypted with it becomes unrecoverable, and the Panel will most likely stop working until you clean up the database and re-enter the secrets.
+Both the stock and heavy compose files contain `APP_ENCRYPTION_KEY=CHANGEME` as a placeholder. You almost certainly already replaced that with a real key when you first set up the Panel. That key is what encrypts secrets in your database (API tokens, SMTP passwords, anything sensitive). If you lose or change the key, every value encrypted with it becomes unrecoverable, and the Panel will most likely stop working until you clean up the database and re-enter the secrets.
 
 Two rules:
 

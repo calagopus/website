@@ -1,22 +1,42 @@
 ---
 title: Advanced Wings Setups
-description: 'Advanced Wings setups: local backup configurations, exposing Wings from a homelab network, the private network between servers, and running Wings with Podman.'
+description: 'Advanced Wings setups: backup configurations, exposing Wings from a homelab network, the private network between servers, and running Wings with Podman.'
 ---
+
+<script setup>
+import { faBoxArchive, faCube, faHouseSignal, faNetworkWired } from '@fortawesome/free-solid-svg-icons'
+import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
+
+const guides = [
+  {
+    icon: faBoxArchive,
+    title: 'Backup Configurations',
+    text: 'Where and how server backups are stored: local disk, S3, restic, Proxmox Backup Server, Kopia or filesystem snapshots.',
+    href: '/docs/wings/advanced/backup-configurations',
+  },
+  {
+    icon: faHouseSignal,
+    title: 'Exposing Wings in a Homelab',
+    text: "Make a Wings node on a home network reachable by the Panel, your users and players.",
+    href: '/docs/wings/advanced/exposing-wings-in-a-homelab',
+  },
+  {
+    icon: faNetworkWired,
+    title: 'The Private Network',
+    text: 'Connect servers across nodes so they reach each other without going over the public internet.',
+    href: '/docs/wings/advanced/private-network',
+  },
+  {
+    icon: faCube,
+    title: 'Running Wings with Podman',
+    text: 'Run Wings with rootful or rootless Podman instead of Docker.',
+    href: '/docs/wings/advanced/running-wings-with-podman',
+  },
+]
+</script>
 
 # Advanced
 
-A few setup tasks for less common situations: keeping local backups, exposing Wings from behind a home network, and running it under Podman instead of Docker.
+Setup guides for less common situations.
 
-::::tabs
-=== Backup Configurations
-Configure where and how Wings stores local server backups. See [Backup Configurations](./backup-configurations.md).
-
-=== Exposing Wings in a Homelab
-Make a Wings node reachable from the internet when it's running on a home network. See [Exposing Wings in a Homelab](./exposing-wings-in-a-homelab.md).
-
-=== The Private Network
-Connect servers across nodes so they reach each other without going over the public internet. See [The Private Network](./private-network.md).
-
-=== Running Wings with Podman
-Run Wings using Podman instead of Docker. See [Running Wings with Podman](./running-wings-with-podman.md).
-::::
+<LinkCards :items="guides" :columns="2" />

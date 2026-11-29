@@ -29,7 +29,7 @@ Pick the matching tab for your environment:
 ::::tabs
 === With Docker
 
-Two ways to uninstall, same end result.
+There are two ways to uninstall, and both have the same result.
 
 **Option 1: Remove through the admin UI.** Open the Panel's extension management page, find the extension you want to remove, and click Uninstall. The Panel handles the recompile and reload.
 

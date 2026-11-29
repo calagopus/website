@@ -261,7 +261,7 @@ For the node agent that runs game servers, see [daemon benchmarks](./daemon-benc
     <span>Requests per second</span>
     <SegmentedControl v-model="selectedScenario" :data="scenarios" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↑ Higher is better - more requests served per second.</p>
+  <p class="chart-sub">↑ Higher is better: more requests served per second.</p>
   <Alert v-if="selectedScenario !== CLEAN_SCENARIO" color="yellow" class="scenario-warn">Not a like-for-like comparison. Panels keep their default rate limiting, so most of them answer this scenario with <code>429</code>s or errors instead of real responses.</Alert>
   <BenchChart v-for="s in scenarioCharts" :key="`rps-${s.name}`" :option="s.rps" :height="chartHeight" :active="s.name === selectedScenario" />
 </Card>
@@ -273,7 +273,7 @@ For the node agent that runs game servers, see [daemon benchmarks](./daemon-benc
     <SegmentedControl v-model="latencyStat" :data="[{ value: 'mean', label: 'average' }, 'p99']" size="xs" aria-label="Latency statistic" />
     <SegmentedControl v-model="selectedScenario" :data="scenarios" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↓ Lower is better - {{ latencyStat === 'mean' ? 'faster average response' : 'faster worst-case (p99) response' }}.</p>
+  <p class="chart-sub">↓ Lower is better: {{ latencyStat === 'mean' ? 'faster average response' : 'faster worst-case (p99) response' }}.</p>
   <Alert v-if="selectedScenario !== CLEAN_SCENARIO" color="yellow" class="scenario-warn">Not a like-for-like comparison. Panels keep their default rate limiting, so most of them answer this scenario with <code>429</code>s or errors instead of real responses.</Alert>
   <template v-for="s in scenarioCharts" :key="`lat-${s.name}`">
     <BenchChart :option="s.latMean" :height="chartHeight" :active="s.name === selectedScenario && latencyStat === 'mean'" />
@@ -288,7 +288,7 @@ For the node agent that runs game servers, see [daemon benchmarks](./daemon-benc
     <span>CPU time per response</span>
     <SegmentedControl v-model="selectedScenario" :data="scenarios" size="xs" aria-label="Scenario" />
   </div>
-  <p class="chart-sub">↓ Lower is better - less CPU burned per response, with the idle floor removed.</p>
+  <p class="chart-sub">↓ Lower is better: less CPU burned per response, with the idle floor removed.</p>
   <Alert v-if="selectedScenario !== CLEAN_SCENARIO" color="yellow" class="scenario-warn">Not a like-for-like comparison. Panels keep their default rate limiting, so most of them answer this scenario with <code>429</code>s or errors instead of real responses.</Alert>
   <BenchChart v-for="s in scenarioCharts" :key="`cpu-${s.name}`" :option="s.cpuCost" :height="chartHeight" :active="s.name === selectedScenario" />
 </Card>
@@ -303,7 +303,7 @@ This matters most when the panel shares a box with game servers. A game server r
 
 <Card class="chart-card">
   <div class="chart-cap"><span>Resting (idle)</span></div>
-  <p class="chart-sub">↓ Lower is better - footprint with no traffic, sampled for 3 seconds after startup.</p>
+  <p class="chart-sub">↓ Lower is better: footprint with no traffic, sampled for 3 seconds after startup.</p>
   <BenchChart :option="idleMem" :height="chartHeight" />
 </Card>
 
@@ -312,7 +312,7 @@ This matters most when the panel shares a box with game servers. A game server r
     <span>While serving load</span>
     <SegmentedControl v-model="loadMemStat" :data="['peak', 'mean']" size="xs" aria-label="Memory statistic" />
   </div>
-  <p class="chart-sub">↓ Lower is better - {{ loadMemStat === 'peak' ? 'worst-case footprint' : 'average footprint across the run' }} on <code>settings (unauth)</code>.</p>
+  <p class="chart-sub">↓ Lower is better: {{ loadMemStat === 'peak' ? 'worst-case footprint' : 'average footprint across the run' }} on <code>settings (unauth)</code>.</p>
   <BenchChart :option="memPeak" :height="chartHeight" :active="loadMemStat === 'peak'" />
   <BenchChart :option="memMean" :height="chartHeight" :active="loadMemStat === 'mean'" />
 </Card>
@@ -390,7 +390,7 @@ Every figure here comes from the suite's JSON reports (`pnpm run bench <target> 
 
 ## Detailed comparisons
 
-Raw numbers are only part of the picture. For feature-by-feature breakdowns against specific panels, see [Calagopus vs Pterodactyl](/compare/calagopus-vs-pterodactyl), [Calagopus vs Pelican](/compare/calagopus-vs-pelican), and [Calagopus vs AMP](/compare/calagopus-vs-amp). For file-manager and archive performance, see [daemon benchmarks](./daemon-benchmarks.md).
+For feature-by-feature breakdowns against specific panels, see [Calagopus vs Pterodactyl](/compare/calagopus-vs-pterodactyl), [Calagopus vs Pelican](/compare/calagopus-vs-pelican), and [Calagopus vs AMP](/compare/calagopus-vs-amp). For file-manager and archive performance, see [daemon benchmarks](./daemon-benchmarks.md).
 
 <style scoped src="../../../.vitepress/theme/benchmarks.css"></style>
 

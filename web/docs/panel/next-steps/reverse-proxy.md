@@ -115,10 +115,10 @@ On Windows, run `nssm restart "Calagopus Panel"` instead.
 | Header             | What the Panel does with it                                                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `X-Forwarded-For`  | Reads the visitor's IP, walking the list from the right and skipping every address that is itself trusted                                                          |
-| `X-Real-IP`        | Same, used as a fallback when `X-Forwarded-For` yields nothing usable                                                                                              |
+| `X-Real-IP`        | Used as the visitor's IP, as-is, when `X-Forwarded-For` yields nothing usable, for example when every address in it is trusted                                     |
 | `X-Forwarded-Host` | Picks which of the configured Panel URLs to build links and cookies from, when you serve the Panel on more than one hostname ([Step 3](#step-3-set-the-panel-url)) |
 
-When a request arrives from anywhere else, all three are ignored and the connecting address and the `Host` header are used instead. Trusting too much lets a visitor spoof their IP by sending the header themselves.
+When a request arrives from anywhere else, all three are ignored and the connecting address and the `Host` header are used instead. Trusting too much lets a visitor spoof their IP by sending the header themselves, and so does a proxy that passes a visitor's own `X-Real-IP` or `X-Forwarded-Host` through. Every configuration below overwrites both, except that Nginx Proxy Manager passes `X-Forwarded-Host` through (see its tab).
 
 The Panel is now only reachable from the machine itself. Confirm that with:
 
@@ -132,19 +132,20 @@ A `200` (or a redirect status) means the Panel answers on the loopback address a
 
 Every configuration below does the same things. If you use a proxy that isn't listed, these are the settings to replicate:
 
-| Setting                                                              | Why the Panel needs it                                                                                                                                                                                                                                                                    |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Forward to `http://127.0.0.1:8000`                                   | The address the Panel listens on after Step 1                                                                                                                                                                                                                                             |
-| Pass `Upgrade` and `Connection` headers through                      | The server console, live statistics and file manager use WebSockets, which start as an HTTP upgrade                                                                                                                                                                                       |
-| Request body limit of at least `100 MiB`                             | Server files over 95 MiB are uploaded as chunks of at most 95 MiB, and smaller ones are batched to the same size. Admin asset uploads are not chunked and the Panel puts no limit on them, so here the proxy is the only cap                                                              |
-| Pass the visitor's hostname through, as `Host` or `X-Forwarded-Host` | Only matters when the Panel answers on more than one hostname, which is what **Additional URLs** is for. Every example preserves `Host`, which is enough for a single domain                                                                                                              |
-| Set `X-Forwarded-For` and `X-Real-IP`                                | Real client IPs for logs and rate limiting                                                                                                                                                                                                                                                |
-| Stream `/wings-proxy/` instead of buffering it                       | On the All-in-One image, and on a node in Wings Proxy Mode, browsers reach Wings through the Panel. See [All-in-One and Wings Proxy Mode](#all-in-one-and-wings-proxy-mode)                                                                                                               |
-| Stream `/api/remote/backups/` with no body limit                     | Every node makes its backup requests here. Most are small, but some carry a whole backup as one streamed request, in either direction, and the Panel limits neither                                                                                                                       |
-| No CORS headers and no `Content-Security-Policy`                     | The Panel sends its own CSP, `X-Frame-Options` and `X-Content-Type-Options`, and sandboxes the file previews it serves. A copy from the proxy either overrides that or makes the browser reject the response                                                                              |
-| No `Cache-Control` or `ETag` overrides                               | The Panel sets its own: `public, max-age=31536000, immutable` for the content-hashed files under `/assets/`, and `no-cache` with an `ETag` for the page and everything else. Forcing a long cache on the page makes browsers keep an old frontend after an update                         |
-| Compression is optional                                              | The Panel already gzips JSON, JavaScript, SVG and text responses of 1 KiB or more. Proxy compression doesn't hurt, but it adds nothing for those                                                                                                                                          |
-| No `X-Robots-Tag`                                                    | Indexing is [**Allow Search Engine Indexing**](../features/admin/settings.md#metadata) under Admin → Settings → Metadata. The header overrides that setting instead of following it, because crawlers apply whichever of the header and the page's `<meta name="robots">` tag is stricter |
+| Setting                                                              | Why the Panel needs it                                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Forward to `http://127.0.0.1:8000`                                   | The address the Panel listens on after Step 1                                                                                                                                                                                                                                                         |
+| Pass `Upgrade` and `Connection` headers through                      | The server console, live statistics and file manager use WebSockets, which start as an HTTP upgrade                                                                                                                                                                                                   |
+| Request body limit of at least `100 MiB`                             | Server files over 95 MiB are uploaded as chunks of at most 95 MiB, and smaller ones are batched to the same size. Admin asset uploads are not chunked and the Panel puts no limit on them, so here the proxy is the only cap                                                                          |
+| Pass the visitor's hostname through, as `Host` or `X-Forwarded-Host` | Only matters when the Panel answers on more than one hostname, which is what **Additional URLs** is for. Every example preserves `Host`. Set `X-Forwarded-Host` yourself rather than passing on one the visitor sent, which would let them choose which configured URL goes into password-reset links |
+| Set `X-Forwarded-For` and `X-Real-IP`                                | Real client IPs for logs and rate limiting. Overwrite `X-Real-IP` with the connecting address; a visitor's own value can otherwise reach the Panel                                                                                                                                                    |
+| Stream managed database imports and exports with no body limit       | Importing a database dump sends the whole file as one request to `/api/client/servers/<id>/databases/instances/<id>/import` (or `.../databases/<id>/import`), and the Panel only answers once the import has finished. Exports come back the same way from `.../export`                               |
+| Stream `/wings-proxy/` instead of buffering it                       | On the All-in-One image, and on a node in Wings Proxy Mode, browsers reach Wings through the Panel. See [All-in-One and Wings Proxy Mode](#all-in-one-and-wings-proxy-mode)                                                                                                                           |
+| Stream `/api/remote/backups/` with no body limit                     | Every node makes its backup requests here. Most are small, but some carry a whole backup as one streamed request, in either direction, and the Panel limits neither                                                                                                                                   |
+| No CORS headers and no `Content-Security-Policy`                     | The Panel sends its own CSP, `X-Frame-Options` and `X-Content-Type-Options`, and sandboxes the file previews it serves. A copy from the proxy either overrides that or makes the browser reject the response                                                                                          |
+| No `Cache-Control` or `ETag` overrides                               | The Panel sets its own: `public, max-age=31536000, immutable` for the content-hashed files under `/assets/`, and `no-cache` with an `ETag` for the page and everything else. Forcing a long cache on the page makes browsers keep an old frontend after an update                                     |
+| Compression is optional                                              | The Panel already gzips JSON, JavaScript, SVG and text responses of 1 KiB or more. Proxy compression doesn't hurt, but it adds nothing for those                                                                                                                                                      |
+| No `X-Robots-Tag`                                                    | Indexing is [**Allow Search Engine Indexing**](../features/admin/settings.md#metadata) under Admin → Settings → Metadata. The header overrides that setting instead of following it, because crawlers apply whichever of the header and the page's `<meta name="robots">` tag is stricter             |
 
 Pick the proxy you use:
 
@@ -276,6 +277,8 @@ sudo systemctl reload httpd
 
 ::::
 
+The configuration sets no request body limit. Apache doesn't apply `LimitRequestBody` to requests it forwards with `ProxyPass`, so uploads, Wings' backup requests and database imports all reach the Panel whatever their size.
+
 ::: details Apache older than 2.4.47
 Check with `apache2 -v` (or `httpd -v`). Older releases don't understand the `upgrade=websocket` parameter and reject the configuration. Remove `upgrade=websocket` from the `ProxyPass` line and add these lines above it to route WebSocket requests through `mod_proxy_wstunnel` instead:
 
@@ -284,13 +287,13 @@ Check with `apache2 -v` (or `httpd -v`). Older releases don't understand the `up
 
 === Caddy
 
-Caddy obtains and renews the certificate on its own, passes WebSockets through, never buffers a whole body unless you ask it to, and sets `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host`. It does not set `X-Real-IP`, which the Panel does not need when `X-Forwarded-For` is there. Make sure ports `80` and `443` are reachable from the internet before starting it, because that is how Caddy proves it owns the domain.
+Caddy obtains and renews the certificate on its own, passes WebSockets through, never buffers a whole body unless you ask it to, and sets `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host`. It passes a client's own `X-Real-IP` through untouched, so the `header_up` line below replaces it with the address Caddy sees. Make sure ports `80` and `443` are reachable from the internet before starting it, because that is how Caddy proves it owns the domain.
 
 Replace the contents of `/etc/caddy/Caddyfile` (or add this block to it if Caddy already serves other sites):
 
 <<< @/snippets/reverse-proxies/panel/Caddyfile{text}
 
-The `@limited` matcher keeps the body limit off `/api/remote/backups/`, where Wings sends its backup requests. Leave out `encode`, `request_buffers` and `response_buffers`. The Panel's assets are already compressed, and compressing downloads again breaks the range requests a resumed download needs.
+The `@limited` matcher keeps the body limit off `/api/remote/backups/`, where Wings sends its backup requests, and off managed database imports. Leave out `encode`, `request_buffers` and `response_buffers`. The Panel's assets are already compressed, and compressing downloads again breaks the range requests a resumed download needs.
 
 Then validate and reload:
 
@@ -313,7 +316,7 @@ Traefik forwards WebSockets, sets `X-Forwarded-For` and `X-Forwarded-Proto`, and
 
 <<< @/snippets/reverse-proxies/panel/traefik-entrypoint.yml{yaml}
 
-A backup restore can arrive as a single request too. If yours can take longer than an hour, set `readTimeout` to `0`, which disables it.
+A backup restore or a database import can arrive as a single request too. If yours can take longer than an hour, set `readTimeout` to `0`, which disables it.
 
 Apply the compose change with `sudo docker compose up -d`; Traefik picks the container up within a few seconds. A static configuration change needs Traefik itself restarted.
 
@@ -330,9 +333,11 @@ Nginx Proxy Manager runs as a container, so it reaches the Panel over a shared D
 
 5. Save.
 
-Nginx Proxy Manager sets `X-Forwarded-For`, `X-Real-IP` and `X-Forwarded-Proto` on its own. The first block lifts its 2000 MB body limit for the backup requests Wings sends; the second is only reached on the All-in-One image or with Wings Proxy Mode. Both raise its `90s` timeouts and turn off its response buffering. For a lower limit everywhere else, add `client_max_body_size 128M;` there as well.
+Nginx Proxy Manager sets `X-Forwarded-For`, `X-Real-IP` and `X-Forwarded-Proto` on its own. The first block lifts its 2000 MB body limit for the backup requests Wings sends, and the second does the same for managed database imports and exports; the third is only reached on the All-in-One image or with Wings Proxy Mode. All three raise its `90s` timeouts and turn off its response buffering. For a lower limit everywhere else, add `client_max_body_size 128M;` there as well.
 
 Use `$http_connection`, not the `$connection_upgrade` map from the Nginx tab: Nginx Proxy Manager never defines that map. The `include` lines reuse the forward host, port and headers from the **Details** tab.
+
+Nginx Proxy Manager passes an `X-Forwarded-Host` the visitor sent on to the Panel, and its generated `location /` can't be told otherwise from this tab. That only matters if you use **Additional URLs**: a visitor could then choose which of those URLs the Panel puts into a password-reset link. List only addresses you would be happy to see in such a link, or use another proxy.
 
 :::::
 
@@ -422,7 +427,7 @@ If your domain is proxied through Cloudflare (orange cloud), the proxy chain bec
 - **Set the SSL/TLS mode to Full (strict)** in the Cloudflare dashboard, so Cloudflare verifies your certificate instead of connecting over plain HTTP.
 - **Keep non-HTTP hostnames DNS-only (grey cloud).** Cloudflare's proxy only carries HTTP and WebSocket traffic. SFTP (port `2022`), game server ports and the [private network](../../wings/advanced/private-network.md) tunnel do not pass through it. Give Wings nodes a hostname that resolves directly to the machine, or turn the proxy off for those records. The same applies to a standalone node's own hostname; see [Docker and Cloudflare](../../wings/next-steps/reverse-proxy.md#docker-and-cloudflare) on the Wings guide.
 
-Cloudflare also caps the size of a single request per plan (100 MB on Free), and that cap applies before your own body size limit. Server file uploads through the file manager are sent in chunks of at most 95 MiB, so they pass through Cloudflare on any plan. Admin asset uploads are not chunked and stay subject to the cap, and so do the backup requests Wings sends to `/api/remote/backups/`, since Wings reaches the Panel through Cloudflare as well.
+Cloudflare also caps the size of a single request per plan (100 MB on Free), and that cap applies before your own body size limit. Server file uploads through the file manager are sent in chunks of at most 95 MiB, so they pass through Cloudflare on any plan. Admin asset uploads and managed database imports are not chunked and stay subject to the cap, and so do the backup requests Wings sends to `/api/remote/backups/`, since Wings reaches the Panel through Cloudflare as well.
 
 ## Troubleshooting
 
@@ -441,7 +446,7 @@ Those WebSockets are the Panel's own, under `/api`, and go through `location /`.
 :::
 
 ::: details Uploads fail with `413 Request Entity Too Large` {open}
-Raise the body limit (`client_max_body_size`, `LimitRequestBody`, `max_size`) to at least `100 MiB`. On Caddy, check you wrote `128MiB` and not `100MB`.
+Raise the body limit (`client_max_body_size`, `max_size`) to at least `100 MiB`. On Caddy, check you wrote `128MiB` and not `100MB`.
 :::
 
 ::: details Large uploads or backup downloads through the Panel die partway through, always after about the same time {open}
@@ -454,6 +459,10 @@ Response buffering is on for `/wings-proxy/`. Set `proxy_buffering off` there on
 
 ::: details A backup or restore fails with `413`, or stops partway {open}
 Wings sends backup requests through `/api/remote/backups/`, which needs no body limit, buffering off and long timeouts. Add the dedicated block from [Step 2](#step-2-configure-the-proxy).
+:::
+
+::: details A database import fails with `413` or `504`, or reports an error although the data arrived {open}
+The import doesn't have its own block yet. It arrives as one request and is only answered once the import has finished, so it needs no body limit and long timeouts. Add the database import block from [Step 2](#step-2-configure-the-proxy). Behind Cloudflare, dumps over its per-plan request cap (100 MB on Free) can't be imported through the Panel at all.
 :::
 
 ::: details Activity shows `172.x.x.x` or `127.0.0.1` for every user, or rate limits trigger for everyone at once {open}

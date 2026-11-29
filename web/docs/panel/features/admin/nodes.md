@@ -5,9 +5,14 @@ description: Create and manage Calagopus nodes, from the connection settings and
 
 # Nodes
 
-A node is a machine running Wings that hosts servers. This page covers the admin UI surface; for the step-by-step setup of a new node, follow [Configuring a New Node](../../../wings/next-steps/configure-node.md).
+A node is a machine running Wings that hosts servers. For the step-by-step setup of a new node, follow [Configuring a New Node](../../../wings/next-steps/configure-node.md).
 
-The list shows a health indicator, ID, Name, Location, **Servers** (how many servers it hosts), and Created timestamp for each node. The heart is green when the panel can reach Wings, yellow and pulsing when a Wings update is available, grey when the latest version could not be determined, and broken red when the node is unreachable.
+The list shows a health indicator, ID, Name, Location, **Servers** (how many servers it hosts), and Created timestamp for each node. The health heart is:
+
+- green when the panel can reach Wings
+- yellow and pulsing when a Wings update is available
+- grey when the latest version could not be determined
+- broken red when the node is unreachable
 
 Next to the name, a badge shows whether the node can still take new servers:
 
@@ -18,7 +23,9 @@ Next to the name, a badge shows whether the node can still take new servers:
 | **No Capacity** (orange)       | Allocated memory or disk has hit the node's limit.     |
 | **Deployment Disabled** (red)  | Deployment is turned off for this node.                |
 
-Hovering the badge shows allocated memory and disk against the node's limits, or "no node limit" where a limit is `0`. A red **Under Maintenance** badge sits alongside it while the node is in maintenance, and an All-in-One node (Wings built into the panel container) gets a purple heart after its badges, separate from the health heart in the first column.
+Hovering the badge shows allocated memory and disk against the node's limits, or "no node limit" where a limit is `0`.
+
+A red **Under Maintenance** badge sits alongside it while the node is in maintenance. An All-in-One node (Wings built into the panel container) gets a purple heart after its badges, separate from the health heart in the first column.
 
 ::: info
 The capacity states compare allocated memory (including reserved container overhead) and allocated disk against the node's configured limits, whichever of the two is worse: **Nearly Full** from 90%, **No Capacity** at 100% or over. A limit of `0` is unlimited and never counts toward either.

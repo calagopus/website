@@ -5,9 +5,11 @@ description: A tour of the Calagopus Admin area, the instance-wide side of the p
 
 # Admin
 
-The Admin area is the instance-wide side of the panel: nodes, servers, users, eggs, databases, and panel settings all live here. It's only visible to administrators: root admins (accounts with the **Admin** toggle, see [Users](./users.md)) and users granted admin permissions through a [Role](./roles.md). See the [Permissions Reference](../dashboard/permissions.md) for what each admin key covers.
+The Admin area is the instance-wide side of the panel, where nodes, servers, users, eggs, databases, and panel settings live.
 
-The sidebar starts with **Back** (returns to the dashboard) and **Home**, followed by these groups, and the [Quick actions](../dashboard/index.md#quick-actions) palette (`Ctrl+Space`) jumps to any of these pages by name:
+Only administrators see it: root admins (accounts with the **Admin** toggle, see [Users](./users.md)) and users granted admin permissions through a [Role](./roles.md). The [Permissions Reference](../dashboard/permissions.md) lists what each admin key covers.
+
+The [Quick actions](../dashboard/index.md#quick-actions) palette (`Ctrl+Space`) jumps to any admin page by name. The sidebar starts with **Back** (returns to the dashboard) and **Home**, followed by these groups:
 
 ## System
 

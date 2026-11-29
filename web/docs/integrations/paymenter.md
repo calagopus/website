@@ -5,7 +5,9 @@ description: The Paymenter module creates, suspends, upgrades and terminates ser
 
 # Paymenter
 
-The **Calagopus Paymenter module** is a server provisioning extension for [Paymenter](https://paymenter.org). It lets Paymenter automatically create, suspend, unsuspend, upgrade, and terminate Calagopus servers as part of your billing workflow, shows customers a live summary of their server on the service page, and can optionally link customer accounts to the panel via OAuth so they log in with their Paymenter credentials.
+The **Calagopus Paymenter module** is a server provisioning extension for [Paymenter](https://paymenter.org). It lets Paymenter automatically create, suspend, unsuspend, upgrade, and terminate Calagopus servers as part of your billing workflow.
+
+The module also shows customers a live summary of their server on the service page, and can optionally link customer accounts to the panel via OAuth so they log in with their Paymenter credentials.
 
 ::: danger
 This module authenticates with an **admin API key**, which grants full administrative access to your panel (creating users, servers, reading every resource, and more). Treat it like a root password: store it only in Paymenter's encrypted configuration, never commit it anywhere, and rotate it immediately if it is ever exposed.
@@ -57,12 +59,12 @@ Live usage comes from the node. If the node can't be reached, the summary falls 
 
 3. Configure the server with the following fields:
 
-   | Field                     | Description                                                                        |
-   | ------------------------- | ---------------------------------------------------------------------------------- |
-   | **Panel URL**             | Full URL of your panel, e.g. `https://panel.example.com`.                          |
-   | **API Key**               | An admin API key for your Calagopus panel (stored encrypted).                      |
-   | **Default User Language** | Two-letter language code for newly created users. Defaults to `en`.                |
-   | **OAuth Provider UUID**   | Optional - used for account linking, see [below](#optional-oauth-account-linking). |
+   | Field                     | Description                                                                       |
+   | ------------------------- | --------------------------------------------------------------------------------- |
+   | **Panel URL**             | Full URL of your panel, e.g. `https://panel.example.com`.                         |
+   | **API Key**               | An admin API key for your Calagopus panel (stored encrypted).                     |
+   | **Default User Language** | Two-letter language code for newly created users. Defaults to `en`.               |
+   | **OAuth Provider UUID**   | Optional. Used for account linking; see [below](#optional-oauth-account-linking). |
 
 4. Click **Create**. On the saved server, use **Test Connection** next to the **Server** field to confirm Paymenter can reach the panel with the supplied key.
 
@@ -82,8 +84,8 @@ The **Nest**, **Egg**, **Node**, and **Location(s)** fields are populated live f
 
 You can deploy in one of two ways:
 
-- **Specific node** - pick a **Node**, and the module provisions onto the first available allocation on that node.
-- **Auto deploy** - leave the **Node** empty and select one or more **Location(s)**. Calagopus picks a node automatically, and assigns allocations according to the egg's configuration on the panel.
+- **Specific node**: pick a **Node**, and the module provisions onto the first available allocation on that node.
+- **Auto deploy**: leave the **Node** empty and select one or more **Location(s)**. Calagopus picks a node automatically, and assigns allocations according to the egg's configuration on the panel.
 
 If no node is selected and no locations are provided, provisioning fails with "No node or location UUIDs configured for this product.", so make sure at least one is set.
 
@@ -195,8 +197,8 @@ From now on, when a server is created for a customer, Paymenter links their pane
 
 Links are only created at server creation, so customers who already had a server before you set up OAuth have no link yet. You can backfill them in two ways:
 
-- **All at once** - on the saved Calagopus server in Paymenter, click **Sync All Users** next to the **OAuth Provider UUID** field. This queues a background sweep over every customer who owns a service on that server, so it needs a running queue worker. Save any pending changes first, since the sweep uses the saved configuration.
-- **One customer at a time** - go to **Calagopus OAuth Links** in the admin area, find the customer, and click **Sync** on their row.
+- **All at once**: on the saved Calagopus server in Paymenter, click **Sync All Users** next to the **OAuth Provider UUID** field. This queues a background sweep over every customer who owns a service on that server, so it needs a running queue worker. Save any pending changes first, since the sweep uses the saved configuration.
+- **One customer at a time**: go to **Calagopus OAuth Links** in the admin area, find the customer, and click **Sync** on their row.
 
 ![Paymenter OAuth Provider UUID field with a Sync All Users link](./images/paymenter/oauth-sync-all.webp)
 

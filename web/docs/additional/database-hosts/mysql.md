@@ -5,7 +5,7 @@ description: Install and configure a MariaDB or MySQL server as a Calagopus data
 
 # MySQL (MariaDB)
 
-This guide explains how to install and configure a **MariaDB** (or MySQL) database server to use as a database host in the Calagopus Panel. Once set up, your users will be able to create databases for their game servers directly from the panel.
+Set up a MariaDB (or MySQL) server as a database host in the Calagopus Panel, so your users can create databases for their game servers directly from the panel.
 
 ::: info
 The panel connects to this host using a privileged account to provision databases and users on demand. Each game server then receives its own isolated credentials.

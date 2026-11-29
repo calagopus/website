@@ -5,11 +5,10 @@ description: Group Calagopus nodes into locations, set an inherited backup confi
 
 # Locations
 
-Locations group nodes together, usually by region or provider. They do three things:
+Locations group nodes together, usually by region or provider. Every node belongs to exactly one location, and the location's **Nodes** tab lists them. A location also passes two things down to its nodes:
 
-- **Organize nodes**: every node belongs to exactly one location, and the location's **Nodes** tab lists them.
-- **Backup configuration inheritance**: nodes without their own backup configuration use the one set on their location.
-- **Database host attachment**: database hosts and database agent hosts attached to a location are available to every node in it, without attaching them to each node individually.
+- Nodes without their own backup configuration use the one set on their location.
+- Database hosts and database agent hosts attached to a location are available to every node in it, without attaching them to each node individually.
 
 You need at least one location before you can create nodes; the Nodes page prompts you to create one if none exist. For the full node setup walkthrough, see [Configuring a New Node](../../../wings/next-steps/configure-node.md).
 

@@ -1,17 +1,16 @@
 ---
-next: false
 description: How Calagopus extensions store and serve files through the Panel's Storage abstraction, which targets the local filesystem or an S3-compatible bucket.
 ---
 
 # File Storage
 
-Some extensions need to store files that don't fit in a database row, such as user uploads, generated reports, exports or cached external assets. The Panel handles this through a `Storage` abstraction available at `state.storage`, which routes file operations to either the local filesystem or an S3-compatible bucket depending on what the operator has configured.
+The Panel's `Storage` abstraction, available at `state.storage`, stores files that don't fit in a database row, such as user uploads, generated reports, exports or cached external assets.
 
-Going through `state.storage` instead of calling `tokio::fs` directly means your extension works on any deployment. A single VPS uses the filesystem, a horizontally scaled deployment configures S3, and your code is the same in both cases: the same `store(...)`, `remove(...)` and public URLs.
+It routes file operations to either the local filesystem or an S3-compatible bucket, depending on what the operator has configured. A single VPS uses the filesystem, and a horizontally scaled deployment configures S3.
 
-This page covers the storage API, the convention around well-known directory prefixes, and a handful of escape hatches for cases the high-level API doesn't fit.
+Going through `state.storage` instead of calling `tokio::fs` directly means your extension works on any deployment. Your code is the same in both cases: the same `store(...)`, `remove(...)` and public URLs.
 
-## The Three Operations You'll Actually Use
+## The Three Main Operations
 
 Most extensions only ever need three methods on `state.storage`:
 
@@ -93,8 +92,8 @@ The "publicly accessible" distinction is enforced by the Panel's HTTP layer, not
 
 The most common pattern for extensions:
 
-- **User-facing files that anyone with the link can see** (display avatars, exported chart images, etc.) → `publicdata/extensions/dev.yourname.my-feature/...`
-- **Files that should require authentication** (private user data, internal exports, anything sensitive) → `privatedata/extensions/dev.yourname.my-feature/...` and serve them through your own permissioned route.
+- **User-facing files that anyone with the link can see** (display avatars, exported chart images, etc.) go under `publicdata/extensions/dev.yourname.my-feature/...`.
+- **Files that should require authentication** (private user data, internal exports, anything sensitive) go under `privatedata/extensions/dev.yourname.my-feature/...`, served through your own permissioned route.
 
 Both prefixes accept the same path shape. Picking between them is purely about whether you want anyone-with-the-URL access or not.
 
@@ -217,7 +216,7 @@ Two differences from `list` worth internalising:
 ::: warning Searching is O(subtree), and on S3 that's network
 Neither backend can do substring matching itself. On filesystem the Panel walks the directory tree; on S3 it issues `ListObjectsV2` **without a delimiter** across the whole prefix and filters the keys client-side, pulling up to 1000 keys per round trip. A search over a prefix holding tens of thousands of objects is many sequential API calls, and the cost falls on every keystroke if you wire it to a live-updating input.
 
-An internal scan cap bounds this at 10,000 entries walked per call. Past that the walk stops and you get whatever matched so far, without any sign the results were cut short. On a large bucket, a broad search is not just slow but _incomplete_.
+An internal scan cap bounds this at 10,000 entries walked per call. Past that the walk stops and you get whatever matched so far, without any sign the results were cut short. On a large bucket, a broad search is slow and can also be incomplete.
 
 Debounce anything user-driven, scope the search to the narrowest `directory` you can, and treat the result as a browse aid rather than an authoritative answer to "does this file exist".
 :::
@@ -237,8 +236,6 @@ let mut tempfile = NamedTempFile::new()?;
 // write to tempfile, hand it to a subprocess, do whatever
 // drops on scope exit, file is deleted automatically
 ```
-
-Use `state.storage` for things you want to keep; use `tempfile` for things you want to throw away.
 
 ## Cap Filesystem Access (Escape Hatch)
 
@@ -278,4 +275,4 @@ A few more reasons most extensions shouldn't reach for this:
 - The high-level `store` / `remove` / `retrieve_urls` API does what most code needs and is portable across both backends.
 - For temporary scratch space (which is the most common reason people _think_ they need raw filesystem access), the [tempfile](https://docs.rs/tempfile) crate is what you actually want.
 
-If you have a real need for cap-filesystem access, such as large directory operations the high-level API doesn't cover, this is the supported way. Otherwise, use the high-level API.
+If you do need cap-filesystem access, such as for large directory operations the high-level API doesn't cover, this is the supported way to get it.

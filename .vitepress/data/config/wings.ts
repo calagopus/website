@@ -61,7 +61,7 @@ export const wingsConfigDoc: ConfigDoc = {
         },
         {
           key: 'api.ssl.enabled',
-          description: 'Determines whether HTTPS is enabled for the Wings API to ensure encrypted communication.',
+          description: 'Whether the Wings API is served over HTTPS.',
           default: false,
         },
         {
@@ -196,7 +196,7 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'api.max_jwt_uses',
           description:
-            'The number of times a single JWT can be used for a download or backup before it is invalidated. This provides a security layer to prevent the reuse of temporary access tokens for file and backup downloads.',
+            'The number of times a single JWT can be used for a download or backup before it is invalidated. This limits how often a temporary access token for a file or backup download can be reused.',
           default: 5,
         },
         {
@@ -384,7 +384,7 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'system.passwd.enabled',
           description:
-            'Whether to enable dynamic generation of `/etc/passwd` files inside containers to ensure proper username resolution.',
+            'Whether to enable dynamic generation of `/etc/passwd` files inside containers, so usernames resolve correctly.',
           default: false,
           platforms: ['unix'],
         },
@@ -1138,7 +1138,7 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'docker.network.interfaces.v4.enabled',
           description:
-            'Whether to enable IPv4 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true` - Wings refuses to create the network if both are disabled.',
+            'Whether to enable IPv4 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true`; Wings refuses to create the network if both are disabled.',
           default: true,
         },
         {
@@ -1155,7 +1155,7 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'docker.network.interfaces.v6.enabled',
           description:
-            'Whether to enable IPv6 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true` - Wings refuses to create the network if both are disabled.',
+            'Whether to enable IPv6 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true`; Wings refuses to create the network if both are disabled.',
           default: true,
         },
         {
@@ -1415,13 +1415,13 @@ export const wingsConfigDoc: ConfigDoc = {
         {
           key: 'docker.overhead.multipliers',
           description:
-            'A map of specific memory thresholds to custom multipliers, allowing for granular overhead control based on server size.',
+            'A map of specific memory thresholds to custom multipliers, so the overhead can vary with server size.',
           default: {},
         },
         {
           key: 'docker.userns_mode',
           description:
-            'The user namespace mode for containers, used to isolate container users from host users for enhanced security. Left empty with `system.user.rootless.enabled` on, Wings derives `keep-id:uid=<container_uid>,gid=<container_gid>` from the rootless settings; setting it explicitly opts out of that and is passed through untouched.',
+            'The user namespace mode for containers, used to isolate container users from host users. Left empty with `system.user.rootless.enabled` on, Wings derives `keep-id:uid=<container_uid>,gid=<container_gid>` from the rootless settings; setting it explicitly opts out of that and is passed through untouched.',
           default: '',
         },
         {
@@ -1638,7 +1638,7 @@ export const wingsConfigDoc: ConfigDoc = {
   ],
   example: {
     title: 'Example Config',
-    body: 'The following is an example of a standard generated `config.yml` for Wings with standard values. A handful of defaults differ between platforms (mainly paths and the Unix-only `passwd`/`machine_id` sections), so both are shown below.',
+    body: 'This is a standard generated `config.yml` for Wings with default values. A handful of defaults differ between platforms (mainly paths and the Unix-only `passwd`/`machine_id` sections), so both are shown below.',
     platforms: [
       { id: 'unix', label: 'Unix' },
       { id: 'windows', label: 'Windows' },

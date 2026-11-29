@@ -7,7 +7,7 @@ description: Enforce per-server disk limits with XFS project quotas, which apply
 
 ## What is it?
 
-The `xfs_quota` disk limiter uses [XFS Quotas](https://man7.org/linux/man-pages/man8/xfs_quota.8.html) to enforce per-server disk limits. Unlike [BTRFS](./btrfs-subvolume.md) and [ZFS](./zfs-dataset.md), which require each server to have its own subvolume or dataset, XFS project quotas apply to an arbitrary _directory tree_. This means existing server directories can be brought under the limiter without any data movement - a Wings restart is enough.
+The `xfs_quota` disk limiter uses [XFS Quotas](https://man7.org/linux/man-pages/man8/xfs_quota.8.html) to enforce per-server disk limits. Unlike [BTRFS](./btrfs-subvolume.md) and [ZFS](./zfs-dataset.md), which require each server to have its own subvolume or dataset, XFS project quotas apply to an arbitrary _directory tree_. This means existing server directories can be brought under the limiter without any data movement; a Wings restart is enough.
 
 Wings assigns each server a deterministic project ID (derived from the first four bytes of the server UUID), registers it in `/etc/projects`, initializes the tree with `xfs_quota -x -c 'project -s <id>'`, and enforces the limit with `xfs_quota -x -c 'limit -p bsoft=<N>m bhard=<N>m <id>'`. Usage is polled every 5 seconds with `xfs_quota -x -c 'report -p -b -N'`. Since Wings 1.2.10 that value is also the disk usage the Panel shows for the server. Older versions mixed it with the size from Wings' own file scan, so the shown usage could jump between the two.
 
@@ -31,7 +31,7 @@ If `prjquota` appears in the mount options, the option is active. If it does not
 
 - **Mount-time setup requirement.** `prjquota` cannot be enabled on a running filesystem. Enabling it on the root filesystem requires a reboot. This is the main friction point compared to Btrfs/ZFS, which can have quotas enabled online.
 - **Shared `/etc/projects` file.** Wings atomically rewrites `/etc/projects` each time it adds or removes a server. If you have other tooling on the host that also writes to `/etc/projects`, coordinate carefully: Wings does not merge with unknown entries, but it will preserve any lines it does not own (any line not starting with a project ID Wings manages). A per-server file lock inside Wings prevents concurrent server operations from racing on the file.
-- **No `/etc/projid`.** Wings works with numeric project IDs directly and does not touch `/etc/projid`, which is the file that would normally map symbolic names to IDs. This is intentional: there are no symbolic names to manage - but if you go looking for project entries by name, you won't find them there.
+- **No `/etc/projid`.** Wings works with numeric project IDs directly and does not touch `/etc/projid`, which is the file that would normally map symbolic names to IDs. This is intentional, since there are no symbolic names to manage, but it means you won't find project entries there by name.
 
 ## Migrating existing servers
 

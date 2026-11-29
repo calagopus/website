@@ -1,6 +1,6 @@
 ---
 title: Docker DB Agent Installation
-description: Install the Calagopus DB Agent with Docker. DB Agent is the database proxy and provisioning agent that runs PostgreSQL, MariaDB/MySQL, MongoDB, Redis, and ClickHouse containers.
+description: 'Install Calagopus DB Agent with Docker. It runs PostgreSQL, MariaDB/MySQL, MongoDB, Redis and ClickHouse containers for your servers.'
 ---
 
 # Docker DB Agent Installation

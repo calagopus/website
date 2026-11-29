@@ -5,7 +5,9 @@ description: Ship operator-facing shell commands with your extension instead of 
 
 # CLI Commands
 
-Some features are better as a command the operator runs from the shell than as an HTTP route: regenerating cached data, a one-off migration helper, a support tool that disables 2FA for a locked-out user, or a `version` command that prints build info. Extensions can add their own top-level commands to the `panel-rs` CLI.
+Extensions can add their own top-level commands to the `panel-rs` CLI, for jobs the operator runs from the shell instead of through an HTTP route.
+
+Examples are regenerating cached data, a one-off migration helper, a support tool that disables 2FA for a locked-out user, or a `version` command that prints build info.
 
 Commands are built with [clap](https://docs.rs/clap). The extension side is a thin wrapper that registers command groups and commands with the Panel's root CLI parser. The examples below cover the basics; clap's docs have the rest.
 
@@ -107,7 +109,7 @@ pub trait CliCommand<A: Args> {
 }
 ```
 
-- **`get_command`** lets you customize the `clap::Command` beyond what `#[derive(Args)]` produces such as adding aliases, changing help text, or registering arguments that can't be struct fields. For simple commands, return `command` unchanged.
+- **`get_command`** lets you customize the `clap::Command` beyond what `#[derive(Args)]` produces, such as adding aliases, changing help text, or registering arguments that can't be struct fields. For simple commands, return `command` unchanged.
 - **`get_executor`** returns the async function that runs when the command is invoked. It receives an `Option<Arc<Env>>` (the parsed environment, if available) and the `ArgMatches` from clap, and returns `Result<i32, anyhow::Error>` where the `i32` is the process exit code.
 
 The simplest possible command prints a version string and takes no arguments:

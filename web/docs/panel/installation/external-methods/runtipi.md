@@ -8,7 +8,7 @@ description: Install Calagopus on Runtipi from the Calagopus Tipi App Store, as 
 Calagopus is available for [Runtipi](https://runtipi.io/) through the [Calagopus Tipi App Store](https://github.com/calagopus/tipi-appstore). Each app bundles its own PostgreSQL and Valkey containers, and Runtipi generates the encryption key for you, so there is nothing to configure before installing.
 
 ::: info Running game servers on a home server
-Wings will run fine on Runtipi, but game servers are CPU- and RAM-intensive workloads that compete with your other Runtipi apps. This is well-suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
+Wings will run fine on Runtipi, but game servers are CPU- and RAM-intensive workloads that compete with your other Runtipi apps. This is well suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
 :::
 
 ## 1. Add the App Store

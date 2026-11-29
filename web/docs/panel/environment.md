@@ -112,7 +112,7 @@ Default: `APP_DEBUG=false`
 
 ## APP_REQUEST_LOG_LIMIT <Badge type="info" text="Optional" />
 
-The number of HTTP requests the Panel writes a log line for each second, so a traffic spike cannot bury everything else in the log. Once the budget for a second is spent the remaining requests are counted rather than logged, and the count is reported as a `suppressed N http request log lines (APP_REQUEST_LOG_LIMIT = 250)` line the next time a request gets through - if traffic stops, the summary waits until it resumes. The budget covers the whole process, not each route or client. Set to `0` to log every request. A value that is not a number stops the Panel from starting.
+The number of HTTP requests the Panel writes a log line for each second, so a traffic spike cannot bury everything else in the log. Once the budget for a second is spent the remaining requests are counted rather than logged, and the count is reported as a `suppressed N http request log lines (APP_REQUEST_LOG_LIMIT = 250)` line the next time a request gets through. If traffic stops, the summary waits until it resumes. The budget covers the whole process, not each route or client. Set to `0` to log every request. A value that is not a number stops the Panel from starting.
 
 Default: `APP_REQUEST_LOG_LIMIT=250`
 
@@ -169,7 +169,7 @@ Default: `APP_DISABLE_EXTENSION_MANAGEMENT=false`
 
 ## APP_USE_DECRYPTION_CACHE <Badge type="info" text="Optional" />
 
-When enabled, decrypted secrets are kept in the Panel process memory for 30 seconds so repeated reads skip the decryption step. They are never written to Redis. Improves performance but means decrypted values stay in memory longer - evaluate against your threat model before enabling.
+When enabled, decrypted secrets are kept in the Panel process memory for 30 seconds so repeated reads skip the decryption step. They are never written to Redis. Improves performance but means decrypted values stay in memory longer, so weigh it against your threat model before enabling it.
 
 Default: `APP_USE_DECRYPTION_CACHE=false`
 
@@ -181,7 +181,7 @@ Default: `APP_USE_INTERNAL_CACHE=true`
 
 ## APP_TRUSTED_PROXIES <Badge type="info" text="Optional" />
 
-Comma-separated list of trusted proxy IP addresses or CIDR ranges. Required when running behind a reverse proxy or load balancer to ensure correct client IP addresses are used for logging and rate limiting.
+Comma-separated list of trusted proxy IP addresses or CIDR ranges. Required when running behind a reverse proxy or load balancer, so the Panel uses the correct client IP addresses for logging and rate limiting.
 
 ```plaintext
 APP_TRUSTED_PROXIES=192.168.178.0/24,10.0.0.0/8

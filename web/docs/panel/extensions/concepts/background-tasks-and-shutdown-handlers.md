@@ -7,7 +7,7 @@ description: Run extension work on your own schedule with background tasks, and 
 
 Routes and CLI commands run when someone asks for something. Background tasks and shutdown handlers run on their own: polling an external API every few minutes, expiring stale cache entries hourly, or flushing pending writes before the process exits.
 
-Both work the same way: you register a function and the Panel calls it at the right time. This page covers the details that matter: which instance runs tasks, how to pace a loop, and what shutdown does to work in progress.
+Both work the same way: you register a function and the Panel calls it at the right time. This page covers which instance runs tasks, how to pace a loop, and what shutdown does to work in progress.
 
 ## Background Tasks
 
@@ -57,9 +57,9 @@ builder
     .await;
 ```
 
-**Errors don't kill the task.** If your loop function returns `Err(...)`, the error is logged and sent to Sentry, and then the loop function is called again on the next iteration. That suits background work: a transient network failure should be logged and retried, not to silently stop the task for the rest of the process's lifetime. If you want to give up after N consecutive failures, track that yourself inside the closure.
+**Errors don't kill the task.** If your loop function returns `Err(...)`, the error is logged and sent to Sentry, and then the loop function is called again on the next iteration. That suits background work: a transient network failure should be logged and retried rather than silently stopping the task for the rest of the process's lifetime. If you want to give up after N consecutive failures, track that yourself inside the closure.
 
-**Panics don't kill the task either.** The Panel catches panics via `catch_unwind`, logs them, and records the panic message as the task's last error. Unlike an error, though, a panic _does_ end the loop: the task won't run again until the process restarts. Panics indicate bugs rather than operational failures.
+**Panics don't crash the Panel.** The Panel catches panics via `catch_unwind`, logs them, and records the panic message as the task's last error. Unlike an error, though, a panic _does_ end the loop: the task won't run again until the process restarts. Panics indicate bugs rather than operational failures.
 
 ### Scheduled Tasks (Cron)
 
@@ -140,7 +140,7 @@ The handler gets called once during graceful shutdown, before the process exits.
 
 ### Shutdown Handlers Run Everywhere
 
-Unlike background tasks, shutdown handlers run on **every** instance, primary or not. Every instance has its own local state, such as connections to close and buffers to flush.
+Unlike background tasks, shutdown handlers run on every instance, primary or not. Every instance has its own local state, such as connections to close and buffers to flush.
 
 If your handler only makes sense on the primary (because it wraps up coordinator work, say), check that yourself:
 
@@ -159,7 +159,7 @@ builder
 
 ### Interaction with Background Tasks
 
-When shutdown starts, **nothing tells a background task about it.** The Panel runs the shutdown handlers and then returns from `main`; the task loops keep running alongside the handlers the whole time, may even start a fresh iteration, and die wherever they happen to be when the runtime is torn down at process exit. This means:
+When shutdown starts, nothing tells a background task about it. The Panel runs the shutdown handlers and then returns from `main`; the task loops keep running alongside the handlers the whole time, may even start a fresh iteration, and die wherever they happen to be when the runtime is torn down at process exit. This means:
 
 - Anything your background task writes needs to be atomic from the database's perspective. Don't use background tasks for "start a multi-step transaction, commit at the end" workflows where being cut off at exit leaves data half-written.
 - If your background task has persistent state that needs flushing, **do the flushing in a shutdown handler, not in the task's own cleanup code**. A shutdown handler is the only hook that's guaranteed to run during shutdown; a task has no cleanup phase of its own.

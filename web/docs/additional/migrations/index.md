@@ -2,17 +2,56 @@
 description: Migrate to Calagopus from Pterodactyl or Pelican, or move an existing Calagopus install between Docker and standalone deployments.
 ---
 
+<script setup>
+import { faBoxesStacked, faFileImport, faServer, faTerminal } from '@fortawesome/free-solid-svg-icons'
+import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
+
+const fromPanels = [
+  {
+    icon: faFileImport,
+    title: 'From Pterodactyl',
+    text: 'Import users, servers, nodes and eggs from a Pterodactyl database into a fresh Calagopus install.',
+    href: '/docs/additional/migrations/pterodactyl',
+  },
+  {
+    icon: faFileImport,
+    title: 'From Pelican',
+    text: 'Import users, servers, nodes and eggs from a Pelican database into a fresh Calagopus install.',
+    href: '/docs/additional/migrations/pelican',
+  },
+  {
+    icon: faServer,
+    title: 'Wings nodes',
+    text: 'Replace Pterodactyl or Pelican Wings with Calagopus Wings on an existing node.',
+    href: '/docs/additional/migrations/wings',
+  },
+]
+
+const betweenInstalls = [
+  {
+    icon: faBoxesStacked,
+    title: 'Standalone to Docker Compose',
+    text: 'Move a standalone Calagopus install into Docker Compose.',
+    href: '/docs/additional/migrations/calagopus/docker',
+  },
+  {
+    icon: faTerminal,
+    title: 'Docker to standalone',
+    text: 'Move a Calagopus install in Docker to a standalone install.',
+    href: '/docs/additional/migrations/calagopus/standalone',
+  },
+]
+</script>
+
 # Migrations
 
-Pick the guide for what you're doing:
+Coming from Pterodactyl or Pelican:
 
-| You want to                                                     | Guide                                                |
-| --------------------------------------------------------------- | ---------------------------------------------------- |
-| Move from Pterodactyl to Calagopus                              | [Migrating from Pterodactyl](./pterodactyl.md)       |
-| Move from Pelican to Calagopus                                  | [Migrating from Pelican](./pelican.md)               |
-| Move an existing Pterodactyl or Pelican node to Calagopus Wings | [Migrating Wings Nodes](./wings.md)                  |
-| Move a standalone Calagopus install to Docker                   | [Migrating to Docker Compose](./calagopus/docker.md) |
-| Move a Calagopus install in Docker to standalone                | [Migrating to Standalone](./calagopus/standalone.md) |
+<LinkCards :items="fromPanels" :columns="3" />
+
+Moving an existing Calagopus install:
+
+<LinkCards :items="betweenInstalls" :columns="2" />
 
 ## Resetting the Calagopus Database
 

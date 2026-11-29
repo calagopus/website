@@ -5,8 +5,6 @@ description: Set up Google OAuth login for your Calagopus Panel, from creating t
 
 # Google OAuth Setup
 
-This guide walks through setting up Google OAuth for your Calagopus Panel.
-
 ::: warning
 Google's login page leaks your email address in the `Developer info` popup, opened by clicking the app name:
 ![App Name](./files/images/google/warning.webp)

@@ -5,7 +5,7 @@ description: Make host devices available to server containers, with per-node and
 
 # Devices
 
-**Storage → Devices** defines host devices that server containers may use, such as a GPU render device at `/dev/dri/renderD128`. Unlike [mounts](./mounts.md), which share directories, devices pass through a Unix character or block device with specific access permissions.
+**Storage** > **Devices** defines host devices that server containers may use, such as a GPU render device at `/dev/dri/renderD128`. Unlike [mounts](./mounts.md), which share directories, devices pass through a Unix character or block device with specific access permissions.
 
 ![Devices list](./images/devices/list.webp)
 
@@ -58,7 +58,7 @@ Opening a device shows **General**, **Eggs**, **Nodes**, and **Servers** tabs. *
 
 1. In **Eggs**, add the eggs allowed to use the device.
 2. In **Nodes**, add the nodes where that device exists at the configured source path.
-3. Open a server's admin **Devices** tab and attach the device, or enable **User Attachable** so users can do so from **Mounts → Devices**.
+3. Open a server's admin **Devices** tab and attach the device, or enable **User Attachable** so users can do so from **Mounts** > **Devices**.
 
 ![Eggs eligible to use the device](./images/devices/eggs.webp)
 

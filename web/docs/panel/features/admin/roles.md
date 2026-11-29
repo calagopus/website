@@ -5,7 +5,7 @@ description: Give staff scoped admin access with roles, named sets of admin and 
 
 # Roles
 
-**Roles** under **Users & Access** are named permission sets you assign to users, the way to give staff scoped access without handing out the full **Admin** flag. A role bundles two lists:
+**Roles** under **Users & Access** are named permission sets you assign to users. They give staff scoped access without handing out the full **Admin** flag. A role bundles two lists:
 
 - **Admin Permissions** control which admin-area actions its holders can perform, like `servers.read` or `nodes.create`.
 - **Server Permissions** are the same keys [subusers](../server/subusers.md) use, granted on every server the holder can open, on top of whatever they already have as owner or subuser. Combined with the `servers.read` admin permission, that effectively applies them panel-wide.
@@ -37,7 +37,7 @@ Finish with **Save** (or **Save & Stay** when creating). An existing role also o
 Changing a role's permissions or **Require Two Factor**, or deleting the role, applies to its holders' open console and SFTP sessions too: Wings fetches their permissions again, and anyone who no longer has access (for example a holder without 2FA once it becomes required) is disconnected. See [When access changes](../../../about/security.md#when-access-changes).
 
 ::: warning
-Selecting `users.impersonate` shows a warning for good reason: it lets holders of this role impersonate other users. Be cautious assigning it to roles with less trusted users, see [Impersonation](./users.md#impersonation) for the exact rules.
+Selecting `users.impersonate` shows a warning, because it lets holders of this role impersonate other users. Be cautious assigning it to roles with less trusted users. See [Impersonation](./users.md#impersonation) for the exact rules.
 
 ![Warning that the users.impersonate permission lets a role impersonate users](./images/roles/impersonate-warning.webp)
 

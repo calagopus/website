@@ -5,7 +5,9 @@ description: Show transient feedback from your extension with the Panel toast sy
 
 # Toasts
 
-Toasts are the Panel's transient feedback channel: the little cards that slide into a corner after you save a form or hit an error. Every "Settings saved." and "Something went wrong." in the Panel is a toast, and your extension raises them through the same API core pages use. There's no separate notification system for extensions, so your feedback lands in the corner the user is already watching.
+Toasts are the Panel's transient feedback: the little cards that slide into a corner after you save a form or hit an error. Your extension raises them through the same API core pages use.
+
+Every "Settings saved." and "Something went wrong." in the Panel is a toast. There's no separate notification system for extensions, so your feedback lands in the corner the user is already watching.
 
 ## The `useToast` Hook
 
@@ -188,7 +190,7 @@ addUndoableToast('Renamed 3 files.', () =>
 );
 ```
 
-**An undo can fail**: the file may have changed again, or the API may reject it. Check the result and report it instead of silently doing nothing. Also, **invalidate your queries in the undo path too**. The undo mutates state exactly like the original action did, and nothing re-fetches for you.
+An undo can fail: the file may have changed again, or the API may reject it. Check the result and report it instead of silently doing nothing. Also invalidate your queries in the undo path. The undo mutates state exactly like the original action did, and nothing re-fetches for you.
 
 ### Actions that can't be undone
 
@@ -301,7 +303,7 @@ lastMessage = next;
 
 ### They don't leave on their own
 
-This is the part to get right. A progress toast has no timeout, and by default no close button, so the only thing that takes it off the screen is your `dismissToast(id)`. Forget that call and the toast sits in the user's corner until they reload the page, with no way for them to get rid of it.
+A progress toast has no timeout, and by default no close button, so the only thing that takes it off the screen is your `dismissToast(id)`. Forget that call and the toast sits in the user's corner until they reload the page, with no way for them to get rid of it.
 
 Put the dismissal somewhere that runs on every path, including the failure one:
 
@@ -359,11 +361,11 @@ For [toast handlers](#intercepting-toasts), a pending toast that shows up is a `
 
 ### One owner, mounted once
 
-A progress toast outlives the thing that raised it, which makes _where_ you raise it a real decision. Raise one from a component that remounts on navigation and the user watches it disappear and slide back in every time they click a tab. Raise one from a component that renders twice and they get two toasts.
+A progress toast outlives the thing that raised it, so it matters _where_ you raise it. Raise one from a component that remounts on navigation and the user watches it disappear and slide back in every time they click a tab. Raise one from a component that renders twice and they get two toasts.
 
 Pick something that outlives the operation and mounts once, keep the id in a ref rather than state, and let an effect handle raise and dismiss. The Panel does this in two places worth copying from: `ServerStatusToast` mounts once per server and holds a single toast across every navigation inside that server, and `useUploadProgressToasts` keeps one toast per upload destination and drops it when that destination has nothing left in flight.
 
-Two Panel-specific pitfalls. Anything that reads a **context-scoped store**, usually `useServerStore`, has to read it in the component that owns the toast, not inside the message. Toast messages render inside the `ToastProvider`, which sits above those providers, so a message component that subscribes to the server store throws. And if you mount your owner in a place that virtual windows also render, gate it, or every open window raises its own copy into the same stack.
+Two Panel-specific pitfalls. Anything that reads a context-scoped store, usually `useServerStore`, has to read it in the component that owns the toast, not inside the message. Toast messages render inside the `ToastProvider`, which sits above those providers, so a message component that subscribes to the server store throws. And if you mount your owner in a place that virtual windows also render, gate it, or every open window raises its own copy into the same stack.
 
 ## Dismissing and Lifetime
 
@@ -394,7 +396,7 @@ Toasts stack in the order they're raised, and nothing dedupes them. Firing one p
 
 ## Position
 
-Which corner toasts appear in is a **user preference**, not an extension setting. It's the synced user setting `app::toast_position`, edited from the account page's Preferences card. The six options are `top_left`, `top_center`, `top_right`, `bottom_left`, `bottom_center`, and `bottom_right`.
+Which corner toasts appear in is a user preference, not an extension setting. It's the synced user setting `app::toast_position`, edited from the account page's Preferences card. The six options are `top_left`, `top_center`, `top_right`, `bottom_left`, `bottom_center`, and `bottom_right`.
 
 ::: warning
 The context exposes `toastPosition` for reading only; use it to position something of your own relative to the stack. Don't write the underlying setting from an extension: it moves _every_ toast in the Panel, core ones included, away from the corner the user deliberately chose.

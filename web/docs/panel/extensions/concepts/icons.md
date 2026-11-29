@@ -5,7 +5,9 @@ description: Pass icons to the Panel as Font Awesome definitions, React elements
 
 # Icons
 
-Since Panel 1.2.11 every icon slot in the extension API takes the same type, `IconLike`. A route icon, a context menu item, a permission group icon and your extension's `cardIcon` all accept a Font Awesome icon, a React element or a component. Before 1.2.11 some of these slots wanted an `IconDefinition` and others a rendered `ReactNode`, so you had to check each one.
+Since Panel 1.2.11 every icon slot in the extension API takes the same type, `IconLike`. A route icon, a context menu item, a permission group icon and your extension's `cardIcon` all accept a Font Awesome icon, a React element or a component.
+
+Before 1.2.11 some of these slots wanted an `IconDefinition` and others a rendered `ReactNode`, so you had to check each one.
 
 ## The `IconLike` Type
 

@@ -5,9 +5,11 @@ description: Set up Calagopus DB Agent templates, with ready-to-import presets f
 
 # Setting up Templates
 
-A template describes how DB Agent provisions a database of a given type. It is the database equivalent of an egg: it pins the container image(s), the environment, the resource limits, and the low-level container details (socket path, volumes, UID/GID) that DB Agent uses every time it spins up a new database from that template.
+A template describes how DB Agent provisions a database of a given type. It is the database equivalent of an egg.
 
-This guide first shows how to import one of the ready-made templates, then explains what each field means if you want to adapt or build your own.
+A template pins the container image(s), the environment, the resource limits, and the low-level container details (socket path, volumes, UID/GID). DB Agent uses them every time it spins up a new database from that template.
+
+Import one of the ready-made templates below, or read the field reference to adapt one or build your own.
 
 ### Example files
 

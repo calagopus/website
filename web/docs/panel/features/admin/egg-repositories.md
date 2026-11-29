@@ -5,7 +5,9 @@ description: Connect Git repositories full of eggs, keep them synced automatical
 
 # Egg Repositories
 
-Egg repositories connect Git repositories containing egg definitions to your panel, so you can browse and install eggs without downloading files by hand. This page describes the admin surface; the full setup and usage walkthrough, including importing and updating eggs, lives in [Setting up Egg Repositories](../../next-steps/egg-repos.md). The eggs of all your repositories together are browsable in the [Egg Library](./egg-library.md).
+Egg repositories connect Git repositories of egg definitions to your panel, so you can browse and install eggs without downloading files by hand. The eggs of all your repositories are browsable together in the [Egg Library](./egg-library.md).
+
+For the full setup and usage walkthrough, including importing and updating eggs, see [Setting up Egg Repositories](../../next-steps/egg-repos.md).
 
 The list shows ID, Name, Description, **Git Repository**, **Eggs** (how many eggs the last sync found), and Created. Repositories you selected during the panel's first-time setup appear here already; use the search box to filter.
 

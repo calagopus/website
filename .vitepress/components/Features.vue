@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {
   faBolt,
-  faCircleInfo,
+  faChevronRight,
   faDesktop,
   faGlobe,
   faLock,
@@ -80,16 +80,22 @@ const features = [
   <section class="custom-features-wrapper" aria-labelledby="features-heading">
     <h2 id="features-heading" class="section-heading">Why Calagopus?</h2>
     <div class="custom-features-grid">
-      <Card v-for="feature in features" :key="feature.title" component="article" class="feature-card" padding="lg">
+      <Card
+        v-for="feature in features"
+        :key="feature.title"
+        :href="feature.link.href"
+        class="feature-card"
+        padding="lg"
+      >
         <ThemeIcon size="xl" variant="light" class="feature-icon" aria-hidden="true">
           <FontAwesomeIcon :icon="feature.icon" class="fa-icon" />
         </ThemeIcon>
         <h3 class="title">{{ feature.title }}</h3>
         <p class="details">{{ feature.details }}</p>
-        <a v-if="feature.link" :href="feature.link.href" class="link">
-          <FontAwesomeIcon :icon="faCircleInfo" class="fa-icon" aria-hidden="true" />
+        <span class="link">
           {{ feature.link.label }}
-        </a>
+          <FontAwesomeIcon :icon="faChevronRight" class="arrow" aria-hidden="true" />
+        </span>
       </Card>
     </div>
   </section>
@@ -177,15 +183,26 @@ const features = [
   text-decoration: none;
 }
 
-.link .fa-icon {
-  font-size: 12px;
-}
-
-.link:hover {
+.feature-card:hover .link,
+.feature-card:focus-visible .link {
   color: var(--vp-c-brand-2);
 }
 
-.link:hover .fa-icon {
-  color: var(--vp-c-brand-2);
+.arrow {
+  font-size: 10px;
+  transition: transform 190ms ease;
+}
+
+.feature-card:hover .arrow,
+.feature-card:focus-visible .arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card:hover .fa-icon,
+  .feature-card:hover .arrow,
+  .feature-card:focus-visible .arrow {
+    transform: none;
+  }
 }
 </style>

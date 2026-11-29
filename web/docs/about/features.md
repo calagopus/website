@@ -1,13 +1,13 @@
 ---
 title: Feature Reference
-description: A full list of Calagopus features and a side-by-side comparison with Pterodactyl, Pelican, and AMP. See what sets Calagopus apart.
+description: A full list of Calagopus features by category and a side-by-side comparison with Pterodactyl, Pelican, and AMP.
 ---
 
 # Feature Reference
 
 A categorized overview of what Calagopus offers, followed by a comparison with other panels wherever we're confident of the other panel's behavior. Categories with a comparison table are followed by an "Also included" list of further Calagopus-specific capabilities in that area.
 
-Pterodactyl and Pelican are compared against the current state of their public main branches, which may include features not yet in a tagged release. AMP is closed-source, so cells we cannot verify from source are left blank rather than guessed.
+Pterodactyl and Pelican are compared against the current state of their public main branches, which may include features not yet in a tagged release. AMP is closed-source, so cells we cannot verify from source are left blank.
 
 ## Highlights
 

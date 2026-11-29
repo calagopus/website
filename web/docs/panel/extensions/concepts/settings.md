@@ -5,9 +5,9 @@ description: Store your extension configuration with the Panel settings system i
 
 # Settings
 
-Say your extension needs an API key. Hardcoding it is out, an environment variable means restarting the Panel to change it, and a config file next to the binary is hard to keep in sync across deployments. Instead, the operator should paste the key into a field in the admin area and click Save.
+The settings API stores your extension's configuration in the Panel's database. You declare the data your extension needs to keep, and your handlers read or update it like any other Rust struct.
 
-The settings API does that. You declare the data your extension needs to keep, the Panel stores it in its database, and your handlers read or update it like any other Rust struct.
+Say your extension needs an API key. Hardcoding it is out, an environment variable means restarting the Panel to change it, and a config file next to the binary is hard to keep in sync across deployments. With settings, the operator pastes the key into a field in the admin area and clicks Save.
 
 There are three steps: define a struct, tell the Panel how to turn it into rows and back, and register the deserializer so the Panel uses your types.
 
@@ -91,7 +91,7 @@ impl SettingsDeserializeExt for ExtensionSettingsDataDeserializer {
 }
 ```
 
-It is the same two ideas repeated. On the serialize side, `write_raw_setting(key, value)` tells the Panel to save that key as that value, chained once per field. On the deserialize side, `take_raw_setting(key)` reads it back as an `Option<CompactString>`, and you decide what to do if it's missing (in the example above, fall back to empty string or `false`). `read_raw_setting` is the non-consuming twin, for a value you need to look at twice.
+On the serialize side, `write_raw_setting(key, value)` tells the Panel to save that key as that value, chained once per field. On the deserialize side, `take_raw_setting(key)` reads it back as an `Option<CompactString>`, and you decide what to do if it's missing (in the example above, fall back to empty string or `false`). `read_raw_setting` is the non-consuming twin, for a value you need to look at twice.
 
 The example does a couple of extra things worth calling out:
 
@@ -204,7 +204,7 @@ async fn load_api_key(state: &State) -> Result<String, anyhow::Error> {
 }
 ```
 
-Two calls. `state.settings.get().await?` gives you a snapshot of the current settings store. `.find_extension_settings::<T>()?` walks every extension's settings and returns the first one that downcasts to your struct type. From there it's a plain reference. `get_extension_settings("dev.yourname.test")` is the by-identifier variant, which is what you want when reading _another_ extension's settings. Both fail for a disabled extension, since its deserializer is never registered.
+`state.settings.get().await?` gives you a snapshot of the current settings store. `.find_extension_settings::<T>()?` walks every extension's settings and returns the first one that downcasts to your struct type. From there it's a plain reference. `get_extension_settings("dev.yourname.test")` is the by-identifier variant, which is what you want when reading _another_ extension's settings. Both fail for a disabled extension, since its deserializer is never registered.
 
 The type parameter on `find_extension_settings` is usually inferred from the annotation on the left-hand side (`let ext_settings: &ExtensionSettingsData = ...`), but you can also call it as `.find_extension_settings::<ExtensionSettingsData>()?` if the surrounding code doesn't disambiguate.
 
@@ -245,7 +245,7 @@ The `save()` call serializes **every** extension's settings, not just yours. Tha
 
 ## Reading Settings From a Route
 
-The most common place you'll actually do this is inside a route handler. The routing page covered this briefly; here it is in full context:
+Most settings reads happen inside a route handler. The routing page touches on this briefly; here is a complete handler:
 
 ```rs
 #[utoipa::path(get, path = "/", responses(
@@ -368,7 +368,7 @@ export default function ConfigurationPage() {
 
 **`form.isValid()`** is safe to call during render; it's a synchronous boolean that says whether the current values pass the schema. Use it to disable the submit button when there are outstanding errors, as shown above.
 
-**The save pattern** is the standard three-callback shape from [Frontend API Calls](./frontend-api.md#handling-errors): `.then` success toast → `.catch` error toast → `.finally` loading reset. `httpErrorToHuman` unpacks whatever the backend returned into a user-friendly string.
+**The save pattern** is the standard three-callback shape from [Frontend API Calls](./frontend-api.md#handling-errors): `.then` shows a success toast, `.catch` shows an error toast, and `.finally` resets the loading state. `httpErrorToHuman` unpacks whatever the backend returned into a user-friendly string.
 
 ### Custom Inputs
 

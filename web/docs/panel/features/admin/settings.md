@@ -7,7 +7,15 @@ description: Every panel-wide setting in the Calagopus admin area, from applicat
 
 Everything panel-wide that isn't its own admin page lives under `/admin/settings`, split into twelve category tabs. Saving any category requires the `settings.update` permission.
 
-Since Panel 1.2.11 some settings also need a root admin signed in with a session: anything on the [Mail](#mail) and [Storage](#storage) tabs, **URL**, **Additional URLs**, **Two-Factor Authentication Requirement**, **Accepted Two-Factor Methods**, **Email Two-Factor**, **Enable Password Login**, and the [Webauthn](#webauthn) **RP Id** and **RP Origin**. A role-based admin, or an API key (even a root admin's), can still save everything else, but a save that changes one of these is refused with "only administrators can change mail delivery, storage, panel urls, two-factor, password login or webauthn relying party settings".
+Since Panel 1.2.11, some settings also need a root admin signed in with a session:
+
+- anything on the [Mail](#mail) and [Storage](#storage) tabs
+- **URL** and **Additional URLs**
+- **Two-Factor Authentication Requirement**, **Accepted Two-Factor Methods**, and **Email Two-Factor**
+- **Enable Password Login**
+- the [Webauthn](#webauthn) **RP Id** and **RP Origin**
+
+A role-based admin, or an API key (even a root admin's), can still save everything else. A save that changes one of these is refused with "only administrators can change mail delivery, storage, panel urls, two-factor, password login or webauthn relying party settings".
 
 Unsaved changes stay in the form while you switch between settings tabs. Leaving settings with a draft prompts you to confirm. These drafts live only in the current page session; save each tab to keep its changes after a reload.
 
@@ -54,7 +62,7 @@ Four combinations are rejected when you save, with an error rather than a silent
 - _"at least one two-factor method must be accepted while two-factor is required"_: you cleared **Accepted Two-Factor Methods** while the requirement is anything other than None.
 - _"email two-factor and email verification require a mail transport to be configured"_: one of the two email options is on while [Mail](#mail) is set to no transport.
 - _"an enabled oauth provider is required before password login can be disabled"_: there is nothing left to sign in with, so turning off **Enable Password Login** would lock out the whole panel.
-- _"a link to an enabled oauth provider or a security key is required before password login can be disabled"_: the panel has a way in, but **you** do not. Link your own account first, or register a security key.
+- _"a link to an enabled oauth provider or a security key is required before password login can be disabled"_: the panel has a way in, but you do not. Link your own account first, or register a security key.
 
 Since Panel 1.2.10 the tabs catch these before you save:
 
@@ -83,13 +91,13 @@ Trailing slashes are stripped and duplicates of the main URL are dropped on save
 
 Controls the `<head>` of the panel's own page: what search engines record and what a link to your panel looks like when it is pasted into Discord, Slack, or a social app. These values are rendered into the HTML the panel serves, so they apply before anyone logs in.
 
-| Field                            | Description                                                                                                                                                                                                                                                                                                                                   |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Description**                  | Shown under the title in search results and link previews. Left empty it falls back to "Manage your game servers and services with _name_."                                                                                                                                                                                                   |
-| **Preview Image**                | The image shown in link previews (`og:image`). Suggests files uploaded under [Assets](./assets.md). Must be a PNG or JPEG, **not** an SVG, since most preview scrapers refuse SVG. A bare path is resolved against the panel **URL**; a full `http(s)://` address is used as is. Empty falls back to the panel's `android-chrome-512x512.png` |
-| **Twitter Card Type**            | **Summary** for a small square thumbnail, or **Summary with Large Image** for a full-width banner                                                                                                                                                                                                                                             |
-| **Theme Color**                  | Hex color that tints the browser UI on mobile and the accent bar on some link previews. Defaults to `#6c5ce7`                                                                                                                                                                                                                                 |
-| **Allow Search Engine Indexing** | On sends `robots: index, follow`; off sends `noindex, nofollow`                                                                                                                                                                                                                                                                               |
+| Field                            | Description                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Description**                  | Shown under the title in search results and link previews. Left empty it falls back to "Manage your game servers and services with _name_."                                                                                                                                                                                               |
+| **Preview Image**                | The image shown in link previews (`og:image`). Suggests files uploaded under [Assets](./assets.md). Must be a PNG or JPEG, not an SVG, since most preview scrapers refuse SVG. A bare path is resolved against the panel **URL**; a full `http(s)://` address is used as is. Empty falls back to the panel's `android-chrome-512x512.png` |
+| **Twitter Card Type**            | **Summary** for a small square thumbnail, or **Summary with Large Image** for a full-width banner                                                                                                                                                                                                                                         |
+| **Theme Color**                  | Hex color that tints the browser UI on mobile and the accent bar on some link previews. Defaults to `#6c5ce7`                                                                                                                                                                                                                             |
+| **Allow Search Engine Indexing** | On sends `robots: index, follow`; off sends `noindex, nofollow`                                                                                                                                                                                                                                                                           |
 
 **Autofill** fills **Description** and **Preview Image** with the defaults described above, and since Panel 1.2.10 also sets **App Name** and **Short App Name** to the panel **Name**.
 
@@ -120,7 +128,7 @@ The `apple-touch-icon` that iOS uses for home screen bookmarks follows these set
 A panel upgraded from 1.2.10 with an **App Icon** set gets it as one entry under **App Icons**, with **Sizes** `512x512` (or `any` for an SVG), so the manifest no longer lists it at 192x192 as well. Add a 192x192 entry if you want one.
 
 ::: info
-`noindex` is a request, not an access control. It asks well-behaved crawlers to stay out; it does not hide the panel. Keep a private panel behind real authentication rather than relying on this switch.
+`noindex` only asks well-behaved crawlers to stay out. It does not stop anyone from reaching the panel, so keep a private panel behind real authentication.
 :::
 
 ## Storage

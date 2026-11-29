@@ -1,6 +1,6 @@
 ---
 title: Wings Overview
-description: 'Overview of Calagopus Wings, the Rust node daemon that runs game servers in Docker containers: minimum requirements, supported CPU architectures, and the technical stack.'
+description: 'Minimum requirements, supported CPU architectures and the technical stack of Calagopus Wings, the daemon that runs game servers in Docker.'
 ---
 
 # Wings

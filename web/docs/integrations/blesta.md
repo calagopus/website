@@ -25,7 +25,7 @@ The module maps Blesta's service lifecycle onto the Calagopus admin API:
 | Edit / Change package | Updates the server's resource and feature limits, name, and egg variables to match the package configuration and the service's configurable options. |
 | Cancel                | Deletes the server from the panel, including its backups.                                                                                            |
 
-Clients are matched to panel users by the `external_id` `bl-<client id>`, so each client reuses the same panel account across all of their services. When the module creates a user and the panel reports that the email or username is already taken, it looks for a panel user with exactly the client's email address and links that account by setting its `external_id`. A clash on the username alone is never linked automatically - provisioning stops with an error so you can check who owns that account first.
+Clients are matched to panel users by the `external_id` `bl-<client id>`, so each client reuses the same panel account across all of their services. When the module creates a user and the panel reports that the email or username is already taken, it looks for a panel user with exactly the client's email address and links that account by setting its `external_id`. A clash on the username alone is never linked automatically. Provisioning stops with an error so you can check who owns that account first.
 
 Clients see a summary of their server when they expand the service in their services list:
 
@@ -88,8 +88,8 @@ The **Nest**, **Egg**, **Node**, and **Location** fields are populated live from
 
 You can deploy in one of two ways:
 
-- **Specific node** - pick a **Node**, and the module provisions onto the first available allocation on that node.
-- **Auto deploy** - leave the node on **-- Auto (use locations) --** and select one or more **Location(s)**. Calagopus picks a node and allocation automatically.
+- **Specific node**: pick a **Node**, and the module provisions onto the first available allocation on that node.
+- **Auto deploy**: leave the node on **-- Auto (use locations) --** and select one or more **Location(s)**. Calagopus picks a node and allocation automatically.
 
 At least one of a node or one or more locations must be set, or the package will not save.
 

@@ -23,7 +23,7 @@ Pick your data center location and complete the rest of the order.
 
 ## 3. Wait for provisioning
 
-Hostinger provisions the VPS and deploys the container automatically, no compose files, encryption keys, or database setup needed on your end. You can follow progress from **VPS → Overview** in hPanel.
+Hostinger provisions the VPS and deploys the container automatically. You don't need to set up compose files, encryption keys, or a database. You can follow progress from **VPS → Overview** in hPanel.
 
 ## 4. Access the Panel
 

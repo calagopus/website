@@ -5,9 +5,11 @@ description: Talk to the game running inside a server container directly, below 
 
 # Speaking Game Protocols
 
-Most of what an extension does to a server goes through the high-level Wings API: start it, stop it, read a file, pull a backup. Sometimes you need to talk to the _game_ inside the container instead, for example to show a live Minecraft MOTD on a server card, read the current player count, or check whether a server is accepting connections rather than just "running" as far as Docker knows. That means speaking the game's own protocol over a raw socket.
+**Query tunnels** let your extension talk to the _game_ inside a server's container, speaking the game's own protocol over a raw socket. Most other server work goes through the high-level Wings API: start it, stop it, read a file, pull a backup.
 
-The game's port is on the node, behind whatever firewall the operator set up, while your extension runs in the Panel, possibly on another machine, so you can't `TcpStream::connect` to it. **Query tunnels** solve this: Wings opens a socket to one of the server's ports _from the node's side_ and relays the bytes to you over a WebSocket. Your extension gets a normal async socket.
+Use a tunnel to show a live Minecraft MOTD on a server card, read the current player count, or check whether a server is accepting connections rather than just "running" as far as Docker knows.
+
+The game's port is on the node, behind whatever firewall the operator set up, while your extension runs in the Panel, possibly on another machine, so you can't `TcpStream::connect` to it. Instead, Wings opens a socket to one of the server's ports _from the node's side_ and relays the bytes to you over a WebSocket. Your extension gets a normal async socket.
 
 This page covers the tunnel API and three examples: a Minecraft Server List Ping over TCP, a GameSpy query over UDP, and talking to a unix socket the game exposes inside the server's files.
 
@@ -49,7 +51,7 @@ Before you write protocol code:
 
 - **The TCP tunnel is a real `AsyncRead + AsyncWrite`.** Bring `tokio::io::{AsyncReadExt, AsyncWriteExt}` into scope for `read_exact`, `write_all`, `read_u8` and the rest. Each WebSocket binary frame becomes a chunk of the read stream, so a single `read_exact(&mut buf)` may span several frames or stop partway through one, just like a normal TCP socket. Don't assume one `read` equals one logical message; frame your reads yourself.
 - **The UDP tunnel is message-oriented.** `send` writes one datagram, `recv` reads one datagram into your buffer and returns the number of bytes. There's no stream reassembly because UDP has no stream.
-- **`recv` on the UDP tunnel has a built-in 5-second timeout.** If the node doesn't get a reply in time you get an `io::ErrorKind::TimedOut`. This is deliberate: a UDP query to a dead server would otherwise hang forever, since there's no connection to break. The TCP tunnel has no such timeout; wrap it in `tokio::time::timeout` yourself if you need one.
+- **`recv` on the UDP tunnel has a built-in 5-second timeout.** If the node doesn't get a reply in time you get an `io::ErrorKind::TimedOut`. Without it, a UDP query to a dead server would hang forever, since there's no connection to break. The TCP tunnel has no such timeout; wrap it in `tokio::time::timeout` yourself if you need one.
 - **A refused UDP connection surfaces as `io::ErrorKind::ConnectionRefused`.** If Wings can't reach the port at all, the first `recv` returns this rather than timing out. Handle it as "server is down" rather than bubbling a raw 500. A tunnel that Wings closes underneath you reads as `UnexpectedEof` on UDP, and as a zero-byte read on TCP (so `read_exact` reports `UnexpectedEof` there too); TCP never produces `ConnectionRefused`.
 - **Datagrams are capped at `MAX_DATAGRAM_SIZE` (64 KiB).** That's `wings_api::tunnel::MAX_DATAGRAM_SIZE`. Size your `recv` buffer to it and you'll never truncate a reply.
 
@@ -241,7 +243,7 @@ pub async fn query_gamespy(
 
 Notes specific to the GameSpy flow:
 
-- **The challenge token must be echoed as a big-endian `i32`.** The server sends it back as an ASCII _string_ in the handshake response (e.g. `"9513307"`), and you parse it to an integer and re-encode it as four bytes. Forgetting the string→int→bytes round-trip is the single most common mistake here.
+- **The challenge token must be echoed as a big-endian `i32`.** The server sends it back as an ASCII _string_ in the handshake response (e.g. `"9513307"`), and you parse it to an integer and re-encode it as four bytes. Skipping the round trip from string to integer to bytes is the most common mistake here.
 - **Rely on the built-in timeout.** There's no `tokio::time::timeout` around these `recv` calls because the UDP tunnel already gives up after 5 seconds and hands you a `TimedOut`. For a query that's the right behavior: a server that doesn't answer in 5 seconds isn't going to.
 - **The "basic" stat only gives you a handful of fields.** MOTD, game type, map, player count, max players, and host. There's also a "full" stat (send `0x00` followed by four extra `0x00` padding bytes) that returns a longer key/value section plus the player list, over the same tunnel with a longer request and more parsing.
 
