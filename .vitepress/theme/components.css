@@ -127,6 +127,20 @@
   margin-inline: var(--mantine-spacing-sm) !important;
 }
 
+@media not all and (min-width: 40rem) {
+  .vp-doc div[class*='language-'],
+  .vp-doc li div[class*='language-'],
+  .vp-doc .vp-block {
+    margin-inline: 0;
+    border-radius: 8px;
+  }
+
+  .vp-doc .vp-code-group .tabs {
+    margin-inline: 0;
+    border-radius: 8px 8px 0 0;
+  }
+}
+
 .vp-doc .custom-block.details > summary + * {
   margin-top: 4px;
 }
