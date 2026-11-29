@@ -24,11 +24,29 @@ hero:
 import FeaturedSponsors from '../.vitepress/components/FeaturedSponsors.vue';
 import Features from '../.vitepress/components/Features.vue';
 import Stats from '../.vitepress/components/Stats.vue';
-import Card from '../.vitepress/components/ui/Card.vue';
 import CollapsibleSection from '../.vitepress/components/ui/CollapsibleSection.vue';
+import LinkCards from '../.vitepress/components/ui/LinkCards.vue';
 import { faqs } from '../.vitepress/data/faqs.ts';
 import browserPreviewSrcset from './browser-preview.webp?w=480;760;1200;1520&as=srcset';
 import mobilePreviewSrcset from './mobile-preview.webp?w=360;500;720;1000&as=srcset';
+
+const compareCards = [
+  {
+    title: 'Calagopus vs Pterodactyl',
+    text: 'Side-by-side comparison and a node-by-node migration path.',
+    href: '/compare/calagopus-vs-pterodactyl',
+  },
+  {
+    title: 'Calagopus vs Pelican',
+    text: 'How the two Pterodactyl successors differ.',
+    href: '/compare/calagopus-vs-pelican',
+  },
+  {
+    title: 'Calagopus vs AMP',
+    text: 'Open-source panel vs the licensed alternative.',
+    href: '/compare/calagopus-vs-amp',
+  },
+];
 </script>
 
 <Stats />
@@ -66,23 +84,10 @@ import mobilePreviewSrcset from './mobile-preview.webp?w=360;500;720;1000&as=src
     Rust, ARK, Valheim and FiveM. Pterodactyl eggs work unchanged, and the panel has a built-in importer.
     Compare it with the panel you run today:
   </p>
-  <div class="switch-grid">
-    <Card class="switch-card" padding="lg" href="/compare/calagopus-vs-pterodactyl">
-      <strong>Calagopus vs Pterodactyl</strong>
-      <span>Side-by-side comparison and a node-by-node migration path.</span>
-    </Card>
-    <Card class="switch-card" padding="lg" href="/compare/calagopus-vs-pelican">
-      <strong>Calagopus vs Pelican</strong>
-      <span>How the two Pterodactyl successors differ.</span>
-    </Card>
-    <Card class="switch-card" padding="lg" href="/compare/calagopus-vs-amp">
-      <strong>Calagopus vs AMP</strong>
-      <span>Open-source panel vs the licensed alternative.</span>
-    </Card>
-  </div>
-  <p class="switch-more">
-    <a href="/compare/">All Pterodactyl alternatives compared</a> ·
-    <a href="/docs/additional/migrations/pterodactyl">Pterodactyl migration guide</a> ·
+  <LinkCards :items="compareCards" :columns="3" class="switch-cards" />
+  <p class="switch-more more-links">
+    <a href="/compare/">All Pterodactyl alternatives compared</a>
+    <a href="/docs/additional/migrations/pterodactyl">Pterodactyl migration guide</a>
     <a href="/docs/additional/migrations/pelican">Pelican migration guide</a>
   </p>
 </section>
@@ -94,8 +99,8 @@ import mobilePreviewSrcset from './mobile-preview.webp?w=360;500;720;1000&as=src
       <p class="faq-answer">{{ faq.a }}</p>
     </CollapsibleSection>
   </div>
-  <p class="faq-more">
-    <a href="/docs/about/what-is-calagopus">See more questions →</a>
+  <p class="faq-more more-links">
+    <a href="/docs/about/what-is-calagopus">See more questions</a>
   </p>
 </section>
 
@@ -151,47 +156,17 @@ import mobilePreviewSrcset from './mobile-preview.webp?w=360;500;720;1000&as=src
   color: var(--vp-c-text-2);
 }
 
-.switch-grid {
-  display: grid;
-  gap: 16px;
+.switch-wrapper .switch-cards {
   margin: 32px auto 0;
-  max-width: 1152px;
-}
-
-@media (min-width: 640px) {
-  .switch-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.switch-card {
-  gap: 6px;
-}
-
-.switch-card strong {
-  font-size: 15px;
-  color: var(--vp-c-brand-1);
-}
-
-.switch-card span {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--vp-c-text-2);
 }
 
 .switch-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
   margin-top: 20px;
-  text-align: center;
   font-size: 14px;
-}
-
-.switch-more a {
-  color: var(--vp-c-brand-1);
-  text-decoration: none;
-}
-
-.switch-more a:hover {
-  color: var(--vp-c-brand-2);
 }
 
 .faq-wrapper {
@@ -231,14 +206,5 @@ import mobilePreviewSrcset from './mobile-preview.webp?w=360;500;720;1000&as=src
   margin-top: 24px;
   text-align: center;
   font-size: 14px;
-}
-
-.faq-more a {
-  color: var(--vp-c-brand-1);
-  text-decoration: none;
-}
-
-.faq-more a:hover {
-  color: var(--vp-c-brand-2);
 }
 </style>

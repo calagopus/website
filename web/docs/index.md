@@ -5,12 +5,101 @@ prev: false
 next: false
 ---
 
+<script setup>
+import {
+  faCircleInfo,
+  faComments,
+  faDatabase,
+  faDesktop,
+  faDownload,
+  faPlug,
+  faRocket,
+  faScrewdriverWrench,
+  faServer,
+} from '@fortawesome/free-solid-svg-icons'
+import LinkCards from '../../.vitepress/components/ui/LinkCards.vue'
+
+const start = [
+  {
+    icon: faCircleInfo,
+    title: 'What is Calagopus?',
+    text: 'What it is, how it differs from Pterodactyl and Pelican, and which games it runs.',
+    href: '/docs/about/what-is-calagopus',
+  },
+  {
+    icon: faRocket,
+    title: 'Your first VPS',
+    badge: 'Recommended',
+    text: 'From a fresh server to a running Minecraft server, with or without a domain.',
+    href: '/docs/panel/installation/first-vps',
+  },
+  {
+    icon: faDownload,
+    title: 'Installation guide',
+    text: 'Every install method: Docker, packages, the binary and app stores.',
+    href: '/docs/panel/installation/',
+  },
+]
+
+const sections = [
+  {
+    icon: faDesktop,
+    title: 'Panel',
+    text: 'The web interface and API that you and your users work with.',
+    href: '/docs/panel/',
+  },
+  {
+    icon: faServer,
+    title: 'Wings',
+    text: 'The daemon on each node that runs game servers in Docker containers.',
+    href: '/docs/wings/',
+  },
+  {
+    icon: faDatabase,
+    title: 'DB Agent',
+    badge: 'Optional',
+    badgeColor: 'gray',
+    text: 'Provisions databases for your servers in containers.',
+    href: '/docs/db-agent/',
+  },
+  {
+    icon: faScrewdriverWrench,
+    title: 'Additional',
+    text: 'SSL certificates, reverse proxies, OAuth, and migrating from Pterodactyl or Pelican.',
+    href: '/docs/additional/',
+  },
+  {
+    icon: faPlug,
+    title: 'Integrations',
+    text: 'Billing panels (WHMCS, Blesta, Paymenter) and other tools for hosting providers.',
+    href: '/docs/integrations/',
+  },
+]
+
+const help = [
+  {
+    icon: faComments,
+    title: 'Discord',
+    text: 'Ask questions and get help from the community.',
+    href: 'https://discord.gg/uSM8tvTxBV',
+  },
+]
+</script>
+
 ![Calagopus Logo](/fulllogo.svg)
 
 # Documentation
 
-Setting up your first VPS? Follow [Your first VPS](./panel/installation/first-vps.md) to install Calagopus, with or without a domain, and get a Minecraft server running.
+Guides for installing and running Calagopus: the Panel, the Wings daemon on your nodes, and the optional DB Agent.
 
-Calagopus is made up of three components, each with its own section here: the [Panel](./panel/index.md) (the web interface and API you and your users interact with), [Wings](./wings/index.md) (the node daemon that runs game servers in Docker containers), and the optional [DB Agent](./db-agent/index.md) (containerized database provisioning for your servers). The [Additional](./additional/index.md) section covers cross-cutting setup like SSL certificates, reverse proxies, OAuth, and migrating from Pterodactyl or Pelican, while [Integrations](./integrations/index.md) documents billing panels (WHMCS, Blesta, Paymenter) and tooling for hosting providers.
+## Get started
 
-New to Calagopus entirely? Start with [What is Calagopus?](./about/what-is-calagopus.md) for the big picture. To get the panel running, head to the [Installation Guide](./panel/installation/index.md). For questions or community support, join the [Discord](https://discord.gg/uSM8tvTxBV).
+<LinkCards :items="start" :columns="3" />
+
+## Sections
+
+<LinkCards :items="sections" />
+
+## Help
+
+<LinkCards :items="help" />

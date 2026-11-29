@@ -2,6 +2,58 @@
 description: Install Calagopus on TrueNAS SCALE, Unraid, umbrelOS, Runtipi, ZimaOS, Proxmox VE, or Hostinger, which bundle the Panel and Wings in a single container.
 ---
 
+<script setup>
+import { faCloud, faCubes, faHardDrive, faHouse } from '@fortawesome/free-solid-svg-icons'
+import LinkCards from '../../../../../.vitepress/components/ui/LinkCards.vue'
+
+const platforms = [
+  {
+    icon: faHardDrive,
+    title: 'TrueNAS SCALE',
+    text: 'Install from the TrueNAS Community Apps catalog without any manual Docker setup.',
+    href: '/docs/panel/installation/external-methods/truenas',
+  },
+  {
+    icon: faHardDrive,
+    title: 'Unraid',
+    text: 'Install from a Community Applications template.',
+    href: '/docs/panel/installation/external-methods/unraid',
+  },
+  {
+    icon: faHouse,
+    title: 'umbrelOS',
+    text: 'Install from the Calagopus Community App Store without any manual Docker setup.',
+    href: '/docs/panel/installation/external-methods/umbrelos',
+  },
+  {
+    icon: faHouse,
+    title: 'Runtipi',
+    text: 'Install from the Calagopus Tipi App Store without any manual Docker setup.',
+    href: '/docs/panel/installation/external-methods/runtipi',
+  },
+  {
+    icon: faHardDrive,
+    title: 'ZimaOS',
+    text: 'Install from the Calagopus ZimaOS App Store without any manual Docker setup.',
+    href: '/docs/panel/installation/external-methods/zimaos',
+  },
+  {
+    icon: faCubes,
+    title: 'Proxmox VE',
+    badge: 'No extensions',
+    badgeColor: 'gray',
+    text: 'The Proxmox VE Community Scripts helper creates a Debian LXC container and installs the All-in-One binary in it.',
+    href: '/docs/panel/installation/external-methods/proxmox',
+  },
+  {
+    icon: faCloud,
+    title: 'Hostinger',
+    text: 'Deploy on a Hostinger VPS as a one-click application without any manual Docker setup.',
+    href: '/docs/panel/installation/external-methods/hostinger',
+  },
+]
+</script>
+
 # External Installation Methods
 
 These methods install Calagopus through a specific NAS, homelab platform, or hosting provider's own app system, bundling the Panel and Wings together, instead of following the generic [Docker](../docker.md), [Package Manager](../pkgmanager.md), or [Binary](../binary.md) installation guides.
@@ -12,25 +64,4 @@ Game servers are CPU- and RAM-intensive workloads that compete with the Panel an
 
 Choose your platform:
 
-::::tabs
-=== TrueNAS SCALE
-See the [TrueNAS SCALE Installation](./truenas.md) guide. Install Calagopus directly from the TrueNAS Community Apps catalog, no manual Docker setup required. Includes Wings in the same container.
-
-=== Unraid
-See the [Unraid Installation](./unraid.md) guide. Install Calagopus from a Community Applications template. Includes Wings in the same container.
-
-=== umbrelOS
-See the [umbrelOS Installation](./umbrelos.md) guide. Install Calagopus from the Calagopus Community App Store, no manual Docker setup required. Includes Wings in the same container.
-
-=== Runtipi
-See the [Runtipi Installation](./runtipi.md) guide. Install Calagopus from the Calagopus Tipi App Store, no manual Docker setup required. Includes Wings in the same container.
-
-=== ZimaOS
-See the [ZimaOS Installation](./zimaos.md) guide. Install Calagopus from the Calagopus ZimaOS App Store, no manual Docker setup required. Includes Wings in the same container.
-
-=== Proxmox VE
-See the [Proxmox VE Installation](./proxmox.md) guide. Create a Debian LXC container with the Proxmox VE Community Scripts helper, which installs the All-in-One binary natively. Includes Wings in the same container, but does not support extensions.
-
-=== Hostinger
-See the [Hostinger Installation](./hostinger.md) guide. Deploy Calagopus on a Hostinger VPS as a one-click application, no manual Docker setup required. Includes Wings in the same container.
-::::
+<LinkCards :items="platforms" />

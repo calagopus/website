@@ -45,11 +45,15 @@ const { component = 'div', padding = 'md' } = defineProps<{
 
 :where(.m-card[data-hoverable]) {
   cursor: pointer;
-  transition: background-color 190ms;
 }
 
 :where(.m-card[data-hoverable]:hover) {
   background-color: var(--card-hover-bg);
+}
+
+:where(.m-card[data-hoverable]:focus-visible) {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
 }
 
 .m-card,
@@ -57,5 +61,9 @@ const { component = 'div', padding = 'md' } = defineProps<{
   color: var(--mantine-color-text);
   font-weight: var(--mantine-font-weight-regular);
   text-decoration: none;
+}
+
+.m-card[data-hoverable] {
+  transition: background-color 190ms ease;
 }
 </style>
