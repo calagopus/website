@@ -15,7 +15,7 @@ Pterodactyl and Pelican are compared against the current state of their public m
 - **Secure**: Game servers run in isolated containers, and Wings keeps file operations inside each server's directory. See [Security](./security.md).
 - **Easy to use**: A first-run wizard sets up the panel, and advanced options stay hidden until you turn on Advanced Mode.
 - **Open Source**: The code is on GitHub and contributions are welcome.
-- **Cross-Platform**: The panel runs on Linux and Windows.
+- **Cross-Platform**: The panel runs on Linux, FreeBSD and Windows.
 - **Extensible**: A built-in extension system lets you add custom backend logic, routes, UI elements, and more.
 - **Scalable**: The architecture scales horizontally: add backend instances, read replicas and Wings nodes as load grows.
 - **WebAuthn**: Users can authenticate with passkeys, biometrics, or hardware security keys.
