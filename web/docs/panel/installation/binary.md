@@ -1,6 +1,6 @@
 ---
 title: Binary Panel Installation
-description: 'Install the Calagopus Panel as a standalone binary on Linux or Windows without Docker: prerequisites, database setup, configuration, and running as a service.'
+description: 'Install the Calagopus Panel as a standalone binary on Linux, FreeBSD or Windows without Docker: prerequisites, database setup, configuration, and running as a service.'
 ---
 
 # Binary Panel Installation
@@ -42,8 +42,6 @@ sudo systemctl enable --now postgresql-18 valkey
 ```bash
 sudo curl -L "https://github.com/calagopus/panel/releases/latest/download/panel-rs-$(uname -m)-linux" -o /usr/local/bin/calagopus-panel
 sudo chmod +x /usr/local/bin/calagopus-panel
-
-sudo /usr/local/bin/calagopus-panel version
 ```
 
 ### 3. Create the Database and Configuration
@@ -92,6 +90,79 @@ If everything went well, the panel is available at `http://<your-server-ip>:8000
 
 ![Calagopus Panel OOBE](../oobe.webp)
 
+=== FreeBSD
+
+There is only an x86_64 (amd64) build for FreeBSD. Wings still needs Linux, so run your nodes on a separate Linux machine.
+
+Run everything below as root in `sh`. That is root's default shell since FreeBSD 14; on older versions, type `sh` first.
+
+### 1. Install PostgreSQL and Valkey
+
+Skip this if you already have them. You can substitute Redis for Valkey, though Valkey is notably faster. If you already run PostgreSQL, still install the `postgresqlNN-contrib` package for your version, because the panel needs its `pgcrypto` extension.
+
+```sh
+pkg install -y postgresql18-server postgresql18-contrib valkey
+sysrc postgresql_enable=YES valkey_enable=YES
+service postgresql initdb
+service postgresql start
+service valkey start
+```
+
+### 2. Download the Binary
+
+```sh
+fetch -o /usr/local/bin/calagopus-panel https://github.com/calagopus/panel/releases/latest/download/panel-rs-x86_64-freebsd
+chmod +x /usr/local/bin/calagopus-panel
+```
+
+### 3. Create the Database and Configuration
+
+This creates the user and database, downloads the example `.env` to `/usr/local/etc/calagopus`, and fills in a random `APP_ENCRYPTION_KEY` and `DATABASE_URL`. Run it once: running it again replaces the `.env` and its encryption key.
+
+```sh
+DB_PASSWORD=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
+
+su -l postgres -c psql <<SQL
+CREATE USER calagopus WITH PASSWORD '$DB_PASSWORD';
+CREATE DATABASE panel OWNER calagopus;
+GRANT ALL PRIVILEGES ON DATABASE panel TO calagopus;
+SQL
+
+mkdir -p /usr/local/etc/calagopus
+fetch -o /usr/local/etc/calagopus/.env https://raw.githubusercontent.com/calagopus/panel/refs/heads/main/.env.example
+RANDOM_STRING=$(cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w 16 | head -n 1)
+sed -i '' -e "s/CHANGEME/$RANDOM_STRING/g" /usr/local/etc/calagopus/.env
+sed -i '' -e "s|^DATABASE_URL=.*|DATABASE_URL=\"postgresql://calagopus:$DB_PASSWORD@localhost:5432/panel\"|" /usr/local/etc/calagopus/.env
+```
+
+`REDIS_URL` defaults to `redis://localhost` and can stay as-is unless Valkey/Redis is on another host. See the [Environment Configuration](../environment.md) reference for every other variable.
+
+### 4. Test the Configuration
+
+Run the panel once from the folder with the `.env`, because that is where it looks for it:
+
+```sh
+cd /usr/local/etc/calagopus
+/usr/local/bin/calagopus-panel
+```
+
+If everything is configured correctly the panel will start the HTTP server without errors. Kill it with `Ctrl-C`.
+
+### 5. Install as a Service
+
+From the same folder, this creates an rc.d service in `/usr/local/etc/rc.d`, enables it in `/etc/rc.conf` so it starts on boot, and starts it:
+
+```sh
+/usr/local/bin/calagopus-panel service-install
+service calagopus-panel status
+```
+
+The panel logs to syslog, so its output ends up in `/var/log/messages`.
+
+If everything went well, the panel is available at `http://<your-server-ip>:8000` and will show the OOBE (Out Of Box Experience) setup screen.
+
+![Calagopus Panel OOBE](../oobe.webp)
+
 === Windows
 
 ### 1. Install PostgreSQL and Valkey
@@ -115,10 +186,10 @@ Under **System variables**, find `Path`, click **Edit**, then **New**, and add t
 ![Show ENVs](./images/env.webp)
 ![Add PATH](./images/path.webp)
 
-Click OK on both dialogs. Open a new terminal and verify:
+Click OK on both dialogs. Open a new terminal and check that Windows finds it:
 
 ```powershell
-calagopus-panel version
+Get-Command calagopus-panel
 ```
 
 ### 3. Create the Database and Configuration
