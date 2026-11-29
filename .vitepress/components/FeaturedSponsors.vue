@@ -18,6 +18,11 @@ const hasLogo = (section: SponsorSection): boolean => !!section.logoUrl && !fail
 const markLogoFailed = (section: SponsorSection): void => {
   failedLogos.value.push(section.id);
 };
+
+const failedAvatars = ref<string[]>([]);
+
+const hasAvatar = (section: SponsorSection): boolean =>
+  !!section.avatarUrl && !failedAvatars.value.includes(section.id);
 </script>
 
 <template>
@@ -61,6 +66,16 @@ const markLogoFailed = (section: SponsorSection): void => {
           :target="section.link ? '_blank' : undefined"
           :rel="section.link ? 'sponsored noopener noreferrer' : undefined"
         >
+          <img
+            v-if="hasAvatar(section)"
+            :src="section.avatarUrl ?? undefined"
+            alt=""
+            class="featured-avatar"
+            width="32"
+            height="32"
+            loading="lazy"
+            @error="failedAvatars.push(section.id)"
+          />
           <span class="featured-text">
             <strong>{{ section.name }}</strong>
             <span v-if="section.description">{{ section.description }}</span>
@@ -78,6 +93,16 @@ const markLogoFailed = (section: SponsorSection): void => {
           :target="section.link ? '_blank' : undefined"
           :rel="section.link ? 'sponsored noopener noreferrer' : undefined"
         >
+          <img
+            v-if="hasAvatar(section)"
+            :src="section.avatarUrl ?? undefined"
+            alt=""
+            class="featured-avatar"
+            width="32"
+            height="32"
+            loading="lazy"
+            @error="failedAvatars.push(section.id)"
+          />
           <span class="featured-text">
             <strong>{{ section.name }}</strong>
           </span>
@@ -170,6 +195,13 @@ const markLogoFailed = (section: SponsorSection): void => {
 
 .dark .featured-logo[data-tone='dark'] {
   background-color: var(--mantine-color-white);
+}
+
+.featured-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
 }
 
 .featured-arrow {
