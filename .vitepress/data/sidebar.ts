@@ -35,6 +35,7 @@ export const docsSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Sponsors', link: '/docs/about/sponsors' },
       {
         text: 'Principles',
+        link: '/docs/about/principles',
         collapsed: true,
         items: [
           { text: 'Architecture', link: '/docs/about/architecture' },
