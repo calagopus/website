@@ -1,10 +1,10 @@
 ---
 title: Panel Next Steps
-description: 'What to do after installing the Calagopus panel: use your existing node or connect Wings, add game server templates, serve the panel over HTTPS, and set up email.'
+description: 'What to do after installing the Calagopus panel: use your existing node or connect Wings, add game server templates, serve the panel over HTTPS, set up email, and configure backups.'
 ---
 
 <script setup>
-import { faEgg, faEnvelope, faServer, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { faBoxArchive, faEgg, faEnvelope, faServer, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
 
 const node = [
@@ -42,11 +42,20 @@ const mail = [
     href: '/docs/panel/next-steps/mail',
   },
 ]
+
+const backups = [
+  {
+    icon: faBoxArchive,
+    title: 'Backup Configurations',
+    text: 'Store server backups on local disk, S3, restic, Proxmox Backup Server, Kopia or filesystem snapshots.',
+    href: '/docs/wings/advanced/backup-configurations',
+  },
+]
 </script>
 
 # Next Steps
 
-The panel is installed and the OOBE is complete. Next, set up a node, add egg repositories, put the panel behind HTTPS, and set up email.
+The panel is installed and the OOBE is complete. Next, set up a node, add egg repositories, put the panel behind HTTPS, set up email, and configure backups.
 
 ## Add a Node
 
@@ -73,3 +82,9 @@ Passkeys, secure session cookies and several browser features only work when the
 Password resets, email verification and email login codes need a mail server.
 
 <LinkCards :items="mail" />
+
+## Set Up Backups
+
+Server backups go to a backup configuration, which decides where they're stored.
+
+<LinkCards :items="backups" />
