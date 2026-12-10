@@ -9,7 +9,9 @@ type Spot = [list: HTMLElement, left: number, bottom: number, width: number];
 function measure(list: HTMLElement): Spot | undefined {
   const tab = list.querySelector<HTMLElement>(':scope > [aria-selected="true"], :scope > input:checked + label');
   if (!tab || list.offsetParent === null) return;
-  return [list, tab.offsetLeft, tab.offsetTop + tab.offsetHeight - list.clientHeight, tab.offsetWidth];
+  const { left, width } = tab.getBoundingClientRect();
+  const listLeft = list.getBoundingClientRect().left - list.scrollLeft;
+  return [list, left - listLeft, tab.offsetTop + tab.offsetHeight - list.clientHeight, width];
 }
 
 function place([list, left, bottom, width]: Spot): void {
