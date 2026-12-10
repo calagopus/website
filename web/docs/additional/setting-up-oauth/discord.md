@@ -22,13 +22,13 @@ Right-click the link below and save the file locally.
 
 ### Import the template config
 
-Once `discord.yml` has been downloaded, head to your Calagopus Panel's admin page, and click on `OAuth Providers` on the side.
+Once `discord.yml` has been downloaded, go to [**Admin → OAuth Providers**](../../panel/features/admin/oauth-providers.md#import) in your panel.
 ![OAuth Providers tab](./files/images/oauth-providers.webp)
 
 Then, click on the Import button and import the `discord.yml` file.
 ![Import OAuth Button](./files/images/import.webp)
 
-Once imported, click on the newly created Discord provider's ID and you should arrive to a page similar to this:
+Once imported, click on the newly created Discord provider's ID and you should see a page like this:
 ![Discord OAuth page](./files/images/discord/page.webp)
 
 Copy the Redirect URL provided by the panel and proceed to the next step.

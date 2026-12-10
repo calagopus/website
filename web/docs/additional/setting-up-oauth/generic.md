@@ -57,10 +57,10 @@ Then, on your provider, set up a Client ID and Client Secret for Calagopus to us
 
 ### Configuring the OAuth Provider
 
-Once you have your URLs, your claims and your scopes, head to your Calagopus Panel's admin page, and click on `OAuth Providers` on the side.
+Once you have your URLs, your claims and your scopes, go to [**Admin → OAuth Providers**](../../panel/features/admin/oauth-providers.md#creating-a-provider) in your panel.
 ![OAuth Providers tab](./files/images/oauth-providers.webp)
 
-Then, click on the Create button and you should arrive to a page similar to this:
+Then, click on the Create button and you should see a page like this:
 ![Create OAuth provider page](./files/images/create.webp)
 
 Fill out the fields on that page. The sections below explain each one, with examples from <a href="/oauth2/pocket-id.yml" download>Download <code>pocket-id.yml</code> ➚</a>.

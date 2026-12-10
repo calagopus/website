@@ -209,7 +209,7 @@ mongosh --username calagopus --password --authenticationDatabase admin
 
 The panel connects to MongoDB with a connection string.
 
-1. Go to **Admin → Database Hosts → Create**.
+1. Go to [**Admin → Database Hosts → Create**](../../panel/features/admin/database-hosts.md#creating-a-database-host).
 2. Select **MongoDB** as the database type.
 3. Enter the connection string:
 
@@ -225,9 +225,9 @@ Replace `<strong-password>` with the password you set and `<host>` with the IP a
 
 ## Making the Database Host Show Up for Users
 
-By default, new database hosts are not visible to any client API endpoints. To fix this, add the database host to the Locations Database Host List.
+Users only see a database host once it's added to their server's location or node. To add it to a location:
 
-1. Go to **Admin → Locations** and click on the location you want to add the database host to.
+1. Go to [**Admin → Locations**](../../panel/features/admin/locations.md#database-hosts) and click on the location you want to add the database host to.
 2. Click the **Database Hosts** tab at the top.
 3. Click **Add** and select the database host you just created from the dropdown, then submit.
 
