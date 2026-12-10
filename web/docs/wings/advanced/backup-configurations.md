@@ -5,65 +5,59 @@ description: Set up where the Panel and Wings send server backups, from local di
 
 # Setting up Backup Configurations
 
-Backup configurations tell the Panel (and Wings) where and how to store server backups. The target can be the local node disk, an S3 bucket, a restic repository, a Proxmox Backup Server, a Kopia repository, or a native filesystem snapshot.
+A backup configuration says where server backups are stored: on the node's disk, in an S3 bucket, a restic repository, a Proxmox Backup Server, a Kopia repository, or as a filesystem snapshot.
 
-An admin creates a backup configuration once, then attaches it to one or more of: a **server**, a **node**, or a **location**. When a user creates a backup, the Panel walks that list from most-specific to least-specific to decide which configuration to use:
-
-1. Does the **server** have a backup configuration assigned? If yes, use it.
-2. Otherwise, does the server's **node** have one assigned? If yes, use it.
-3. Otherwise, does the node's **location** have one assigned? If yes, use it.
-4. Otherwise, the backup fails.
-
-This lets you set a sensible default at the location level and override it per-node or per-server when you need to.
+You create a configuration once and assign it to a **location**, a **node** or a **server**. When a backup is created, the Panel uses the server's configuration, then the node's, then the location's. If none of them has one, the backup fails. So a location-wide default can be overridden for single nodes or servers.
 
 Since Panel 1.2.11, [database backups](../../panel/features/server/backups.md#database-backups) check one more place between the server and the node: the [database agent host](../../panel/features/admin/database-agent-hosts.md#backup-configuration) the managed database runs on. Btrfs and ZFS configurations can't be used for database backups, so they can't be assigned to a database agent host.
 
 ## Backup Disks
 
-When you create a backup configuration, you pick a **backup disk**, the backend that stores the backup data. The Panel currently supports eight:
+Each configuration uses one **backup disk**, the backend that stores the data. There are eight:
 
 | Backup Disk               | Stores to                                                                                               | Extra config required                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | **Local**                 | The Wings node's local filesystem as a plain tarball                                                    | None                                                                                 |
-| **DdupBak**               | The Wings node's local filesystem, deduplicated via [ddup-bak](https://github.com/0x7d8/ddup-bak)       | None                                                                                 |
+| **Ddup-Bak**              | The Wings node's local filesystem, deduplicated via [ddup-bak](https://github.com/0x7d8/ddup-bak)       | None                                                                                 |
 | **Btrfs**                 | A Btrfs snapshot on the Wings node                                                                      | None (host filesystem must be Btrfs)                                                 |
-| **Zfs**                   | A ZFS snapshot on the Wings node                                                                        | None (host filesystem must be ZFS)                                                   |
+| **ZFS**                   | A ZFS snapshot on the Wings node                                                                        | None (host filesystem must be ZFS)                                                   |
 | **S3**                    | An S3 (or S3-compatible) bucket                                                                         | S3 credentials and bucket details                                                    |
 | **Restic**                | A [restic](https://restic.net) repository (any backend restic supports)                                 | Restic repository URL, password, and any backend-specific environment variables      |
 | **Proxmox Backup Server** | A [Proxmox Backup Server](https://www.proxmox.com/en/products/proxmox-backup-server/overview) datastore | PBS server URL, datastore, API token, and optionally a server fingerprint            |
 | **Kopia**                 | A [Kopia](https://kopia.io) repository, via a running Kopia repository server                           | Kopia server URL, username, repository password, and optionally a server fingerprint |
 
-The four node-local options (**Local**, **DdupBak**, **Btrfs**, **Zfs**) don't require credentials on the Panel side. [`system.backup_directory`](../configuration.md#system-backup-directory) controls the backup storage directory, with a default of `{root_directory}/backups`: `/var/lib/calagopus-wings/backups` on a fresh Linux installation (migrated or custom configurations may use another path). ZFS snapshots remain attached to the server's dataset, with backup metadata stored in the backup directory.
+The four node-local disks (**Local**, **Ddup-Bak**, **Btrfs**, **ZFS**) need no credentials. [`system.backup_directory`](../configuration.md#system-backup-directory) controls the backup storage directory, with a default of `{root_directory}/backups`: `/var/lib/calagopus-wings/backups` on a fresh Linux installation (migrated or custom configurations may use another path). ZFS snapshots remain attached to the server's dataset, with backup metadata stored in the backup directory.
 
-The four remote options (**S3**, **Restic**, **Proxmox Backup Server**, and **Kopia**) need credentials, which you enter when creating the configuration. All secrets are encrypted at rest using the Panel's encryption key.
+The four remote disks (**S3**, **Restic**, **Proxmox Backup Server** and **Kopia**) need credentials, which the Panel encrypts with its encryption key.
 
-Like **Restic** and **DdupBak**, both **Proxmox Backup Server** and **Kopia** deduplicate at the chunk level. They also deduplicate _incrementally against the previous snapshot of the same server_, so a backup only uploads the chunks that changed since last time. Proxmox Backup Server stores each backup as a `pxar` archive in a PBS datastore; Kopia stores a snapshot in a Kopia repository, reached through a [Kopia repository server](https://kopia.io/docs/repository-server/). Kopia requires the `kopia` binary to be installed on the Wings node; PBS talks to the server over its HTTP API and needs no extra binary.
+Like **Restic** and **Ddup-Bak**, both **Proxmox Backup Server** and **Kopia** deduplicate at the chunk level. They also deduplicate _incrementally against the previous snapshot of the same server_, so a backup only uploads the chunks that changed since last time. Proxmox Backup Server stores each backup as a `pxar` archive in a PBS datastore; Kopia stores a snapshot in a Kopia repository, reached through a [Kopia repository server](https://kopia.io/docs/repository-server/). Kopia requires the `kopia` binary to be installed on the Wings node; PBS talks to the server over its HTTP API and needs no extra binary.
 
-**DdupBak** is **experimental** and stores deduplicated backups locally without a repository password or a separate initialization step. Fresh Wings configurations use Zstd compression; existing configurations keep their selected format. Set [`system.backups.ddup_bak.compression_format`](../configuration.md#system-backups-ddup-bak-compression-format) to `none`, `deflate`, `gzip`, `brotli`, or `zstd`. See [ddup-bak on GitHub](https://github.com/0x7d8/ddup-bak) for details on the format.
+**Ddup-Bak** is **experimental** and stores deduplicated backups locally without a repository password or a separate initialization step. Fresh Wings configurations use Zstd compression; existing configurations keep their selected format. Set [`system.backups.ddup_bak.compression_format`](../configuration.md#system-backups-ddup-bak-compression-format) to `none`, `deflate`, `gzip`, `brotli`, or `zstd`. See [ddup-bak on GitHub](https://github.com/0x7d8/ddup-bak) for details on the format.
 
-**Btrfs** and **Zfs** store backups as filesystem snapshots and require the corresponding [disk limiter](../disk-limiters/index.md) to be configured on the Wings node; that's what puts each server on its own subvolume or dataset in the first place, and snapshots only exist relative to that. See the [Btrfs](../disk-limiters/btrfs-subvolume.md) and [ZFS](../disk-limiters/zfs-dataset.md) disk limiter guides for the host-side setup. The same migration caveat applies: servers created before their node switched to `btrfs_subvolume` / `zfs_dataset` won't have backups that work until you transfer the server off the node and back.
+**Btrfs** and **ZFS** store backups as filesystem snapshots and need the matching [disk limiter](../disk-limiters/index.md) on the Wings node, because that's what puts each server on its own subvolume or dataset to snapshot. See the [Btrfs](../disk-limiters/btrfs-subvolume.md) and [ZFS](../disk-limiters/zfs-dataset.md) disk limiter guides for the host-side setup. Servers created before their node switched to `btrfs_subvolume` or `zfs_dataset` can't use these backups until you transfer them off the node and back.
 
 Restoring a Btrfs or ZFS backup copies the files back out of the snapshot. Since Wings 1.2.10 they keep their permissions and modification times. Older versions restored every file as `0644` with the time of the restore, so scripts and binaries lost their execute bit and a server that runs one failed to start with `Permission denied`.
 
 ## Browsing Backups from the Client UI
 
-**DdupBak**, **Btrfs**, **Zfs**, **Restic**, **Proxmox Backup Server**, and **Kopia** backups all support the **browse** feature: users can open a backup in the client UI, navigate its file tree, and download individual files or directories without downloading the full backup first. This is especially useful for large backups where a user only needs to recover one file.
+Users can [browse](../../panel/features/server/backups.md#browse) **Ddup-Bak**, **Btrfs**, **ZFS**, **Restic**, **Proxmox Backup Server** and **Kopia** backups in the client UI: open the file tree and download single files or folders without downloading the whole backup.
 
-**Local** backups support browse too, but only when the archive format is one that supports random access: `zip` or `seven_zip`. With the default `tar_gz` (or any other `tar_*` variant), the whole archive has to be streamed to read anything out of it, so browse is disabled. To enable browse for local backups, set Wings' archive format accordingly. See [`system.backups.wings.archive_format`](../configuration.md#system-backups-wings-archive-format) in the Wings configuration reference.
+**Local** backups can only be browsed in an archive format with random access, `zip` or `seven_zip`. With the default `tar_gz` (or any other `tar_*` variant) the whole archive has to be streamed to read anything from it, so browsing is off. To browse local backups, set [`system.backups.wings.archive_format`](../configuration.md#system-backups-wings-archive-format) to `zip` or `seven_zip`.
 
-**S3** backups do not support browse; they are stored as compressed tarballs and must be downloaded in full to extract.
+**S3** backups can't be browsed. They're stored as compressed tarballs and have to be downloaded in full.
 
 ## Creating a Backup Configuration
 
-1. Go to **Admin → Backup Configurations → Create**.
+1. Go to [**Admin → Backup Configurations**](../../panel/features/admin/backup-configurations.md#creating-a-configuration) and click **Create**.
 2. Fill in the common fields:
 
-| Field                   | Value                                                                                                                                                  |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Name**                | A friendly label, e.g. `Hetzner S3`                                                                                                                    |
-| **Description**         | Optional free-form description                                                                                                                         |
-| **Maintenance Enabled** | Leave off unless you want to temporarily prevent this configuration from being used (useful when rotating credentials or doing repository maintenance) |
-| **Backup Disk**         | One of the options from the table above                                                                                                                |
+| Field                   | Value                                                                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Name**                | A label, e.g. `Hetzner S3`                                                                                                                                        |
+| **Backup Disk**         | One of the disks from the table above                                                                                                                             |
+| **Description**         | Optional                                                                                                                                                          |
+| **Maintenance Enabled** | Leave off. Turn it on to stop the configuration being used for a while, see [Maintenance Mode](#maintenance-mode)                                                 |
+| **Shared**              | Turn on for remote disks that every node can reach. Backups then stay where they are when a server moves to another node, see [Troubleshooting](#troubleshooting) |
 
 3. Fill in the disk-specific fields (see [Disk-specific Settings](#disk-specific-settings) below for S3, Restic, Proxmox Backup Server and Kopia; the node-local disks have no extra fields).
 4. Click **Save**.
@@ -84,9 +78,9 @@ The create and edit forms have a **Test** button. Pick a node and click **Run Te
 | **Proxmox Backup Server** | Wings lists the datastore's backup groups with the API token, inside the namespace if one is set.                      |
 | **Kopia**                 | Wings connects to the repository server with the username and password, using a throwaway client config.               |
 
-The test runs on one node. If the configuration is assigned to a location, test a node from each network your backups will come from. For Btrfs and ZFS it only checks the tools and the filesystem; whether each server sits on its own subvolume or dataset is checked when a backup runs. If the node has its own restic password file in its Wings config, backups use the node's repository instead of the configured one, and so does the test.
+The test runs on one node. If the configuration is assigned to a location, test a node from each network your backups will come from. For Btrfs and ZFS it only checks the tools and the filesystem; whether each server sits on its own subvolume or dataset is checked when a backup runs. If the node has its own restic password file in its Wings config, backups use the node's repository instead of the configured one, and so does the test. For a full check, run a small backup of a server that uses the configuration.
 
-Testing needs the `backup-configurations.create` or `backup-configurations.update` admin permission. Nodes running a Wings version without the test endpoint answer with "this node does not support backup tests" (before Panel 1.2.9: "node's wings version does not support backup tests").
+Testing needs the `backup-configurations.create` or `backup-configurations.update` [admin permission](../../panel/features/dashboard/permissions.md#admin-permissions). Nodes running a Wings version without the test endpoint answer with "this node does not support backup tests" (before Panel 1.2.9: "node's wings version does not support backup tests").
 
 ## Removing Saved Provider Settings
 
@@ -103,25 +97,28 @@ Pick the disk you configured above:
 
 Use the **S3** disk for AWS S3, MinIO, Backblaze B2's S3-compatible endpoint, Cloudflare R2, Wasabi, Hetzner Object Storage, or any other S3-compatible provider.
 
-| Field          | Value                                                                                                                                                                                                                            |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Access Key** | The S3 access key ID                                                                                                                                                                                                             |
-| **Secret Key** | The S3 secret access key (encrypted at rest; appears blank on re-edit)                                                                                                                                                           |
-| **Bucket**     | The bucket name to store backups in                                                                                                                                                                                              |
-| **Region**     | The S3 region, e.g. `eu-central-1`, `us-east-1`, or whatever your provider specifies                                                                                                                                             |
-| **Endpoint**   | The full S3 endpoint URL, e.g. `https://s3.eu-central-1.amazonaws.com` or `https://s3.infra.rjns.dev`                                                                                                                            |
-| **Path Style** | Toggle on for providers that require path-style URLs (`endpoint/bucket/key`) instead of virtual-hosted (`bucket.endpoint/key`). MinIO and some self-hosted setups typically need this on; AWS and most managed providers do not. |
-| **Part Size**  | Multipart upload chunk size in bytes. `1073741824` (1 GB) is a good default for most S3 providers. Raise it for very large backups on fast links; the minimum S3 allows is 5 MB.                                                 |
+| Field                     | Value                                                                                                                                                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Access Key**            | The S3 access key ID                                                                                                                                                                                             |
+| **Secret Key**            | The S3 secret access key (encrypted at rest; appears blank on re-edit)                                                                                                                                           |
+| **Bucket**                | The bucket name to store backups in                                                                                                                                                                              |
+| **Region**                | The S3 region, e.g. `eu-central-1`, `us-east-1`, or whatever your provider specifies                                                                                                                             |
+| **Endpoint**              | The full S3 endpoint URL, e.g. `https://s3.eu-central-1.amazonaws.com` or `https://s3.infra.rjns.dev`                                                                                                            |
+| **Using path-style URLs** | Turn on for providers that need path-style URLs (`endpoint/bucket/key`) instead of virtual-hosted ones (`bucket.endpoint/key`). MinIO and some self-hosted setups need it; AWS and most managed providers don't. |
+| **Part Size**             | Multipart upload chunk size in bytes. `1073741824` (1 GB) works for most providers. Raise it for very large backups on fast links; S3's minimum is 5 MB.                                                         |
+| **Compression Type**      | How the backup archive is compressed: **None**, **Gzip**, **XZ**, **Lzip**, **Bzip2**, **LZ4** or **Zstandard**. New configurations start at **Zstandard**.                                                      |
+
+![Create Backup Configuration form with the S3 disk, an example bucket and endpoint, Zstandard compression and path-style URLs on](./images/backup-configurations/s3.webp)
 
 ::: info
-If you're unsure whether your provider needs **Path Style**, try it off first. If uploads fail with DNS or certificate errors, turn it on.
+If you're unsure whether your provider needs **Using path-style URLs**, try it off first. If uploads fail with DNS or certificate errors, turn it on.
 :::
 
 Wings tries a streaming upload for server-file S3 backups, then falls back to buffering if the Panel does not support it. Set [`system.backups.s3.streaming`](../configuration.md#system-backups-s3-streaming) to `false` on the node to skip that probe and buffer directly. This setting does not change the database-dump upload path.
 
 === Restic
 
-Use the **Restic** disk when you want deduplicated, encrypted backups to any of restic's supported backends (S3, B2, Azure Blob Storage, Google Cloud Storage, SFTP, a REST server, local disk, etc.). See the [restic backend documentation](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html) for the full list and the repository URL format for each.
+Use the **Restic** disk for deduplicated, encrypted backups to any backend restic supports (S3, B2, Azure Blob Storage, Google Cloud Storage, SFTP, a REST server, local disk, etc.). See the [restic backend documentation](https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html) for the full list and the repository URL format for each.
 
 An `sftp:` repository makes restic run `ssh` on the node, so the login has to work without a prompt for the user Wings runs as, usually with a key in that user's `~/.ssh`. In the Docker image Wings runs as root inside the container, so `ssh` looks in the container's `/root/.ssh`: bind-mount a directory with the key, `known_hosts` and any `config` there, for example `- "/etc/calagopus-wings/ssh/:/root/.ssh/:ro"` under `volumes` in the compose file. The Wings Docker image ships the OpenSSH client since Wings 1.2.10; with older images, SFTP repositories fail because `ssh` is missing from the container.
 
@@ -131,6 +128,8 @@ An `sftp:` repository makes restic run `ssh` on the node, so the login has to wo
 | **Retry Lock Seconds**    | How long restic should wait for a repository lock before giving up. `120` is a reasonable default. If a backup, a deletion, or a prune or stats run still fails on a lock, Wings 1.2.6 and newer run `restic unlock` once, which clears only locks restic considers stale (left behind by a crashed or killed process), and retry if that removed any. Locks held by a live process are never touched. |
 | **Password**              | The restic repository password. Stored as the `RESTIC_PASSWORD` environment variable and encrypted at rest.                                                                                                                                                                                                                                                                                            |
 | **Environment Variables** | Any additional environment variables restic needs for your chosen backend.                                                                                                                                                                                                                                                                                                                             |
+
+![Create Backup Configuration form with the Restic disk, an S3 repository, a retry lock of 120 seconds, and the Prune Jobs section](./images/backup-configurations/restic.webp)
 
 Environment variables are whatever the restic backend requires, within an allowlist that Wings 1.2.7 and newer apply. Wings passes a variable from the panel only if its name starts with `AWS_`, `B2_`, `AZURE_`, `GOOGLE_`, `OS_`, `ST_` or `RESTIC_`, or is `HTTP_PROXY`, `HTTPS_PROXY` or `NO_PROXY` (upper or lower case). Variables that would point restic at files or commands on the node are refused even with an allowed prefix: `RESTIC_PASSWORD_COMMAND`, `RESTIC_PASSWORD_FILE`, `RESTIC_REPOSITORY`, `RESTIC_REPOSITORY_FILE` and their `RESTIC_FROM_` counterparts, `RESTIC_CACHE_DIR`, `AWS_SHARED_CREDENTIALS_FILE`, `AWS_CONFIG_FILE`, `AWS_WEB_IDENTITY_TOKEN_FILE`, `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES`, `AZURE_CONFIG_DIR` and `AZURE_FEDERATED_TOKEN_FILE`. Wings drops any other variable, logs `ignoring disallowed key in panel restic environment` with its name, and runs restic without it. `PATH` is always ignored. Common examples:
 
@@ -145,7 +144,7 @@ Refer to the [restic environment variables documentation](https://restic.readthe
 
 Restoring a backup onto the server runs `restic dump --archive tar` since Wings 1.2.11, and Wings unpacks that tar stream through the server's filesystem like any other archive. Older versions ran `restic restore` with the server directory as its target, so restic wrote the files itself. If restic fails, the error includes the start of its output.
 
-Deleting a backup runs `restic forget` for its snapshot, and that is all: the data the snapshot referenced stays in the repository until `restic prune` runs. **Prune Jobs** schedule that. Each job (up to 50 per configuration) has a **Cron Schedule** in six-field form (`second minute hour day month weekday`, e.g. `0 0 3 * * *` for 03:00 daily) and the **Nodes** it runs on. The panel checks every minute and asks each selected node to start the prune in the background; one node per repository is enough, since they all prune the same data.
+Deleting a backup only runs `restic forget` for its snapshot. The data it referenced stays in the repository until `restic prune` runs, which **Prune Jobs** schedule. Each job (up to 50 per configuration) has a **Cron Schedule** in six-field form (`second minute hour day month weekday`, e.g. `0 0 3 * * *` for 03:00 daily) and the **Nodes** it runs on. The panel checks every minute and asks each selected node to start the prune in the background; one node per repository is enough, since they all prune the same data.
 
 ::: warning Prune jobs before Panel 1.2.7 only dry-run
 Panels before 1.2.7 started scheduled prunes with `--dry-run`, so restic only reported what it would remove and nothing was reclaimed. Since Wings 1.2.2 deleting a backup no longer prunes either, so a repository used with an older Panel may have grown; update the Panel, or prune it by hand as described under [Troubleshooting](#troubleshooting).
@@ -181,15 +180,17 @@ Under **Configuration → Access Control → Permissions**, add the same permiss
 If you untick **Privilege Separation** when creating the token, it inherits the user's permissions instead, and only the user needs the permission entry.
 :::
 
-| Field                | Value                                                                                                                                                                                                                                                                                                                                                                                          |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **URL**              | The PBS server URL, e.g. `https://pbs.example.com:8007`                                                                                                                                                                                                                                                                                                                                        |
-| **Datastore**        | The name of the PBS datastore to store backups in                                                                                                                                                                                                                                                                                                                                              |
-| **Namespace**        | Optional [namespace](https://pbs.proxmox.com/docs/storage.html#backup-namespaces) within the datastore. Leave blank to use the datastore root.                                                                                                                                                                                                                                                 |
-| **Token ID**         | The API token in the form `user@realm!token-name`, e.g. `calagopus@pbs!wings`                                                                                                                                                                                                                                                                                                                  |
-| **Token Secret**     | The secret shown when the token was created (encrypted at rest; appears blank on re-edit)                                                                                                                                                                                                                                                                                                      |
-| **Fingerprint**      | Optional. The PBS server's TLS certificate SHA-256 fingerprint (64 hex characters; colons are optional). When set, PBS connections are pinned to this fingerprint. Leave blank to validate the certificate against the Wings node's system trust store instead; only do that if the PBS server presents a certificate from a CA the node already trusts (a self-signed certificate will fail). |
-| **Backup ID Prefix** | Optional prefix for the PBS backup ID. Defaults to `calagopus`. Wings will only ever delete snapshots whose backup ID matches `<prefix>-<server-uuid>`, so this also acts as a safety boundary against touching unrelated snapshots in the datastore.                                                                                                                                          |
+| Field                           | Value                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Server URL**                  | The PBS server URL, e.g. `https://pbs.example.com:8007`                                                                                                                                                                                                                                                                                                                                        |
+| **Datastore**                   | The name of the PBS datastore to store backups in                                                                                                                                                                                                                                                                                                                                              |
+| **Namespace**                   | Optional [namespace](https://pbs.proxmox.com/docs/storage.html#backup-namespaces) within the datastore. Leave blank to use the datastore root.                                                                                                                                                                                                                                                 |
+| **Token ID**                    | The API token in the form `user@realm!token-name`, e.g. `calagopus@pbs!wings`                                                                                                                                                                                                                                                                                                                  |
+| **Token Secret**                | The secret shown when the token was created (encrypted at rest; appears blank on re-edit)                                                                                                                                                                                                                                                                                                      |
+| **TLS Certificate Fingerprint** | Optional. The PBS server's TLS certificate SHA-256 fingerprint (64 hex characters; colons are optional). When set, PBS connections are pinned to this fingerprint. Leave blank to validate the certificate against the Wings node's system trust store instead; only do that if the PBS server presents a certificate from a CA the node already trusts (a self-signed certificate will fail). |
+| **Backup ID Prefix**            | Optional prefix for the PBS backup ID. Defaults to `calagopus`. Wings only deletes snapshots whose backup ID matches `<prefix>-<server-uuid>`, so other snapshots in the datastore are never touched.                                                                                                                                                                                          |
+
+![Create Backup Configuration form with the Proxmox Backup Server disk, an example server URL, datastore and token](./images/backup-configurations/pbs.webp)
 
 ::: info
 You can read the fingerprint from the PBS web UI dashboard (**Show Fingerprint**) or with `proxmox-backup-manager cert info` on the PBS host. Either the colon-separated form (`AB:CD:...`) or the plain 64-character hex string works. PBS generates a self-signed certificate by default, so unless you replaced it with one from a trusted CA, you need the fingerprint.
@@ -205,13 +206,15 @@ Kopia errors containing `policy not found` or `connection refused` are treated a
 
 Every `kopia` process Wings starts opens its own session on the repository server, and each session makes the server load the repository's whole manifest catalog. Since Wings 1.2.11, Wings therefore checks the repository connection at most once every 5 minutes, and answers backup lookups from one shared snapshot listing per repository that it refreshes after a minute, or when a backup is missing from it. When a lookup fails because the repository server can't be reached, Wings now reports that error instead of treating the backup as missing.
 
-| Field           | Value                                                                                                                                                                                                                                                                                                                                                                                            |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **URL**         | The Kopia repository server URL, e.g. `https://kopia.example.com:51515`                                                                                                                                                                                                                                                                                                                          |
-| **Username**    | The Kopia server username in the form `user@host`, e.g. `wings@node1`. The part after `@` is used as the override hostname when connecting.                                                                                                                                                                                                                                                      |
-| **Password**    | The Kopia server password (encrypted at rest; appears blank on re-edit)                                                                                                                                                                                                                                                                                                                          |
-| **Fingerprint** | Optional. The Kopia server's TLS certificate SHA-256 fingerprint (64 hex characters; colons are optional). When set, the connection is pinned to this fingerprint. Leave blank to validate the certificate against the Wings node's system trust store instead; only do that if the Kopia server presents a certificate from a CA the node already trusts (a self-signed certificate will fail). |
-| **Tags**        | Optional key/value tags (up to 50) applied to every snapshot created with this configuration, in addition to the automatic backup-UUID tag. Useful for grouping or policy targeting in Kopia.                                                                                                                                                                                                    |
+| Field                           | Value                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Kopia Server URL**            | The Kopia repository server URL, e.g. `https://kopia.example.com:51515`                                                                                                                                                                                                                                                                                                                          |
+| **Username**                    | The Kopia server username in the form `user@host`, e.g. `wings@node1`. The part after `@` is used as the override hostname when connecting.                                                                                                                                                                                                                                                      |
+| **Password**                    | The Kopia server password (encrypted at rest; appears blank on re-edit)                                                                                                                                                                                                                                                                                                                          |
+| **TLS Certificate Fingerprint** | Optional. The Kopia server's TLS certificate SHA-256 fingerprint (64 hex characters; colons are optional). When set, the connection is pinned to this fingerprint. Leave blank to validate the certificate against the Wings node's system trust store instead; only do that if the Kopia server presents a certificate from a CA the node already trusts (a self-signed certificate will fail). |
+| **Backup Tags**                 | Optional key/value tags (up to 50) added to every snapshot made with this configuration, next to the automatic backup-UUID tag. Use them to group snapshots or target Kopia policies.                                                                                                                                                                                                            |
+
+![Create Backup Configuration form with the Kopia disk, an example server URL, username and password](./images/backup-configurations/kopia.webp)
 
 ::: info
 The username and password must correspond to a user that the Kopia repository server has been configured to accept (see [configuring allowed users](https://kopia.io/docs/repository-server/#configuring-allowed-users)). The fingerprint is the server's certificate fingerprint, which `kopia server start` prints on startup (and which you pass to clients as `--server-cert-fingerprint`). It is generated self-signed by default, so unless you started the server with a certificate from a trusted CA, you need the fingerprint.
@@ -220,28 +223,32 @@ The username and password must correspond to a user that the Kopia repository se
 
 ## Assigning a Backup Configuration
 
-A newly-created backup configuration is not in use until you assign it somewhere. You can assign it to a **location**, a **node** or a **server**, or to several of them at once. The Panel picks the most-specific assignment at backup time (server → node → location).
+A new configuration isn't used until you assign it to a **location**, a **node** or a **server**, or several of them. At backup time the Panel uses the most specific one: server, then node, then location.
 
 ### To a Location
 
-1. Go to **Admin → Locations** and click the location.
+1. Go to [**Admin → Locations**](../../panel/features/admin/locations.md#general) and click the location.
 2. Set the **Backup Configuration** field to the one you just created and save.
 
-This acts as the default for every node (and every server on those nodes) in the location.
+This is the default for every node in the location and every server on them.
 
 ### To a Node
 
-1. Go to **Admin → Nodes** and click the node.
+1. Go to [**Admin → Nodes**](../../panel/features/admin/nodes.md#general) and click the node.
 2. Set the **Backup Configuration** field to the one you want and save.
 
 A node-level assignment overrides whatever the location defines.
 
 ### To a Server
 
-1. Go to **Admin → Servers** and click the server.
+1. Go to [**Admin → Servers**](../../panel/features/admin/servers.md#general) and click the server.
 2. Set the **Backup Configuration** field and save.
 
 A server-level assignment overrides both the node and the location.
+
+### To a System Backup Policy
+
+A [system backup policy](../../panel/features/admin/system-backup-policies.md) uses the server's configuration by default (**Inherit from Server**). Set its **Backup Configuration** field to write the policy's backups somewhere else.
 
 ::: info
 A common setup is one restic repository per location (covering most servers) with per-node overrides for specialized hosts, for example a node that backs up to a Btrfs snapshot locally for faster restore, while the rest of the location goes to remote restic.
@@ -249,59 +256,37 @@ A common setup is one restic repository per location (covering most servers) wit
 
 ## Maintenance Mode
 
-Every backup configuration has a **Maintenance Enabled** toggle. Turn this on to prevent the configuration from being used without deleting it. This is useful when rotating credentials, doing restic repository maintenance (`restic prune`, `restic check`), or migrating to a new bucket.
+**Maintenance Enabled** stops a configuration from being used without deleting it, for example while you rotate credentials, run `restic prune` or `restic check` by hand, or move to a new bucket.
 
-While maintenance is enabled, any backup that would have used this configuration will fail. There is no automatic fallback to a less specific configuration; turning on maintenance blocks that layer of the lookup entirely.
+While it's on, every backup that would use the configuration fails. The Panel doesn't fall back to a less specific configuration.
 
 Since Panel 1.2.10, scheduled restic prune jobs also skip a configuration while its maintenance is on, so a manual `restic prune` or `restic check` no longer races a scheduled one.
 
-## Supported Backup Drivers FAQ
+## Comparing the Disks
 
-| Driver                     | Off-node storage | Deduplicates             | Incremental (changed chunks only) | Browse support                        | Extra node software                                                                                  |
-| -------------------------- | ---------------- | ------------------------ | --------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Local**                  | No               | No                       | N/A                               | Only with `zip` or `seven_zip` format | None                                                                                                 |
-| **DdupBak** (experimental) | No               | Yes                      | No                                | Yes                                   | None                                                                                                 |
-| **Btrfs**                  | No               | No (filesystem snapshot) | N/A                               | Yes                                   | Btrfs [disk limiter](../disk-limiters/index.md)                                                      |
-| **Zfs**                    | No               | No (filesystem snapshot) | N/A                               | Yes                                   | ZFS [disk limiter](../disk-limiters/index.md)                                                        |
-| **S3**                     | Yes              | No                       | N/A                               | No, full download only                | None                                                                                                 |
-| **Restic**                 | Yes              | Yes                      | No                                | Yes                                   | `restic` binary                                                                                      |
-| **Proxmox Backup Server**  | Yes              | Yes                      | Yes                               | Yes                                   | None (reached over HTTP)                                                                             |
-| **Kopia**                  | Yes              | Yes                      | Yes                               | Yes                                   | `kopia` binary, plus a reachable [Kopia repository server](https://kopia.io/docs/repository-server/) |
+| Driver                      | Off-node storage | Deduplicates             | Incremental (changed chunks only) | Browse support                        | Extra node software                                                                                  |
+| --------------------------- | ---------------- | ------------------------ | --------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Local**                   | No               | No                       | N/A                               | Only with `zip` or `seven_zip` format | None                                                                                                 |
+| **Ddup-Bak** (experimental) | No               | Yes                      | No                                | Yes                                   | None                                                                                                 |
+| **Btrfs**                   | No               | No (filesystem snapshot) | N/A                               | Yes                                   | Btrfs [disk limiter](../disk-limiters/index.md)                                                      |
+| **ZFS**                     | No               | No (filesystem snapshot) | N/A                               | Yes                                   | ZFS [disk limiter](../disk-limiters/index.md)                                                        |
+| **S3**                      | Yes              | No                       | N/A                               | No, full download only                | None                                                                                                 |
+| **Restic**                  | Yes              | Yes                      | No                                | Yes                                   | `restic` binary                                                                                      |
+| **Proxmox Backup Server**   | Yes              | Yes                      | Yes                               | Yes                                   | None (reached over HTTP)                                                                             |
+| **Kopia**                   | Yes              | Yes                      | Yes                               | Yes                                   | `kopia` binary, plus a reachable [Kopia repository server](https://kopia.io/docs/repository-server/) |
 
-### Which backup drivers does Calagopus support?
-
-Eight, listed in the table above. See the [Backup Disks](#backup-disks) table for what each one stores to.
-
-### Which drivers store backups off the node?
-
-The remote drivers need credentials, entered when creating the configuration; the node-local ones need none on the Panel side. A node-local backup is only as safe as the node, so pick a remote driver if you need off-host durability.
-
-### Which drivers deduplicate?
-
-**Restic** and **DdupBak** deduplicate within their repository. **Proxmox Backup Server** and **Kopia** go further and deduplicate incrementally against the previous snapshot of the same server, so a backup only transfers the chunks that changed. Btrfs and ZFS snapshots are space-efficient on the host, but that's a property of the filesystem, not the backup driver, so they aren't counted as deduplicating here.
-
-### Which drivers let users browse a backup and restore individual files?
-
-Everything in the table except **S3** supports [browse](#browsing-backups-from-the-client-ui); **Local** needs the `zip` or `seven_zip` archive format for it to work.
-
-### Do any drivers need extra software or setup on the Wings node?
-
-Yes, as listed in the **Extra node software** column above. **Proxmox Backup Server**, **S3**, **Local**, and **DdupBak** need nothing extra.
-
-### Can I use different drivers for different servers?
-
-Yes. A backup configuration is assigned at the **location**, **node**, or **server** level, and the Panel uses the most-specific assignment (server → node → location). See [Assigning a Backup Configuration](#assigning-a-backup-configuration). A common setup is a remote driver as the location-wide default with per-node or per-server overrides.
-
-### How do I verify a new configuration works?
-
-Click **Test** on the configuration's form and pick a node. [Testing a Configuration](#testing-a-configuration) lists what each disk checks. For the most complete check, run a small backup of a real server that uses the configuration.
+A node-local backup is lost if the node is, so use a remote disk for backups that have to survive the node.
 
 ## Troubleshooting
 
 ::: details S3 backups fail with `failed to initiate multipart upload`, `417 Expectation Failed`, or `SignatureDoesNotMatch` {open}
-Three causes account for nearly all reports. The bucket name is in the **Endpoint** field as well as the **Bucket** field, which doubles it in the request path, so the endpoint should be the bare service URL. The clock on the Wings host or the panel host is off, which breaks request signing at a skew of a few seconds, so check `timedatectl` on both.
+Usually one of these:
 
-Or the key doesn't have permission on the bucket. Endpoints with a path in them, such as `https://minio.example.com/s3`, aren't supported. Cloudflare R2 works through its S3 endpoint, not through a custom domain on the bucket.
+- The bucket name is in **Endpoint** as well as **Bucket**, which doubles it in the request path. **Endpoint** should be the bare service URL.
+- The clock on the Wings host or the panel host is off by a few seconds, which breaks request signing. Check `timedatectl` on both.
+- The key has no permission on the bucket.
+
+Endpoints with a path, like `https://minio.example.com/s3`, aren't supported. Cloudflare R2 works through its S3 endpoint, not through a custom domain on the bucket.
 :::
 
 ::: details Restic backups fail with `repository is already locked exclusively`, then succeed on retry {open}
@@ -336,7 +321,7 @@ With **Privilege Separation** on (the PBS default), a token can only do what bot
 :::
 
 ::: details Backups disappeared after a server transfer or after deleting an old node {open}
-Backups belong to the node that made them. When transferring a server, select the backups in the transfer dialog, or they stay behind and are lost when that node is deleted. For remote drivers (S3, restic and Kopia), turn on **Shared** on the configuration so every node can see the same backups and a transferred server keeps them without copying anything.
+Backups belong to the node that made them. When [transferring a server](../../panel/features/admin/servers.md#transfer), select the backups in the transfer dialog, or they stay behind and are lost when that node is deleted. For remote drivers (S3, restic and Kopia), turn on **Shared** on the configuration so every node can see the same backups and a transferred server keeps them without copying anything.
 
 It's off by default, so an existing configuration almost certainly needs the change.
 :::
@@ -348,7 +333,7 @@ See [Disk Limiters](../disk-limiters/index.md). When Wings runs in a container, 
 :::
 
 ::: details Backups drag the server's TPS down {open}
-The first snapshot of a server is expensive whatever the driver, later ones are incremental. `system.backups.read_limit` and `system.backups.write_limit` throttle the local, S3, restic and Proxmox Backup Server drivers. Kopia, ddup-bak and the ZFS and Btrfs snapshot drivers ignore them.
+The first snapshot of a server is expensive with any driver, and later ones are incremental. `system.backups.read_limit` and `system.backups.write_limit` throttle the local, S3, restic and Proxmox Backup Server drivers. Kopia, ddup-bak and the ZFS and Btrfs snapshot drivers ignore them.
 :::
 
 ::: details Large backup downloads fail with a `524` from Cloudflare or a `504` from the proxy {open}
