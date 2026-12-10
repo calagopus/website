@@ -1,10 +1,10 @@
 ---
 title: Panel Next Steps
-description: 'What to do after installing the Calagopus panel: use your existing node or connect Wings, add game server templates, and serve the panel over HTTPS.'
+description: 'What to do after installing the Calagopus panel: use your existing node or connect Wings, add game server templates, serve the panel over HTTPS, and set up email.'
 ---
 
 <script setup>
-import { faEgg, faServer, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
+import { faEgg, faEnvelope, faServer, faShieldHalved } from '@fortawesome/free-solid-svg-icons'
 import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
 
 const node = [
@@ -33,11 +33,20 @@ const proxy = [
     href: '/docs/panel/next-steps/reverse-proxy',
   },
 ]
+
+const mail = [
+  {
+    icon: faEnvelope,
+    title: 'Setting up Email',
+    text: 'Connect the panel to a mail server over SMTP or sendmail.',
+    href: '/docs/panel/next-steps/mail',
+  },
+]
 </script>
 
 # Next Steps
 
-The panel is installed and the OOBE is complete. Next, set up a node, add egg repositories, and put the panel behind HTTPS.
+The panel is installed and the OOBE is complete. Next, set up a node, add egg repositories, put the panel behind HTTPS, and set up email.
 
 ## Add a Node
 
@@ -58,3 +67,9 @@ Eggs define how a specific type of game server is installed and configured. Cala
 Passkeys, secure session cookies and several browser features only work when the panel is served over HTTPS. A reverse proxy in front of the panel serves it on port 443 with a certificate.
 
 <LinkCards :items="proxy" />
+
+## Set Up Email
+
+Password resets, email verification and email login codes need a mail server.
+
+<LinkCards :items="mail" />

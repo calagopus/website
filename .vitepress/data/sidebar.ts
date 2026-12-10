@@ -244,6 +244,7 @@ export const docsSidebar: DefaultTheme.SidebarItem[] = [
         items: [
           { text: 'Adding egg repositories', link: '/docs/panel/next-steps/egg-repos' },
           { text: 'Setting up a Reverse Proxy', link: '/docs/panel/next-steps/reverse-proxy' },
+          { text: 'Setting up Email', link: '/docs/panel/next-steps/mail' },
         ],
       },
       {
