@@ -11,7 +11,7 @@ Command snippets are shortcuts for commands you type often into a server console
 
 ## Creating a Snippet
 
-Click **Create** and give it a short name, since that name is what you type in the console. **Applies To** decides on which servers the snippet is available, by their egg. Pick a **Matcher Type**:
+Click **Create** and give it a short name, since that name is what you'll actually type in the console. **Applies To** decides on which servers the snippet is available, by their egg. Pick a **Matcher Type**:
 
 | Matcher Type                        | Available when                           | Fields             |
 | ----------------------------------- | ---------------------------------------- | ------------------ |

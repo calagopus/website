@@ -1,6 +1,6 @@
 ---
 title: System Backup Policies
-description: 'Schedule automatic file or database backups across the panel, scoped to locations, nodes, database agent hosts or single servers, with retention rules.'
+description: Schedule automatic file or database backups panel-wide, scoped to locations, nodes, database agent hosts, or single servers, with retention and parallelism controls.
 ---
 
 # System Backup Policies

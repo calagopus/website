@@ -30,7 +30,7 @@ Each action asks for confirmation first, and **Delete** spells out that it canno
 
 The **Delete** confirmation carries the same two switches as a single [server deletion](#delete), both off by default: **Force**, which removes the servers from the panel even when their nodes cannot be reached (with a warning that their files and databases may be left behind), and "Do you want to delete backups of these servers?". Whatever you pick applies to every selected server.
 
-Servers the action would not change are skipped, so suspending a selection that already contains suspended servers only touches the rest, and the toast reports both counts ("Successfully suspended 3 servers. 2 servers skipped."). If nothing in the selection would change, the panel says so and does nothing. Since Panel 1.2.11 the confirmation dialog lists the servers the action will change, each with its owner and node, and warns up front when some are skipped: "2 Servers will be skipped because they are already in that state."
+Servers the action would not change are skipped rather than pushed through, so suspending a selection that already contains suspended servers only touches the rest, and the toast reports both counts ("Successfully suspended 3 servers. 2 servers skipped."). If nothing in the selection would change, the panel says so and does nothing. Since Panel 1.2.11 the confirmation dialog lists the servers the action will change, each with its owner and node, and warns up front when some are skipped: "2 Servers will be skipped because they are already in that state."
 
 <img src="./images/servers/bulk-confirm-modal.webp" width="220" alt="Confirm Bulk Action dialog asking to start 3 Servers, listing each server with its owner and node" />
 
@@ -48,13 +48,13 @@ Click **Create** (or go to `/admin/servers/new`). The form is a set of cards; an
 
 ### Server Assignment
 
-| Field                    | Notes                                                                                                                                                                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Node**                 | Required. Where the server will be deployed.                                                                                                                                                                                                                                       |
-| **Owner**                | Required. The user who owns the server. The dropdown searches by username and email, and each entry shows both. If nobody matches, a **Can't find them? Create a new user** link opens a create-user modal inline and selects the new account as the owner (needs `users.create`). |
-| **Nest**                 | Narrows the egg dropdown to one nest. Optional when creating: picking an egg fills it in, and changing it clears the egg.                                                                                                                                                          |
-| **Egg**                  | Required. Determines images, startup commands, and variables. Without a nest selected, the dropdown searches the eggs of every nest, grouped by nest name.                                                                                                                         |
-| **Backup Configuration** | Optional; defaults to "Inherit from Node/Location".                                                                                                                                                                                                                                |
+| Field                    | Notes                                                                                                                                                                                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Node**                 | Required. Where the server will be deployed.                                                                                                                                                                                                                                         |
+| **Owner**                | Required. The user who owns the server. The dropdown searches by username _and_ email, and each entry shows both. If nobody matches, a **Can't find them? Create a new user** link opens a create-user modal inline and selects the new account as the owner (needs `users.create`). |
+| **Nest**                 | Narrows the egg dropdown to one nest. Optional when creating: picking an egg fills it in, and changing it clears the egg.                                                                                                                                                            |
+| **Egg**                  | Required. Determines images, startup commands, and variables. Without a nest selected, the dropdown searches the eggs of every nest, grouped by nest name.                                                                                                                           |
+| **Backup Configuration** | Optional; defaults to "Inherit from Node/Location".                                                                                                                                                                                                                                  |
 
 All five are searchable dropdowns. Picking an egg immediately prefills the Docker image and startup command from the egg's defaults.
 
@@ -259,7 +259,7 @@ Requires `servers.update`. Sets the server's [trash](../server/files.md#trash) r
 
 #### Clear State
 
-Requires `servers.update`. Resets the server status known by the panel, clearing "any known pending transfers and status failures". The confirmation warns to make sure it is safe before doing this. Use it for servers stuck in a state like transferring or install failed, not as a routine action.
+Requires `servers.update`. Resets the server status known by the panel, clearing "any known pending transfers and status failures". The confirmation warns to make sure it is safe before doing this, use it for servers stuck in a state like transferring or install failed, not as a routine action.
 
 #### Delete
 

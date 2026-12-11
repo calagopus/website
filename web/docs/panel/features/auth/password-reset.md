@@ -5,7 +5,7 @@ description: Requesting a password reset email and choosing a new password on a 
 
 # Password Reset
 
-A password reset takes two pages: request an email, then set the new password through the link it contains.
+Forgot your password? The reset is two pages: request an email, then set the new password through the link it contains.
 
 ## Requesting a Reset
 
@@ -31,7 +31,7 @@ The email a new account gets when it is created for you (for example when someon
 
 Completing a reset also marks your email address as verified, since receiving the link proves you own the mailbox. That makes this the way out if your account is stuck behind [email verification](../dashboard/account.md#email-verification) and the verification mail never arrives.
 
-A successful reset ends every [session](../dashboard/sessions.md) on the account, so anyone still logged in on another device is signed out, including someone who got hold of the account, and you have to log in again yourself.
+A successful reset ends every [session](../dashboard/sessions.md) on the account, so anyone still logged in on another device is signed out and you have to log in again yourself. Nothing is left signed in if someone else got hold of the account.
 
 ::: info
 For admins: both endpoints are [rate limited](../admin/settings.md#ratelimits), and reset requests are additionally limited per email address, not just per IP.

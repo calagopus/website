@@ -5,13 +5,9 @@ description: Add passkeys and hardware security keys (WebAuthn) to your Calagopu
 
 # Security Keys
 
-Security keys use [WebAuthn](https://webauthn.io/) to let you log in with a passkey, your device's biometrics, or a physical hardware key instead of typing your password. The [login flow](../auth/login.md#step-2-passkey-or-password) shows how they're used.
+Security keys use [WebAuthn](https://webauthn.io/) to let you log in with a passkey, your device's biometrics, or a physical hardware key instead of typing your password; see the [login flow](../auth/login.md#step-2-passkey-or-password) for how they're used. Your instance needs a valid SSL certificate for this to work; see [Generating SSL Certificates](../../../additional/ssl-certificates.md) if it doesn't have one yet.
 
-Your instance needs a valid SSL certificate for this to work. See [Generating SSL Certificates](../../../additional/ssl-certificates.md) if it doesn't have one yet.
-
-Existing keys are listed with their name, credential ID, last used, and created timestamps, under a counter reading "N of M maximum security keys created.".
-
-**Create** is disabled with an explanatory tooltip when WebAuthn is off, the limit is reached, or the page isn't served over HTTPS. A warning alert appears when the administrator has disabled security keys entirely.
+Existing keys are listed with their name, credential ID, last used, and created timestamps, under a counter reading "N of M maximum security keys created.". **Create** is disabled with an explanatory tooltip when WebAuthn is off, the limit is reached, or the page isn't served over HTTPS, and a warning alert appears when the administrator has disabled security keys entirely.
 
 ![Security Keys page listing an Example key with credential ID, last used, and a Create button](./images/security-keys/list.webp)
 

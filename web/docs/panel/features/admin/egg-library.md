@@ -5,9 +5,7 @@ description: Browse every installed egg and every egg your repositories offer in
 
 # Egg Library
 
-The Egg Library (**Nests & Eggs** > **Egg Library**, `/admin/egg-library`) shows eggs from every nest and every [egg repository](./egg-repositories.md) on one page.
-
-Use it to see what's installed, find eggs that have a newer version in their repository, and install new ones without opening each repository first. It has two tabs, **Installed** and **Available**. Both show eggs as cards with a search box and pagination.
+The Egg Library (**Nests & Eggs** > **Egg Library**, `/admin/egg-library`) gathers eggs from every nest and every [egg repository](./egg-repositories.md) on one page. You can see what's installed, find the eggs that have a newer version in their repository, and install new ones without opening each repository first. It has two tabs, **Installed** and **Available**, and both show eggs as cards with a search box and pagination.
 
 The page needs `eggs.read`. The **Available** tab also needs `egg-repositories.read`.
 

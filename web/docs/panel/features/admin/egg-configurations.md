@@ -5,9 +5,7 @@ description: Layer allocation, startup, page-order and feature behavior onto ser
 
 # Egg Configurations
 
-An egg configuration is a named bundle of optional server behavior, applied to the servers its matcher selects. It's a Calagopus concept with no Pterodactyl equivalent, and lets you define this behavior once instead of per egg.
-
-The matcher selects servers by their [egg or nest](./nests.md), [node](./nodes.md) or [location](./locations.md). The behavior covers how allocations are assigned, whether users may write their own startup command, which pages the server sidebar shows, and whether the firewall and private network are available.
+An egg configuration is a named bundle of optional behavior plus a matcher that decides which servers it applies to, by their [egg or nest](./nests.md), [node](./nodes.md) or [location](./locations.md). The behavior covers how allocations are assigned, whether users may write their own startup command, which pages the server sidebar shows, and whether the firewall and private network are available. It's a Calagopus concept with no Pterodactyl equivalent, and it lets you define this behavior once instead of per egg.
 
 The list shows ID, **Order**, Name, **Applies To** (a summary of the matcher, such as `Eggs (3)`), and Created. Use the search box to filter.
 

@@ -13,7 +13,7 @@ The Account page covers everything about your own user profile: password, email,
 
 If the administrator has turned on **Require Email Verification** and you haven't confirmed your address yet, a red **Email Verification Required** alert sits at the top of this page with a **Resend Verification Email** button, and the panel keeps redirecting you here from anywhere else.
 
-Until you verify, the panel is almost entirely closed off. You can reach this page and the [Security Keys](./security-keys.md) page, change your email, request a new link, and log out. SFTP and SSH are refused too, so you can't reach your files that way either.
+Until you verify, the panel is almost entirely closed off. You can reach this page and the [Security Keys](./security-keys.md) page, change your email, request a new link, and log out. **SFTP and SSH are refused too**, so that route to your files is shut as well.
 
 The link is mailed to you and stays valid for 24 hours; requesting a new one is limited to once a minute. Opening it takes you to `/auth/verify-email` and marks the address verified. Completing a [password reset](../auth/password-reset.md) also verifies your address, which is the way out if the verification mail never arrives but the reset mail does.
 
@@ -61,7 +61,7 @@ This card only appears if your account has a password, and only while password l
 
 You cannot turn password login off until you have at least one [security key](./security-keys.md); the button stays disabled with the tooltip "Add a security key before turning off password login." until then, and the panel refuses it server-side as well.
 
-Turning it off stops your password working everywhere, including SFTP password authentication. SSH keys keep working, and so do your security keys. Attempting a password login afterwards fails with "password login is disabled for this account". On nodes running Wings 1.2.6 or newer, turning it off also closes your open SFTP and SSH sessions and server consoles. While it's off you also can't delete your last remaining security key, which would otherwise lock you out entirely.
+Turning it off is broader than it sounds: your password stops working **everywhere**, including SFTP password authentication. SSH keys keep working, and so do your security keys. Attempting a password login afterwards fails with "password login is disabled for this account". On nodes running Wings 1.2.6 or newer, turning it off also closes your open SFTP and SSH sessions and server consoles. While it's off you also can't delete your last remaining security key, which would otherwise lock you out entirely.
 
 An administrator can make the same call for the whole panel, through **Enable Password Login** in [Settings](../admin/settings.md#application). The card disappears while that is off, because there is nothing left for it to switch, and the last-security-key rule applies to you either way.
 

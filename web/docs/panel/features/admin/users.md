@@ -5,13 +5,13 @@ description: Manage every user account on the panel, assign roles, reset passwor
 
 # Users
 
-**Users** under **Users & Access** lists every account on the panel. Each row shows the user's avatar, ID, Username, Role, and Created date. The ID opens the [user view](#user-view), and the role links to its page under [Roles](./roles.md).
+**Users** under **Users & Access** lists every account on the panel. Each row shows the user's avatar, ID, Username, Role, and Created date; the ID opens the [user view](#user-view) and the role links to its page under [Roles](./roles.md).
 
 Two icons next to the username tell you the account's state at a glance: a crown marks admins, and a lock shows whether two-factor authentication is enabled (green closed lock) or not (red open lock).
 
 ![Admin user list](./images/users/list.webp)
 
-Next to **Create** (requires `users.create`) sits **Find by External ID** (requires `users.read`). Enter the external identifier, for example one set by your billing system, and hit **Search**. A **User Found** card shows the matching username, email, and role with a **View User** button. If nothing matches, you get "No user found with that external ID."
+Next to **Create** (requires `users.create`) sits **Find by External ID** (requires `users.read`): enter the external identifier, for example one set by your billing system, hit **Search**, and a **User Found** card shows the matching username, email, and role with a **View User** button. If nothing matches, you get "No user found with that external ID."
 
 ## Creating a User
 

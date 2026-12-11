@@ -5,11 +5,9 @@ description: Create and manage fully managed PostgreSQL, MariaDB, MongoDB, Redis
 
 # Managed Databases
 
-Managed databases are dedicated Redis, MongoDB, PostgreSQL, MariaDB, or (since Panel 1.2.11) ClickHouse instances run for you by [DB Agent](../../../../db-agent/index.md), with their own container, power controls, and live stats.
+Managed databases are dedicated Redis, MongoDB, PostgreSQL, MariaDB, or (since Panel 1.2.11) ClickHouse instances run for you by [DB Agent](../../../../db-agent/index.md), with their own container, power controls, and live stats. They count toward the server's shared database limit; see [Databases](./index.md) for how the limit and the tab bar work when your server also has classic databases.
 
-They count toward the server's shared database limit. See [Databases](./index.md) for how the limit and the tab bar work when your server also has classic databases.
-
-The **Managed Databases** tab lists each instance's name, type, address, memory, disk, and lock state. An instance with a pending template update also shows an **Update Available** badge. Right-click a row for power actions (**Start**, **Restart**, **Stop**, **Kill**) and **Delete**, or click it to open the instance page.
+The **Managed Databases** tab lists each instance's name, type, address, memory, disk, and lock state; an instance with a pending template update also shows an **Update Available** badge. Right-click a row for power actions (**Start**, **Restart**, **Stop**, **Kill**) and **Delete**, or click it to open the instance page.
 
 ![Managed Databases tab listing Redis, MongoDB, MariaDB, and PostgreSQL instances with address, memory, and disk](../images/databases/instances.webp)
 
@@ -45,7 +43,7 @@ Below that are live **CPU Load** and **Memory Load** graphs (with an "Instance i
 
 While a [database backup](../backups.md#database-backups) is being restored into the instance, a banner at the top reads "A backup is currently being restored into this managed database. Please wait..." with a progress bar and time estimate, and **Start**, **Restart**, and **Stop** are disabled until it finishes. A toast tells you whether the restore completed or failed.
 
-A restore also write locks the instance. New connections are refused with "database is write locked", and connections that are already open are dropped, so a game server using the database will see its connection die mid-query and need to reconnect once the restore is done.
+A restore also **write locks** the instance, and anything connected to it notices. New connections are refused with "database is write locked", and **connections that are already open are dropped**, so a game server using the database will see its connection die mid-query and need to reconnect once the restore is done.
 
 Restores are the only thing that locks an instance; exports and remote imports you start yourself do not, so your own export will not freeze the database under a running server. The [query explorer](./index.md#data-explorer) also refuses to run while the lock is held.
 

@@ -5,15 +5,11 @@ description: Browse, edit, upload, and organize your server's files from the Cal
 
 # Files
 
-The Files tab is a full file manager for your server.
-
-You can browse and sort, upload and download, edit with a code editor, pack and unpack archives, roll files back to earlier revisions, and get deleted files back from the [trash](#trash). Access is controlled by the `files.*` permissions; see the [Permissions Reference](../dashboard/permissions.md).
+The Files tab is a full file manager for your server: browse and sort, upload and download, edit with a code editor, pack and unpack archives, roll files back to earlier revisions, and get deleted files back from the [trash](#trash). Everything is gated by the `files.*` permissions, see the [Permissions Reference](../dashboard/permissions.md).
 
 ![File manager list view](./images/files/list.webp)
 
-The file manager has two views, and the page title tells you which one you are in. **List** is the table above. **Tree** swaps it for a sidebar file tree next to tabbed editor panes, for working across several files at once (see [The Tree View](#the-tree-view)).
-
-The pair of buttons in the top right switches between them, as do the **Switch to List View** and **Switch to Tree View** [quick actions](../dashboard/index.md#quick-actions). Your choice is remembered per browser.
+The file manager has two views, and the page title tells you which one you are in. **List** is the table above, and **Tree** swaps it for a sidebar file tree next to tabbed editor panes, for working across several files at once (see [The Tree View](#the-tree-view)). The pair of buttons in the top right switches between them, as do the **Switch to List View** and **Switch to Tree View** [quick actions](../dashboard/index.md#quick-actions). Your choice is remembered per browser.
 
 ## The List View
 
@@ -375,7 +371,7 @@ Staging appends `.upload-part` to the name, so a file whose name is longer than 
 
 ### Pulling from a URL
 
-**New** > **File from Pull** makes the server download a file itself instead of passing it through your browser. Enter the **File URL** and hit **Query** to fetch the file's name and size in advance, adjust the **File Name** if needed, then **Pull**. The download runs on the node and shows up in the background operations progress. Since Wings 1.2.10 it is staged as a `.upload-part` file like an [upload](#uploading) and only takes its real name once it finishes, so a failed or cancelled pull leaves no partial file behind and an existing file of the same name stays untouched until then. A name taken from the URL is also percent-decoded, so `my%20file.jar` is saved as `my file.jar`. Since Panel 1.2.10, when **Query** reports a size larger than the server's free disk space, the dialog warns "This file is 2 GiB, but only 500 MiB of disk space is free. The pull may fail part way.", plus an **Open trash** button when the trash holds anything. The pull can still be started.
+**New** > **File from Pull** makes the server download a file itself, no round trip through your browser. Enter the **File URL** and hit **Query** to fetch the file's name and size in advance, adjust the **File Name** if needed, then **Pull**. The download runs on the node and shows up in the background operations progress. Since Wings 1.2.10 it is staged as a `.upload-part` file like an [upload](#uploading) and only takes its real name once it finishes, so a failed or cancelled pull leaves no partial file behind and an existing file of the same name stays untouched until then. A name taken from the URL is also percent-decoded, so `my%20file.jar` is saved as `my file.jar`. Since Panel 1.2.10, when **Query** reports a size larger than the server's free disk space, the dialog warns "This file is 2 GiB, but only 500 MiB of disk space is free. The pull may fail part way.", plus an **Open trash** button when the trash holds anything. The pull can still be started.
 
 ## The Editor
 
@@ -429,10 +425,10 @@ If the file changes on disk outside the session (for example via SFTP), a warnin
 
 ## Keyboard Shortcuts
 
-File manager shortcuts include `Ctrl+A` select all, `Ctrl+X`/`Ctrl+C`/`Ctrl+V` cut/copy/paste, `Delete`, `F2` rename, `Ctrl+K` search, `Ctrl+Z` undo, arrow keys to move the selection, and `Alt+ArrowUp` to go up a directory. See [Keyboard Shortcuts](../dashboard/keyboard-shortcuts.md) for the full list and how to rebind them.
+The file manager is fully keyboard-driven: `Ctrl+A` select all, `Ctrl+X`/`Ctrl+C`/`Ctrl+V` cut/copy/paste, `Delete`, `F2` rename, `Ctrl+K` search, `Ctrl+Z` undo, arrow keys to move the selection, and `Alt+ArrowUp` to go up a directory. See [Keyboard Shortcuts](../dashboard/keyboard-shortcuts.md) for the full list and how to rebind them.
 
 ## Undo
 
 These operations can be taken back: moving files by dragging them, a single rename, a batch rename, a permissions change, moving files to the trash, and restoring them from it. Each one shows an **Undo** button on its confirmation toast, and `Ctrl+Z` undoes the most recent one without having to reach for the toast.
 
-The window is short: an entry expires when its toast does, after about seven and a half seconds, and only the last ten are kept. Permanent deletes and copies cannot be undone. A file moved to the trash can still be restored from the [Trash](#trash) page after its toast is gone.
+The window is short: an entry expires when its toast does, after about seven and a half seconds, and only the last ten are kept. **Permanent deletes and copies are not undoable.** A file moved to the trash can still be restored from the [Trash](#trash) page after its toast is gone.

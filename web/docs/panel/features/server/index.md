@@ -5,9 +5,7 @@ description: A tour of the Calagopus server view, the tabs you use to run, confi
 
 # Server
 
-Clicking a server on the [Servers](../dashboard/servers.md) page opens the server view, where everything about that one server lives.
-
-Each tab only appears if you have the matching [permission](../dashboard/permissions.md) on that server. Admins can reshape the tab set per egg via [route configurations](../admin/egg-configurations.md#route-configuration): hiding pages, grouping them under dividers, or adding external links.
+Clicking a server on the [Servers](../dashboard/servers.md) page opens the server view, where everything about that one server lives. Each tab only appears if you have the matching [permission](../dashboard/permissions.md) on that server, and admins can reshape the tab set per egg via [route configurations](../admin/egg-configurations.md#route-configuration): hiding pages, grouping them under dividers, or adding external links.
 
 Above every tab, the panel surfaces server-wide state:
 

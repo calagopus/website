@@ -5,7 +5,7 @@ description: Feature documentation for every part of the Calagopus panel, from l
 
 # Features
 
-Documentation for each area of the Calagopus panel.
+A closer look at what Calagopus can do, organized by area of the panel.
 
 | Page                              | Description                                                                         |
 | --------------------------------- | ----------------------------------------------------------------------------------- |

@@ -7,13 +7,7 @@ description: Create, browse, restore, and download server and database backups, 
 
 The Backups page lists every backup of your server, with a counter like "2 of 15 maximum backups created." at the top.
 
-There are two kinds of backup: a **Server** backup is an archive of the server's files, and a **Database** backup is a dump of one of the server's [managed databases](./databases/managed.md).
-
-Both count toward the same limit, which is part of the server's [feature limits](../admin/servers.md#feature-limits). As soon as a database backup exists the counter splits, as in "11 of 15 maximum backups created (9 server, 2 database)."
-
-Once you hit the limit, the create option is disabled with the tooltip "This server is limited to 15 backups."
-
-Since Panel 1.2.10, the option stays enabled when a backup your rules no longer keep can make room. The tooltip and the create dialog name the backup that will go: "This server is at its limit of 15 backups. Creating one deletes _name_ to make room." See [Reaching the Backup Limit](#reaching-the-backup-limit).
+There are two kinds of backup: a **Server** backup is an archive of the server's files, and a **Database** backup is a dump of one of the server's [managed databases](./databases/managed.md). Both count toward the same limit, which is part of the server's [feature limits](../admin/servers.md#feature-limits). As soon as a database backup exists the counter splits, as in "11 of 15 maximum backups created (9 server, 2 database)." Once you hit the limit, the create option is disabled with the tooltip "This server is limited to 15 backups." Since Panel 1.2.10 it stays enabled when a backup your rules no longer keep can make room, and the tooltip and the create dialog name the backup that will go: "This server is at its limit of 15 backups. Creating one deletes _name_ to make room." See [Reaching the Backup Limit](#reaching-the-backup-limit).
 
 ![Backups page with a Daily Backups group showing retention badges and an Ungrouped section of server and database backups](./images/backups/list.webp)
 
@@ -107,7 +101,7 @@ A group has six rules, each off when you leave it empty or set it to 0.
 | **Keep monthly**         | The newest backup from each of the last N months that has one. |
 | **Keep yearly**          | The newest backup from each of the last N years that has one.  |
 
-A backup is kept when any one rule selects it, so the rules stack:
+A backup is kept when any one rule selects it, so the rules stack, and how they interact is worth spelling out:
 
 - **Keep latest** 5 alongside **Keep monthly** 12 gives you the five most recent backups plus one per month going back a year. Anything no rule selects is deleted.
 - Periods follow UTC and weeks start on Monday.

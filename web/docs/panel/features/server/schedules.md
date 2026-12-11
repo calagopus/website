@@ -5,9 +5,7 @@ description: Automate your Calagopus server with schedules, combining cron and e
 
 # Schedules
 
-Schedules automate work on your server. Each schedule combines **triggers** (when it fires), an optional **pre-condition** (checked right before it runs), and an ordered list of **actions** (what it does).
-
-The subtitle shows your usage against the server's [feature limit](../admin/servers.md#feature-limits), e.g. "1 of 15 maximum schedules created."
+Schedules automate work on your server. Each schedule combines **triggers** (when it fires), an optional **pre-condition** (checked right before it runs), and an ordered list of **actions** (what it actually does). The subtitle shows your usage against the server's [feature limit](../admin/servers.md#feature-limits), e.g. "1 of 15 maximum schedules created."
 
 ![Schedules page listing a Daily Backups schedule with last run, status, and the Create button](./images/schedules/list.webp)
 
@@ -91,7 +89,7 @@ Opening a schedule shows its name with an **Active**/**Inactive** badge, a **Run
 
 ### Actions
 
-The **Schedule Actions** tab holds the schedule's ordered list of steps. Add one with **Add Step** (or **Create First Step** on an empty schedule), drag the handle to reorder, and click a step's chevron to expand its full configuration. The maximum number of steps per schedule is a panel-wide setting, **Max Schedule Steps** under [Settings > Server](../admin/settings.md#server). Once a schedule has that many steps, **Add Step** and **Create First Step** are disabled with the tooltip "This schedule is limited to _N_ steps."
+The **Schedule Actions** tab is the heart of a schedule: an ordered list of steps. Add one with **Add Step** (or **Create First Step** on an empty schedule), drag the handle to reorder, and click a step's chevron to expand its full configuration. The maximum number of steps per schedule is a panel-wide setting, **Max Schedule Steps** under [Settings > Server](../admin/settings.md#server). Once a schedule has that many steps, **Add Step** and **Create First Step** are disabled with the tooltip "This schedule is limited to _N_ steps."
 
 Each step's menu offers **Edit**, **Duplicate**, and **Delete**. **Duplicate** is disabled at the step limit too, and duplicating an **If** step needs two free slots rather than one. While the schedule executes, the current step shows a **Running** badge; a step that failed on the last run shows a red warning icon with the error message.
 

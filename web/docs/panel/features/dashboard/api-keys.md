@@ -17,7 +17,7 @@ Click **Create** in the top right. Give it a name, optionally an expiry date, an
 
 ![Create API Key dialog with name, expiry, allowed IPs, and grouped user permission checkboxes](./images/api-keys/create-form.webp)
 
-Expiry uses a calendar picker with an optional time.
+Expiry uses a calendar picker with an optional time:
 
 Below that are the permission categories: **User**, **Server**, and **Admin** (the last only shown if your own account has admin permissions). Check individual permissions, or toggle an entire category at once.
 

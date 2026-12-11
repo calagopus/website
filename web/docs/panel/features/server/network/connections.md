@@ -87,7 +87,7 @@ Both switches can be flipped at once, which grants two separate connections. Eit
 | Quota reached      | "This server is limited to _N_ outgoing connections."                                      |
 | Missing permission | "You are not allowed to grant this from _server_."                                         |
 
-A peer's offered ports are reached on a loopback address inside your server's own network namespace. Game servers almost always listen on all addresses (`0.0.0.0` or `[::]`), which covers that loopback address too, so a server listening on `25565` cannot also reach a peer offering `25565` over the same protocol. Two servers that both use the same port cannot be connected in that direction. The same check runs the other way when you add an offered port: a port that is an allocation of a server that reaches you is refused.
+The port collision needs some explaining. A peer's offered ports are reached on a loopback address inside your server's own network namespace. Game servers almost always listen on all addresses (`0.0.0.0` or `[::]`), which covers that loopback address too, so a server listening on `25565` cannot also reach a peer offering `25565` over the same protocol. Two servers that both use the same port cannot be connected in that direction. The same check runs the other way when you add an offered port: a port that is an allocation of a server that reaches you is refused.
 
 The check is deliberately cautious and not complete:
 
