@@ -18,7 +18,7 @@ See the [Docker Panel Installation](./docker.md) guide. Runs the panel and its d
 See the [Package Manager Installation](./pkgmanager.md) guide. Install directly from the Calagopus repository using APT (Debian/Ubuntu), RPM (RHEL/Fedora), or APK (Alpine). This method does not support extensions.
 
 === Binary
-See the [Binary Installation](./binary.md) guide. Download and run the panel binary directly on Linux or Windows. This method does not support extensions.
+See the [Binary Installation](./binary.md) guide. Download and run the panel binary directly on Linux, FreeBSD or Windows. This method does not support extensions.
 
 === External Methods
 See the [External Installation Methods](./external-methods/index.md) guide for platform-specific installs on TrueNAS SCALE, Unraid, umbrelOS, Runtipi, ZimaOS, Proxmox VE, and similar NAS/homelab platforms. Includes Wings in the same container.
