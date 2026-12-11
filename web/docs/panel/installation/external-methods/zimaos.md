@@ -8,7 +8,7 @@ description: Install Calagopus on ZimaOS from the Calagopus ZimaOS App Store, as
 Calagopus is available for [ZimaOS](https://www.zimaspace.com/zimaos) through the [Calagopus ZimaOS App Store](https://github.com/calagopus/zimaos-appstore). Each app bundles its own PostgreSQL and Valkey containers, and generates the encryption key for you on first start, so there is nothing to configure before installing. The same store also works on [CasaOS](https://casaos.zimaspace.com/).
 
 ::: info Running game servers on a home server
-Wings will run fine on ZimaOS, but game servers are CPU- and RAM-intensive workloads that compete with your other ZimaOS apps. This is well-suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
+Wings will run fine on ZimaOS, but game servers are CPU- and RAM-intensive workloads that compete with your other ZimaOS apps. This is well suited for homelab use. For production hosting, consider running Wings on a dedicated machine connected to a standalone Panel instead.
 :::
 
 ## 1. Add the App Store source

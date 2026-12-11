@@ -5,7 +5,7 @@ description: Install and configure a PostgreSQL server as a Calagopus database h
 
 # PostgreSQL
 
-This guide explains how to install and configure a **PostgreSQL** database server to use as a database host in the Calagopus Panel. Once set up, your users will be able to create databases for their game servers directly from the panel.
+Set up a PostgreSQL server as a database host in the Calagopus Panel, so your users can create databases for their game servers directly from the panel.
 
 ::: info
 The panel connects to this host using a privileged account to provision databases and roles on demand. Each game server then receives its own isolated credentials.
@@ -130,7 +130,7 @@ Each database the panel creates is owned by its own role, and the panel revokes 
 
 ## Adding the Host to the Panel
 
-1. Go to **Admin → Database Hosts → Create**.
+1. Go to [**Admin → Database Hosts → Create**](../../panel/features/admin/database-hosts.md#creating-a-database-host).
 2. Change the Credential Type to **Details**.
 3. Fill in the form:
 
@@ -148,9 +148,9 @@ Each database the panel creates is owned by its own role, and the panel revokes 
 
 ## Making the Database Host Show Up for Users
 
-By default, new database hosts are not visible to any client API endpoints. To fix this, add the database host to the Locations Database Host List.
+Users only see a database host once it's added to their server's location or node. To add it to a location:
 
-1. Go to **Admin → Locations** and click on the location you want to add the database host to.
+1. Go to [**Admin → Locations**](../../panel/features/admin/locations.md#database-hosts) and click on the location you want to add the database host to.
 2. Click the **Database Hosts** tab at the top.
 3. Click **Add** and select the database host you just created from the dropdown, then submit.
 

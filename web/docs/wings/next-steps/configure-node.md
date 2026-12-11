@@ -5,18 +5,18 @@ description: Connect Wings to the Panel with a pairing code, an enrollment comma
 
 # Configuring a New Node
 
-A node connects Wings on a remote or local host to the Panel. A fresh Wings installation can start without a configuration file and wait for you to pair it. You can also create the node first and use an enrollment command or the generated YAML.
+A node connects Wings on a remote or local host to the Panel. You can add one during the **OOBE** (first-time setup) or anytime later from the **Admin panel**. The steps are the same either way, with differences noted below.
+
+A fresh Wings installation can start without a configuration file and wait for you to pair it. You can also create the node first and use an enrollment command or the generated YAML.
 
 If you use the Panel's All-in-One image, its integrated node is already configured. Use that existing node; these steps are for adding a separate Wings installation.
-
-You can do this during the **OOBE** (first-time setup) or anytime later from the **Admin panel**. The steps are the same either way, just noted below where they differ.
 
 ## Create a location
 
 Locations group nodes together and control backup configuration inheritance. You only need one location per logical group of nodes (e.g. per region or provider). Skip this step if you already have one you want to use.
 
 - **OOBE**: shown automatically before you create your first node.
-- **Existing panel**: go to **Admin → Locations → Create**.
+- **Existing panel**: go to [**Admin → Locations → Create**](../../panel/features/admin/locations.md#creating-a-location).
 
 | Field                     | Description                                                                                                                     |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,7 +39,7 @@ Install Wings using the [Docker](../installation/docker.md), [Binary](../install
 | systemd service    | `sudo journalctl -u wings -n 50 --no-pager`                 |
 | Foreground process | The terminal running `wings` or `calagopus-wings`           |
 
-1. Open **Admin → Nodes → Create** and select **Pair a Waiting Node**.
+1. Open [**Admin → Nodes → Create**](../../panel/features/admin/nodes.md#creating-a-node) and select **Pair a Waiting Node**.
 2. Enter the **Node Address**, including the port, and the **Pairing Code** from the logs. Use an address the Panel can reach, such as `http://192.0.2.10:8080`; replace that example IP with your node's address.
 3. Click **Connect**. The Panel checks Wings and shows its version, resources, and container-runtime status.
 4. Review the node form, choose its location, and finish creating and pairing it. Memory and disk start at 90% of the detected totals; adjust them for your host.
@@ -57,12 +57,12 @@ Setup mode only starts when no configuration file is found. An invalid existing 
 ## Create the node manually
 
 - **OOBE**: continues automatically after the location step.
-- **Existing panel**: go to **Admin → Nodes → Create** and select **Set Up Manually**.
+- **Existing panel**: go to [**Admin → Nodes → Create**](../../panel/features/admin/nodes.md#creating-a-node) and select **Set Up Manually**.
 
 | Field                | Description                                                                                                                          |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Name                 | A short, identifiable name for the node.                                                                                             |
-| Location             | The location to assign this node to. _(Admin panel only which is set automatically in the OOBE)_                                     |
+| Location             | The location to assign this node to. _(Admin panel only; the OOBE sets it automatically)_                                            |
 | URL                  | The address the panel itself uses to reach Wings, including its port (default `8080`).                                               |
 | Public URL           | The address browsers use to reach Wings directly, for websocket connections and downloads. Leave empty to reuse **URL**.             |
 | SFTP Host            | Custom SFTP hostname shown in the dashboard. Leave empty to reuse the hostname from URL.                                             |
@@ -92,7 +92,7 @@ If Wings is not installed yet, follow [Wings Installation](../installation/index
 
 ## Use an Enrollment Command
 
-For an existing node entry, open **Admin → Nodes → (your node) → Configuration** or the **Node Configuration** step during first-time setup. Under **Pair with Wings**, click **Generate Enrollment Command** and run the command on the node:
+For an existing node entry, open [**Admin → Nodes → (your node) → Configuration**](../../panel/features/admin/nodes.md#configuration) or the **Node Configuration** step during first-time setup. Under **Pair with Wings**, click **Generate Enrollment Command** and run the command on the node:
 
 ```bash
 sudo calagopus-wings configure --panel-url https://panel.example.com --enroll CODE_FROM_PANEL
@@ -108,10 +108,10 @@ Docker installations can pass the URL and code as [first-start enrollment variab
 
 ## Apply the node configuration
 
-Manual YAML and the existing join command are still available. Once the node exists in the Panel, open its configuration:
+You can also configure Wings with the generated YAML or the join command. Once the node exists in the Panel, open its configuration:
 
 - **OOBE**: shown on the Node Configuration step.
-- **Admin panel**: go to **Admin → Nodes → (your node) → Configuration** tab.
+- **Admin panel**: go to [**Admin → Nodes → (your node) → Configuration**](../../panel/features/admin/nodes.md#configuration) and click **Reveal Configuration**.
 
 For **Docker**, copy the generated YAML into `config/config.yml` as described in the [Docker installation guide](../installation/docker.md#configure-wings).
 

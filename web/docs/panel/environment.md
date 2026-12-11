@@ -86,6 +86,16 @@ Used in read-replica setups. When set, the Panel uses this URL for writes and `D
 postgresql://username:password@host:port/database_name
 ```
 
+## DATABASE_WRITE_POOL_SIZE <Badge type="info" text="Optional" />
+
+The maximum number of connections the Panel keeps open to the database it writes to. Defaults to `50`, or `20` when `DATABASE_URL_PRIMARY` is set. Every Panel instance opens its own pool, so PostgreSQL's `max_connections` has to cover all of them.
+
+## DATABASE_READ_POOL_SIZE <Badge type="info" text="Optional" />
+
+The maximum number of connections the Panel keeps open to `DATABASE_URL` for reads. Only used when `DATABASE_URL_PRIMARY` is set.
+
+Default: `DATABASE_READ_POOL_SIZE=50`
+
 ## BIND <Badge type="info" text="Optional" />
 
 The IP address the Panel binds to for incoming HTTP requests. Can also be a path to a Unix socket.
@@ -112,7 +122,7 @@ Default: `APP_DEBUG=false`
 
 ## APP_REQUEST_LOG_LIMIT <Badge type="info" text="Optional" />
 
-The number of HTTP requests the Panel writes a log line for each second, so a traffic spike cannot bury everything else in the log. Once the budget for a second is spent the remaining requests are counted rather than logged, and the count is reported as a `suppressed N http request log lines (APP_REQUEST_LOG_LIMIT = 250)` line the next time a request gets through - if traffic stops, the summary waits until it resumes. The budget covers the whole process, not each route or client. Set to `0` to log every request. A value that is not a number stops the Panel from starting.
+The number of HTTP requests the Panel writes a log line for each second, so a traffic spike cannot bury everything else in the log. Once the budget for a second is spent the remaining requests are counted rather than logged, and the count is reported as a `suppressed N http request log lines (APP_REQUEST_LOG_LIMIT = 250)` line the next time a request gets through. If traffic stops, the summary waits until it resumes. The budget covers the whole process, not each route or client. Set to `0` to log every request. A value that is not a number stops the Panel from starting.
 
 Default: `APP_REQUEST_LOG_LIMIT=250`
 
@@ -169,7 +179,7 @@ Default: `APP_DISABLE_EXTENSION_MANAGEMENT=false`
 
 ## APP_USE_DECRYPTION_CACHE <Badge type="info" text="Optional" />
 
-When enabled, decrypted secrets are kept in the Panel process memory for 30 seconds so repeated reads skip the decryption step. They are never written to Redis. Improves performance but means decrypted values stay in memory longer - evaluate against your threat model before enabling.
+When enabled, decrypted secrets are kept in the Panel process memory for 30 seconds so repeated reads skip the decryption step. They are never written to Redis. Improves performance but means decrypted values stay in memory longer, so weigh it against your threat model before enabling it.
 
 Default: `APP_USE_DECRYPTION_CACHE=false`
 
@@ -181,13 +191,19 @@ Default: `APP_USE_INTERNAL_CACHE=true`
 
 ## APP_TRUSTED_PROXIES <Badge type="info" text="Optional" />
 
-Comma-separated list of trusted proxy IP addresses or CIDR ranges. Required when running behind a reverse proxy or load balancer to ensure correct client IP addresses are used for logging and rate limiting.
+Comma-separated list of trusted proxy IP addresses or CIDR ranges. Required when running behind a reverse proxy or load balancer, so the Panel uses the correct client IP addresses for logging and rate limiting.
 
 ```plaintext
 APP_TRUSTED_PROXIES=192.168.178.0/24,10.0.0.0/8
 ```
 
 Since Panel 1.2.10, spaces around the entries are ignored, and an entry that isn't a valid IP or CIDR stops the Panel from starting with `Invalid APP_TRUSTED_PROXIES value`. Older versions silently dropped such entries, including any written with a space after the comma, so a typo left the proxy untrusted without any warning. The admin [Health](./features/admin/index.md#reverse-proxy) tab shows addresses that look like an untrusted proxy.
+
+## APP_RATELIMIT_IPV6_PREFIX <Badge type="info" text="Optional" />
+
+The prefix length that groups IPv6 addresses into one client for rate limiting, from `0` to `128`. At the default, all addresses in the same `/64` share a limit, because one machine usually gets a whole `/64` and could otherwise dodge the limit by switching addresses. Set `128` to limit each IPv6 address separately. IPv4 clients are always limited per address.
+
+Default: `APP_RATELIMIT_IPV6_PREFIX=64`
 
 ## APP_BLOCKED_CIDRS <Badge type="info" text="Optional" />
 

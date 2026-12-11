@@ -71,7 +71,7 @@ To see all models that support this, you can check the implementors [in the crat
 
 These are a bit more complex, Rust's type system is working overtime with the implementation of these, however you don't have to worry about it too much.
 
-Each of these traits actually exposes **two** kinds of hooks: a _before_ hook and an _after_ hook. The before hook runs before the database operation happens, and is the one you've probably been using already; it lets you modify the options, the query builder, or cancel the operation entirely by returning an error. The after hook runs after the database operation has completed, but still inside the same transaction, so you can use it to react to the result of the operation while still being able to fail the whole thing if something goes wrong (returning an error from an after hook will roll back the transaction along with everything the before hooks and the operation itself did).
+Each of these traits actually exposes two kinds of hooks: a _before_ hook and an _after_ hook. The before hook runs before the database operation happens, and is the one you've probably been using already; it lets you modify the options, the query builder, or cancel the operation entirely by returning an error. The after hook runs after the database operation has completed, but still inside the same transaction, so you can use it to react to the result of the operation while still being able to fail the whole thing if something goes wrong (returning an error from an after hook will roll back the transaction along with everything the before hooks and the operation itself did).
 
 To _influence_ how the operation happens, use the before hook. To _react_ after the operation has happened (for example, because you need the resulting model's UUID, or because you want your side-effects to only run if the operation actually succeeded), use the after hook.
 
@@ -330,7 +330,7 @@ impl Extension for ExtensionStruct {
 
 `EventEmittingModel` events only tell you something happened, but these handlers can affect the operation: for example, with the `DuplicableModel` events, you can cancel the duplication of the model by returning an error in the handler. `ListenerPriority` determines the order in which the listeners are called, and if a listener returns an error, listeners with lower priority are not called.
 
-With duplication, keep the source model in mind. The before hook only gets the **source** model, the one being duplicated, since the copy doesn't exist yet; unlike the create hooks it gets no query builder, so the new copy is constructed from the source model's fields plus the `options`, and the `options` are your only window into what's actually changing (for example, the new name). The after hook runs once the copy has been inserted, so it receives _both_ the source model **and** the new duplicate (mutably), for example to read its newly assigned UUID.
+With duplication, keep the source model in mind. The before hook only gets the source model, the one being duplicated, since the copy doesn't exist yet; unlike the create hooks it gets no query builder, so the new copy is constructed from the source model's fields plus the `options`, and the `options` are your only window into what's actually changing (for example, the new name). The after hook runs once the copy has been inserted, so it receives _both_ the source model and the new duplicate (mutably), for example to read its newly assigned UUID.
 
 Parameters of the before handler (registered with `register_duplicate_handler`):
 

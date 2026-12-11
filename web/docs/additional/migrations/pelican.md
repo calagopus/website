@@ -1,13 +1,15 @@
 ---
 title: Migrating from Pelican
-description: How to migrate from Pelican to Calagopus. The built-in importer copies users, servers, nodes, and eggs from your Pelican database to a fresh Calagopus instance.
+description: 'Migrate from Pelican to Calagopus with the built-in importer, which copies users, servers, nodes and eggs into a fresh install.'
 ---
 
 # Migrating from Pelican
 
-Calagopus includes an importer that reads a Pelican database and writes equivalent records into a fresh Calagopus database. The import plan includes users, servers, nodes, and eggs. Review any repaired or skipped records before writing it; users whose accounts import successfully can sign in with their existing credentials.
+Calagopus includes an importer that reads a Pelican database and writes equivalent records into a fresh Calagopus database. The import plan includes users, servers, nodes, and eggs; review any repaired or skipped records before writing it.
 
-API keys and active login sessions do not migrate. Users need to sign in again. Generate new API keys and update your integrations: the Calagopus API differs from Pelican's, so existing API scripts also need changes.
+Users whose accounts import successfully can sign in with their existing credentials. Active login sessions do not migrate, so everyone needs to sign in again.
+
+API keys do not migrate either. Generate new ones and update your integrations: the Calagopus API differs from Pelican's, so existing API scripts also need changes.
 
 This guide covers the panel database migration only. Your nodes already run Pelican Wings, so they don't need a fresh install: follow [Migrating Wings Nodes](./wings.md) on each one once the panel is done.
 
@@ -44,7 +46,7 @@ A failed data write rolls back the import. Panel settings are saved after the da
 
 ## Troubleshooting
 
-The importer shares its code with the Pterodactyl one, so connection and data errors are covered under [Troubleshooting the Import](./pterodactyl.md#troubleshooting-the-import) on that page. Two things are specific to Pelican.
+The importer shares its code with the Pterodactyl one, so connection and data errors are covered under [Troubleshooting the Import](./pterodactyl.md#troubleshooting-the-import) on that page. The entries below are specific to Pelican.
 
 ::: details Login fails with "Invalid username or password" for an account that had an empty password on Pelican {open}
 Signing in with an empty password doesn't work on Calagopus. Set a new password from the CLI with `sudo docker compose exec web calagopus-panel users reset-password` on Docker, or `sudo calagopus-panel users reset-password` from `/etc/calagopus` otherwise, then sign in with it.

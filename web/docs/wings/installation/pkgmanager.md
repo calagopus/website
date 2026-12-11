@@ -5,7 +5,9 @@ description: Install Calagopus Wings from the APT, RPM, or APK repository, or fr
 
 # Package Manager Wings Installation
 
-Install Wings directly from the APT, RPM or APK repository, or from the Arch User Repository (AUR). Select your package manager. Run `sudo -v` first so a password prompt doesn't swallow the rest of a pasted block. If your system doesn't have `sudo`, like Alpine, run the commands as root and leave it out.
+Install Wings from the APT, RPM or APK repository, or from the Arch User Repository (AUR). Select your package manager below.
+
+Run `sudo -v` first so a password prompt doesn't swallow the rest of a pasted block. If your system doesn't have `sudo`, like Alpine, run the commands as root and leave it out.
 
 ::::tabs key:pkg
 === APT (Debian / Ubuntu)

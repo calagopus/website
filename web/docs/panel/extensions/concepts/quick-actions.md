@@ -4,7 +4,9 @@ description: Add commands to the Calagopus quick actions palette (Mod+Space) fro
 
 # Quick Actions
 
-The quick actions palette is the Panel's command bar: the modal that opens on `Mod+Space` (or from the button above the sidebar) and lets a user type "restart" and press Enter. It collects everything the user can do from the current page, such as power actions, navigation, page-specific operations and a server search, into one searchable list, and your extension can put its own entries in there.
+The quick actions palette is the Panel's command bar, and your extension can add its own entries to it.
+
+The palette is the modal that opens on `Mod+Space` (or from the button above the sidebar) and lets a user type "restart" and press Enter. It collects everything the user can do from the current page, such as power actions, navigation, page-specific operations and a server search, into one searchable list.
 
 There are three surfaces, and which one you want depends on how long your action should live:
 
@@ -80,7 +82,7 @@ The scope of an action is derived from the current URL, not from where you regis
 
 There is no context object. `isVisible` and `perform` are plain closures, which means a global action registered in `initialize()` can only reach module-level things: your own helpers, an API call, `getQuickActionsStore()`. Everything React-shaped (the current server, the websocket, `navigate`, the logged-in user) comes from hooks, so an action that needs any of it has to be registered from a mounted component with `useQuickActions`.
 
-Core works the same way, and where it registers an action tells you its lifetime: the power actions come from a component the _server router_ mounts, so they exist exactly as long as a server is open and never need a scope check, while navigation and logout are built by the palette itself. Prefer that over a globally-registered action with an `isVisible` that inspects the URL:
+Core works the same way, and where it registers an action tells you its lifetime: the power actions come from a component the _server router_ mounts, so they exist exactly as long as a server is open and never need a scope check, while navigation and logout are built by the palette itself. Prefer that over a globally registered action with an `isVisible` that inspects the URL:
 
 ```tsx
 import { useNavigate } from 'react-router';
@@ -213,7 +215,7 @@ Modes turn the palette into something other than a list filter when the query st
 | `@`    | Searches users and jumps to one                                                                                                                                                                                   | Admin scope, with `users.*` |
 | `/`    | Path-based navigation search over the sidebar routes and the current page's tabs, showing each URL alongside its name. A tab shows its path relative to its own tab bar, since the page's own URL is mostly UUIDs | Everywhere                  |
 
-Two of those show what modes can do beyond a flat list. `#` **changes shape by scope**: outside admin it lists the servers you can access and jumps to the client area (from inside a server it keeps the page you are on, the way the sidebar's switcher does, and picking the server you are already on returns to its console), while in admin (with `servers.*`) it searches _every_ server, renders each owner's avatar and username via `content`, and jumps to the admin view instead. `@` is **conditional**: it isn't registered at all outside admin, so its footer hint disappears and `@` falls through to ordinary label matching. A mode is just an entry in the array you return, so omitting it is all "conditional" means:
+Two of those show what modes can do beyond a flat list. `#` changes shape by scope: outside admin it lists the servers you can access and jumps to the client area (from inside a server it keeps the page you are on, the way the sidebar's switcher does, and picking the server you are already on returns to its console), while in admin (with `servers.*`) it searches _every_ server, renders each owner's avatar and username via `content`, and jumps to the admin view instead. `@` is conditional: it isn't registered at all outside admin, so its footer hint disappears and `@` falls through to ordinary label matching. A mode is just an entry in the array you return, so omitting it is all "conditional" means:
 
 ```ts
 useQuickActionModes([mathMode, serversMode, ...(canSearchUsers ? [usersMode] : [])]);

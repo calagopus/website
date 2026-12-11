@@ -11,13 +11,19 @@ pageClass: compare-page
 
 # Pterodactyl Alternatives Compared (2026)
 
-Pterodactyl has been the default self-hosted game server panel since 2015. Its Docker-per-server model, MIT license and huge egg ecosystem are why most alternatives copy its architecture instead of replacing it. But its PHP panel has no first-party extension system, supports only MySQL, and offers little beyond password and TOTP login, which is why people go looking for something else.
+Pterodactyl has been the default self-hosted game server panel since 2015. This page compares it with the three alternatives that come up in almost every search for a replacement, so you can pick the one that fits your situation.
 
-Three projects come up in almost every search for a replacement. **Pelican** is a 2024 fork that keeps Pterodactyl's PHP foundation and modernizes it. **AMP** is a commercial, closed-source panel that predates Pterodactyl and runs games as native processes. **Calagopus** is a from-scratch rewrite in Rust that keeps the egg format and the panel/daemon split. This page compares all four so you can pick based on your situation rather than a feature checklist. Calagopus is our project, so where a competitor is the better choice for a given use, we say so.
+Pterodactyl's Docker-per-server model, MIT license and large egg ecosystem are why most alternatives copy its architecture instead of replacing it. People look elsewhere because its PHP panel has no first-party extension system, supports only MySQL, and offers little beyond password and TOTP login.
+
+- **Pelican** is a 2024 fork that keeps Pterodactyl's PHP foundation and modernizes it.
+- **AMP** is a commercial, closed-source panel that predates Pterodactyl and runs games as native processes.
+- **Calagopus** is a from-scratch rewrite in Rust that keeps the egg format and the panel/daemon split.
+
+Calagopus is our project, so where a competitor is the better choice for a given use, we say so.
 
 ## The Short Version
 
-- **Stay on Pterodactyl** if your setup works, you do not need plugins, and you would rather not touch a running system. It is stable and its egg ecosystem is unmatched.
+- **Stay on Pterodactyl** if your setup works, you do not need plugins, and you would rather not touch a running system. It is stable and has the largest egg ecosystem.
 - **Choose Pelican** if you want to stay on PHP/Laravel, keep your existing server without reinstalling it, and mainly want a first-party plugin system, admin roles and OAuth added to what you already know.
 - **Choose AMP** if you run Windows game servers natively, want deep per-game configuration editors, and are fine paying per instance under a proprietary license.
 - **Choose Calagopus** if panel performance under many concurrent users matters, you want an extension API that can replace built-in UI rather than patch it, you need PostgreSQL, MongoDB or Redis for game servers, or you want SSH, file history and event-driven schedules in the panel.

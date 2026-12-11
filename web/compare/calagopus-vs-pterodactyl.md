@@ -48,7 +48,7 @@ How much that matters depends heavily on scale. A homelab running four servers f
 
 ## Feature Comparison
 
-The table below is based on the [full feature reference](/docs/about/features) and focuses specifically on Calagopus and Pterodactyl.
+These rows come from the [full feature reference](/docs/about/features), limited to Calagopus and Pterodactyl.
 
 **Platform**
 
@@ -125,7 +125,7 @@ Pterodactyl's file manager covers the basics but has none of these.
 
 ### Authentication
 
-Pterodactyl supports username-and-password authentication, with optional TOTP-based two-factor authentication. Calagopus supports both and adds **WebAuthn** for passkeys and hardware security keys, plus **OAuth** sign-in through GitHub, Google, Discord, or a generic OAuth2/OIDC provider.
+Pterodactyl supports username-and-password authentication, with optional TOTP-based two-factor authentication. Calagopus supports both and adds WebAuthn for passkeys and hardware security keys, plus OAuth sign-in through GitHub, Google, Discord, or a generic OAuth2/OIDC provider.
 
 Calagopus can also automatically provision roles and subuser access based on claims returned during OAuth login.
 

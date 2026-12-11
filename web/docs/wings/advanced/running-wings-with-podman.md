@@ -110,7 +110,7 @@ When `rootless.enabled` is `true`, Wings fills in `system.username`, `system.use
 
 `container_uid` and `container_gid` decide which UID the server process runs as inside the container. Either of the two common values works, as long as it matches the user namespace mapping:
 
-- **`0`** - the server runs as container root, which the default rootless mapping already points at your host user. This is the simplest option and the default.
+- **`0`**: the server runs as container root, which the default rootless mapping already points at your host user. This is the simplest option and the default.
 - **your host UID** (`id -u`): the server runs as that UID inside the container, and the derived `keep-id` mapping points it back at your host user.
 
 Both end up with server files owned by your user on the host. Do not set these to a UID that nothing maps to, or containers will see the server directory as owned by `nobody` and be unable to enter it.
@@ -200,7 +200,7 @@ Wings detects SELinux and asks the engine to relabel the bind mounts it creates 
 
 ### Running Wings itself in a container
 
-If you run Wings in a container, be careful which relabel option you give its data volume. Uppercase `Z` stamps the directory with the **Wings container's private categories**, which then locks out every server container Wings creates - installs fail with `cd: /mnt/server: Permission denied` and servers fail with `cd: /home/container: Permission denied`, while the file manager keeps working because Wings itself still has access.
+If you run Wings in a container, be careful which relabel option you give its data volume. Uppercase `Z` stamps the directory with the **Wings container's private categories**, which then locks out every server container Wings creates: installs fail with `cd: /mnt/server: Permission denied` and servers fail with `cd: /home/container: Permission denied`, while the file manager keeps working because Wings itself still has access.
 
 Use lowercase `z`, which applies the shared label:
 

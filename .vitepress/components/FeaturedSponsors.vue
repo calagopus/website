@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed, ref } from 'vue';
 import { data as featured, type SponsorSection } from '../data/sponsor-sections.data.mts';
 import Card from './ui/Card.vue';
@@ -16,6 +18,11 @@ const hasLogo = (section: SponsorSection): boolean => !!section.logoUrl && !fail
 const markLogoFailed = (section: SponsorSection): void => {
   failedLogos.value.push(section.id);
 };
+
+const failedAvatars = ref<string[]>([]);
+
+const hasAvatar = (section: SponsorSection): boolean =>
+  !!section.avatarUrl && !failedAvatars.value.includes(section.id);
 </script>
 
 <template>
@@ -48,6 +55,7 @@ const markLogoFailed = (section: SponsorSection): void => {
             <strong>{{ section.name }}</strong>
             <span v-if="section.description">{{ section.description }}</span>
           </span>
+          <FontAwesomeIcon v-if="section.link" :icon="faChevronRight" class="featured-arrow" aria-hidden="true" />
         </Card>
 
         <Card
@@ -58,10 +66,21 @@ const markLogoFailed = (section: SponsorSection): void => {
           :target="section.link ? '_blank' : undefined"
           :rel="section.link ? 'sponsored noopener noreferrer' : undefined"
         >
+          <img
+            v-if="hasAvatar(section)"
+            :src="section.avatarUrl ?? undefined"
+            alt=""
+            class="featured-avatar"
+            width="32"
+            height="32"
+            loading="lazy"
+            @error="failedAvatars.push(section.id)"
+          />
           <span class="featured-text">
             <strong>{{ section.name }}</strong>
             <span v-if="section.description">{{ section.description }}</span>
           </span>
+          <FontAwesomeIcon v-if="section.link" :icon="faChevronRight" class="featured-arrow" aria-hidden="true" />
         </Card>
       </div>
 
@@ -74,15 +93,26 @@ const markLogoFailed = (section: SponsorSection): void => {
           :target="section.link ? '_blank' : undefined"
           :rel="section.link ? 'sponsored noopener noreferrer' : undefined"
         >
+          <img
+            v-if="hasAvatar(section)"
+            :src="section.avatarUrl ?? undefined"
+            alt=""
+            class="featured-avatar"
+            width="32"
+            height="32"
+            loading="lazy"
+            @error="failedAvatars.push(section.id)"
+          />
           <span class="featured-text">
             <strong>{{ section.name }}</strong>
           </span>
+          <FontAwesomeIcon v-if="section.link" :icon="faChevronRight" class="featured-arrow" aria-hidden="true" />
         </Card>
       </div>
     </div>
 
-    <p class="featured-more">
-      <a href="/docs/about/sponsors">See everyone who sponsors Calagopus →</a>
+    <p class="featured-more more-links">
+      <a href="/docs/about/sponsors">See everyone who sponsors Calagopus</a>
     </p>
   </section>
 </template>
@@ -150,9 +180,9 @@ const markLogoFailed = (section: SponsorSection): void => {
 /* Logos arrive at whatever aspect ratio the sponsor uploaded, so the box is the constraint. Every logo gets the
    same padded box so a backing tile only changes the colour behind it, never the layout. */
 .featured-logo {
-  width: auto;
+  width: 244px;
   height: 80px;
-  max-width: min(244px, 100%);
+  max-width: 100%;
   flex: none;
   padding: 8px 12px;
   object-fit: contain;
@@ -165,6 +195,36 @@ const markLogoFailed = (section: SponsorSection): void => {
 
 .dark .featured-logo[data-tone='dark'] {
   background-color: var(--mantine-color-white);
+}
+
+.featured-avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.featured-arrow {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  transition:
+    color 190ms ease,
+    transform 190ms ease;
+}
+
+.featured-card:hover .featured-arrow,
+.featured-card:focus-visible .featured-arrow {
+  color: var(--mantine-primary-color-filled);
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-card:hover .featured-arrow,
+  .featured-card:focus-visible .featured-arrow {
+    transform: none;
+  }
 }
 
 .featured-text {
@@ -212,15 +272,6 @@ const markLogoFailed = (section: SponsorSection): void => {
   font-size: 14px;
 }
 
-.featured-more a {
-  color: var(--vp-c-brand-1);
-  text-decoration: none;
-}
-
-.featured-more a:hover {
-  color: var(--vp-c-brand-2);
-}
-
 @media (max-width: 640px) {
   .featured-card-large {
     flex-direction: column;
@@ -231,6 +282,12 @@ const markLogoFailed = (section: SponsorSection): void => {
 
   .featured-card-large .featured-text {
     align-items: center;
+  }
+
+  .featured-card-large .featured-arrow {
+    position: absolute;
+    top: 20px;
+    right: 20px;
   }
 
   .featured-card-small .featured-text {

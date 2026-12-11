@@ -5,9 +5,11 @@ description: Restyle the Panel from an extension, beyond slotting components int
 
 # Theming
 
-Most extensions keep the Panel's look: a card slotted onto a page inherits the styling around it (see [Mounting UI](./mounting-ui.md)). Sometimes you need to change the _look_ itself: recolor the whole Panel to match your brand, restyle every `Button` at once, or replace a stock component with your own everywhere it shows up.
+Theming lets an extension change the Panel's _look_ itself: recolor the whole Panel to match your brand, restyle every `Button` at once, or replace a stock component with your own everywhere it shows up.
 
-There are three layers for this, from broadest to most surgical:
+Most extensions don't need it, since a card slotted onto a page inherits the styling around it (see [Mounting UI](./mounting-ui.md)).
+
+There are three layers for changing the look, from broadest to most surgical:
 
 1. **The Mantine theme.** `initializeMantineTheme()` returns a theme override that is merged across all extensions and applied globally. Use it for colors, fonts, radii and default component props, anything Mantine's theming already covers.
 2. **CSS variables and Tailwind tokens.** Ship your own `app.css` to override the `--mantine-color-*` variables and the Tailwind tokens the Panel defines. This covers what sits below the Mantine theme object, such as chart colors.
@@ -108,9 +110,9 @@ The Panel feeds the result into the top-level `MantineProvider`'s `cssVariablesR
 
 ### How resolvers combine
 
-Unlike `initializeMantineTheme()`, resolvers are **not merged**. The Panel walks installed extensions in installation order and uses the **first one that returns a non-null resolver**; every extension after it is ignored, buckets and all. There's no per-variable merge: a single resolver wins outright. Returning `null` opts out cleanly and lets the Panel fall through to the next extension.
+Unlike `initializeMantineTheme()`, resolvers are not merged. The Panel walks installed extensions in installation order and uses the first one that returns a non-null resolver; every extension after it is ignored, buckets and all. There's no per-variable merge. Returning `null` opts out and lets the Panel fall through to the next extension.
 
-When that one resolver runs, Mantine calls it with the **already-merged** theme, with every extension's `initializeMantineTheme()` override folded in first, so you derive from the final palette, not your own slice of it.
+When that one resolver runs, Mantine calls it with the already-merged theme, with every extension's `initializeMantineTheme()` override folded in first, so you derive from the final palette, not your own slice of it.
 
 ::: warning
 Because only the first non-null resolver is used, two extensions that both ship a resolver don't cooperate: the later one silently contributes nothing. If you need variables that another extension's resolver also sets, you can't rely on merging here; prefer scoping CSS variable overrides to your own surfaces, or set theme-derived values through `initializeMantineTheme()` (which _does_ deep-merge) where Mantine models them.
@@ -261,7 +263,7 @@ This is a sharp tool, same family as route interceptors (see [Mounting UI → In
 - **You own it now.** When the Panel changes its `Button`, your replacement won't follow; keeping it current is your job.
 - **Last replacement wins.** If two extensions both `replaceBaseComponent` the same component, only the last one in install order survives. Nothing merges.
 
-Replace a base component only when intercepting props or wrapping the render genuinely can't get you there. For most "make it look different" goals, the theme, a props interceptor, or a render interceptor is the safer bet.
+Replace a base component only when intercepting props or wrapping the render can't get you there. For most "make it look different" goals, the theme, a props interceptor, or a render interceptor is the safer bet.
 :::
 
 ### Compound and sub-components

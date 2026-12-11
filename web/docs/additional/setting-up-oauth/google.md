@@ -5,8 +5,6 @@ description: Set up Google OAuth login for your Calagopus Panel, from creating t
 
 # Google OAuth Setup
 
-This guide walks through setting up Google OAuth for your Calagopus Panel.
-
 ::: warning
 Google's login page leaks your email address in the `Developer info` popup, opened by clicking the app name:
 ![App Name](./files/images/google/warning.webp)
@@ -36,13 +34,13 @@ Right-click the link below and save the file locally.
 
 ### Import the template config
 
-Once `google.yml` has been downloaded, head to your Calagopus Panel's admin page, and click on `OAuth Providers` on the side.
+Once `google.yml` has been downloaded, go to [**Admin → OAuth Providers**](../../panel/features/admin/oauth-providers.md#import) in your panel.
 ![OAuth Providers tab](./files/images/oauth-providers.webp)
 
 Then, click on the Import button and import the `google.yml` file.
 ![Import OAuth Button](./files/images/import.webp)
 
-Once imported, click on the newly created Google provider's ID and you should arrive to a page similar to this:
+Once imported, click on the newly created Google provider's ID and you should see a page like this:
 ![Google OAuth page](./files/images/google/page.webp)
 
 Copy the Redirect URL provided by the panel and proceed to the next step.

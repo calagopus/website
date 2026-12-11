@@ -130,7 +130,7 @@ Generally leave these unchanged:
 
 ### Machine Translation
 
-Machine translation can be a useful starting point, but every suggestion should be reviewed by a human. Ensure translations sound natural to native speakers.
+Machine translation can be a useful starting point, but every suggestion should be reviewed by a human. Make sure translations sound natural to native speakers.
 
 ## Need Help?
 

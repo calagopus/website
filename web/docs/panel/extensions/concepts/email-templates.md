@@ -5,7 +5,9 @@ description: Add or override the MiniJinja templates Calagopus renders its email
 
 # Email Templates
 
-Calagopus sends emails for things like password resets, account creation notifications, and SMTP connection tests. Each of those emails is rendered from a **template**: HTML with [MiniJinja](https://docs.rs/minijinja) placeholders. The Panel's own templates are built into the binary, and operators can override them in the admin UI, for example to change the wording, language or layout. **Extensions can register their own templates**, so their emails can be overridden the same way.
+Calagopus renders its emails from **templates**: HTML with [MiniJinja](https://docs.rs/minijinja) placeholders. Extensions can register their own templates, so operators can override their emails the same way as the Panel's.
+
+The Panel's own templates cover emails like password resets, account creation notifications, and SMTP connection tests. They are built into the binary, and operators can override them in the admin UI, for example to change the wording, language or layout.
 
 If your extension sends emails, such as a notification when a backup completes or an alert when a server hits a resource limit, ship the content as a template instead of hardcoding HTML in your Rust code. Operators can then customize it in the same admin UI as the core emails.
 
@@ -29,7 +31,7 @@ The five fields, in order:
 
 - **`identifier`** is a `&'static str` that uniquely names this template. It's how your code looks the template up later when sending an email, and it's how the admin UI keys overrides in the database. Identifiers are global across the whole Panel (core templates and every extension share one namespace), so prefix yours with your package name (e.g. `dev.0x7d8.test.welcome`, not just `welcome`) to avoid collisions.
 
-- **`available_variables`** is a `Vec<&'static str>` listing the variables your template can use. This is **metadata for the admin UI**, showing operators which variables they can use; it isn't enforced. The actual rendering uses whatever variables the calling code passes. A reference to an undefined variable renders as nothing, but reaching _into_ one (`{{ usr.name }}` with a typo in `usr`) fails the render, and the send is logged or propagated as an error. Keep this list accurate so operators editing the template have something to work from.
+- **`available_variables`** is a `Vec<&'static str>` listing the variables your template can use. This is metadata for the admin UI, showing operators which variables they can use; it isn't enforced. The actual rendering uses whatever variables the calling code passes. A reference to an undefined variable renders as nothing, but reaching _into_ one (`{{ usr.name }}` with a typo in `usr`) fails the render, and the send is logged or propagated as an error. Keep this list accurate so operators editing the template have something to work from.
 
 - **`default_subject`** is the email subject line, as a MiniJinja template string. It supports the same <code v-pre>{{ variable }}</code> syntax as the body, so <code v-pre>{{ settings.app.name }}</code> works here too. Operators can override the subject through the admin UI independently of the body.
 
@@ -292,10 +294,10 @@ Overrides are per-template and stored in the Panel's database, so they persist a
 
 ## Where to Go From Here
 
-Most extensions only need `add_template`, `add_template_variables` and `send_template`; the rest is for less common cases. Register a template, write the default HTML and subject in English with the wording in variables, and operators get overrides and translations without extra work.
+Most extensions only need `add_template`, `add_template_variables` and `send_template`; the rest is for less common cases.
 
 Related topics:
 
 - **Triggering sends from background tasks.** Nothing about email is route-specific: you can call `state.mail.send_template` from a `BackgroundTaskBuilder` task or a `ShutdownHandlerBuilder` handler the same way you'd call it from a route. See [Background Tasks and Shutdown Handlers](./background-tasks-and-shutdown-handlers.md).
-- **Per-recipient customization beyond the context.** The MiniJinja context is per-call, so for things like "include this user's recent activity in the email," compute the activity, pass it as a variable, and render it in the template. That's standard usage; no special API.
+- **Per-recipient customization beyond the context.** The MiniJinja context is per-call, so for things like "include this user's recent activity in the email," compute the activity, pass it as a variable, and render it in the template. This needs no special API.
 - **Conditionally suppressing sends.** If you want users to opt out of certain emails (or operators to disable specific email types globally), the `default_enabled` field and the operator-facing enabled toggle handle the operator-global case. For per-user opt-out, check your own flag on the user before calling `send_template`; the template system has no per-user suppression.

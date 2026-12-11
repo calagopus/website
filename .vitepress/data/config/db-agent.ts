@@ -241,7 +241,7 @@ export const dbAgentConfigDoc: ConfigDoc = {
         {
           key: 'docker.userns_mode',
           description:
-            'The user namespace mode for database containers, used to isolate container users from host users for enhanced security. Ignored when `docker.rootless.enabled` is `true`.',
+            'The user namespace mode for database containers, used to isolate container users from host users. Ignored when `docker.rootless.enabled` is `true`.',
           default: '',
         },
         {

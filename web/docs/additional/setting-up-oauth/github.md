@@ -5,8 +5,6 @@ description: Set up GitHub OAuth login for your Calagopus Panel, from registerin
 
 # GitHub OAuth Setup
 
-This guide walks through setting up GitHub OAuth for your Calagopus Panel.
-
 ### Prerequisites
 
 To set up GitHub OAuth, you need:
@@ -24,13 +22,13 @@ Right-click the link below and save the file locally.
 
 ### Import the template config
 
-Once `github.yml` has been downloaded, head to your Calagopus Panel's admin page, and click on `OAuth Providers` on the side.
+Once `github.yml` has been downloaded, go to [**Admin → OAuth Providers**](../../panel/features/admin/oauth-providers.md#import) in your panel.
 ![OAuth Providers tab](./files/images/oauth-providers.webp)
 
 Then, click on the Import button and import the `github.yml` file.
 ![Import OAuth Button](./files/images/import.webp)
 
-Once imported, click on the newly created GitHub provider's ID and you should arrive to a page similar to this:
+Once imported, click on the newly created GitHub provider's ID and you should see a page like this:
 ![GitHub OAuth page](./files/images/github/page.webp)
 
 Copy the Redirect URL provided by the panel and proceed to the next step.

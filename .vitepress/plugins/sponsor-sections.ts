@@ -2,6 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fetchJson } from '../lib/fetch-retry.ts';
 import { fetchLogoTone, type LogoTone } from '../lib/logo-tone.ts';
+import { sizedAvatarUrl } from '../lib/sponsor-display.ts';
+import { sponsorProfilesByDiscordId } from './sponsors.ts';
 
 const API_URL = 'https://calagopus.com/api/sponsors/sections';
 const SPONSORS_PAGE = '/docs/about/sponsors';
@@ -28,6 +30,7 @@ export interface SponsorSection {
   logoUrl: string | null;
   /** Which backing tile the logo needs so it stays visible in both colour schemes; null renders it as-is. */
   logoTone: LogoTone | null;
+  avatarUrl: string | null;
   link: string | null;
   since: string;
 }
@@ -43,6 +46,7 @@ const DEMO_SECTIONS: SponsorSection[] = [
     description: 'Game server hosting in 14 regions, NVMe everywhere.',
     logoUrl: '/fulllogo.png',
     logoTone: 'light',
+    avatarUrl: null,
     link: 'https://example.com/',
     since: '2026-09-13T07:41:11Z',
   },
@@ -52,6 +56,7 @@ const DEMO_SECTIONS: SponsorSection[] = [
     description: 'Bare metal built for Minecraft networks.',
     logoUrl: '/fulllogo.png',
     logoTone: 'dark',
+    avatarUrl: null,
     link: null,
     since: '2026-09-13T07:41:11Z',
   },
@@ -61,6 +66,7 @@ const DEMO_SECTIONS: SponsorSection[] = [
     description: 'We build and run modded servers for communities.',
     logoUrl: null,
     logoTone: null,
+    avatarUrl: null,
     link: null,
     since: '2026-09-13T07:41:11Z',
   },
@@ -70,6 +76,7 @@ const DEMO_SECTIONS: SponsorSection[] = [
     description: null,
     logoUrl: null,
     logoTone: null,
+    avatarUrl: null,
     link: null,
     since: '2026-09-13T07:41:11Z',
   },
@@ -79,6 +86,7 @@ const DEMO_SECTIONS: SponsorSection[] = [
     description: null,
     logoUrl: null,
     logoTone: null,
+    avatarUrl: null,
     link: null,
     since: '2026-09-13T07:41:11Z',
   },
@@ -88,6 +96,7 @@ const DEMO_SECTIONS: SponsorSection[] = [
     description: null,
     logoUrl: null,
     logoTone: null,
+    avatarUrl: null,
     link: null,
     since: '2026-09-13T07:41:11Z',
   },
@@ -107,16 +116,25 @@ async function fetchSections(): Promise<SponsorSectionsData> {
     return { sections: [] };
   }
 
+  const profiles = await sponsorProfilesByDiscordId().catch((error) => {
+    console.warn(`Building featured sponsors without GitHub profiles: ${error}`);
+    return new Map<string, never>();
+  });
+
   const sections = await Promise.all(
-    api.sections.map(async (section) => ({
-      id: section.discord_user_id,
-      name: section.name,
-      description: section.description,
-      logoUrl: section.logo_url,
-      logoTone: section.logo_url ? await fetchLogoTone(section.logo_url) : null,
-      link: section.link,
-      since: section.since,
-    })),
+    api.sections.map(async (section) => {
+      const profile = profiles.get(section.discord_user_id);
+      return {
+        id: section.discord_user_id,
+        name: section.name,
+        description: section.description,
+        logoUrl: section.logo_url,
+        logoTone: section.logo_url ? await fetchLogoTone(section.logo_url) : null,
+        avatarUrl: profile ? sizedAvatarUrl(profile.avatar_url, 64) : null,
+        link: section.link ?? profile?.url ?? null,
+        since: section.since,
+      };
+    }),
   );
 
   return { sections };

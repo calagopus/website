@@ -1,6 +1,45 @@
 ---
-description: Install the Calagopus panel with Docker, APT/RPM/APK packages, a standalone binary, or platform methods like TrueNAS SCALE, Unraid, umbrelOS, Runtipi, ZimaOS, and Proxmox VE.
+description: 'Pick how to install the Calagopus Panel: Docker, APT/RPM/APK packages, a standalone binary, or a NAS or homelab platform.'
 ---
+
+<script setup>
+import { faBoxesStacked, faBoxOpen, faHardDrive, faTerminal } from '@fortawesome/free-solid-svg-icons'
+import LinkCards from '../../../../.vitepress/components/ui/LinkCards.vue'
+
+const methods = [
+  {
+    icon: faBoxesStacked,
+    title: 'Docker',
+    badge: 'Recommended',
+    text: 'Runs the panel and its dependencies as containers. The only method that supports extensions.',
+    href: '/docs/panel/installation/docker',
+  },
+  {
+    icon: faBoxOpen,
+    title: 'Package manager',
+    badge: 'No extensions',
+    badgeColor: 'gray',
+    text: 'Install from the Calagopus repository with APT (Debian/Ubuntu), RPM (RHEL/Fedora) or APK (Alpine).',
+    href: '/docs/panel/installation/pkgmanager',
+  },
+  {
+    icon: faTerminal,
+    title: 'Binary',
+    badge: 'No extensions',
+    badgeColor: 'gray',
+    text: 'Download and run the panel binary directly on Linux or Windows.',
+    href: '/docs/panel/installation/binary',
+  },
+  {
+    icon: faHardDrive,
+    title: 'External methods',
+    badge: 'Includes Wings',
+    badgeColor: 'gray',
+    text: 'TrueNAS SCALE, Unraid, umbrelOS, Runtipi, ZimaOS, Proxmox VE and other NAS and homelab platforms.',
+    href: '/docs/panel/installation/external-methods/',
+  },
+]
+</script>
 
 # Panel Installation
 
@@ -10,16 +49,4 @@ Before installing, check the [minimum requirements](../overview.md#minimum-requi
 
 Choose your installation method:
 
-::::tabs
-=== Docker (Recommended)
-See the [Docker Panel Installation](./docker.md) guide. Runs the panel and its dependencies as containers, the recommended path for most deployments, and the only method that supports extensions.
-
-=== APT / RPM / APK
-See the [Package Manager Installation](./pkgmanager.md) guide. Install directly from the Calagopus repository using APT (Debian/Ubuntu), RPM (RHEL/Fedora), or APK (Alpine). This method does not support extensions.
-
-=== Binary
-See the [Binary Installation](./binary.md) guide. Download and run the panel binary directly on Linux or Windows. This method does not support extensions.
-
-=== External Methods
-See the [External Installation Methods](./external-methods/index.md) guide for platform-specific installs on TrueNAS SCALE, Unraid, umbrelOS, Runtipi, ZimaOS, Proxmox VE, and similar NAS/homelab platforms. Includes Wings in the same container.
-::::
+<LinkCards :items="methods" :columns="2" />

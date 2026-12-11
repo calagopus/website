@@ -38,7 +38,7 @@ Since DB Agent 1.2.5, the proxy does not let a client switch users on an open co
 
 ## Volumes
 
-DB Agent uses several directories on the host. Knowing where each one is matters for troubleshooting, backups, and disk management.
+DB Agent uses several directories on the host. Check these paths when troubleshooting, backing up, or managing disk space.
 
 | Volume       | Description                                              | Default Path                       |
 | :----------- | :------------------------------------------------------- | :--------------------------------- |

@@ -1,6 +1,6 @@
 ---
 title: SSL for DB Agent
-description: Serve the Calagopus DB Agent management API and database proxies over TLS on a Docker or standalone install, point the Panel at it, and keep the certificate renewing.
+description: 'Enable TLS for the DB Agent management API and database proxies, point the Panel at it, and keep the certificate renewing.'
 ---
 
 # Securing DB Agent with SSL

@@ -4,7 +4,7 @@ description: Set up any OIDC-compatible OAuth provider such as Authentik or Pock
 
 # Generic OAuth Setup
 
-This guide covers setting up a generic OIDC OAuth provider for your Calagopus Panel. It first explains how to locate the required identifiers from your provider, then walks through the integration configuration.
+To add a generic OIDC OAuth provider to your Calagopus Panel, find the required identifiers from your provider, then enter them in the Panel's provider settings.
 
 ### Example files
 
@@ -57,13 +57,13 @@ Then, on your provider, set up a Client ID and Client Secret for Calagopus to us
 
 ### Configuring the OAuth Provider
 
-Once you have your URLs, your claims and your scopes, head to your Calagopus Panel's admin page, and click on `OAuth Providers` on the side.
+Once you have your URLs, your claims and your scopes, go to [**Admin → OAuth Providers**](../../panel/features/admin/oauth-providers.md#creating-a-provider) in your panel.
 ![OAuth Providers tab](./files/images/oauth-providers.webp)
 
-Then, click on the Create button and you should arrive to a page similar to this:
+Then, click on the Create button and you should see a page like this:
 ![Create OAuth provider page](./files/images/create.webp)
 
-On that page, fill out these fields according to the guide below. It will explain what each field represents and give you some examples for <a href="/oauth2/pocket-id.yml" download>Download <code>pocket-id.yml</code> ➚</a>.
+Fill out the fields on that page. The sections below explain each one, with examples from <a href="/oauth2/pocket-id.yml" download>Download <code>pocket-id.yml</code> ➚</a>.
 
 ## General Information
 
@@ -145,6 +145,12 @@ The Path to use to extract the email from the Info URL response (https://serdejs
 
 Example: `$.email`
 
+### Email Verified Path <Badge type="info" text="Optional" />
+
+The Path to the claim that says whether the provider has verified the user's email (https://serdejsonpath.live). New accounts whose claim is `true` start out verified. Any other new account gets a placeholder email, and the user confirms the real address from a link the Panel emails after their first sign-in. Leave it empty if your provider doesn't return such a claim.
+
+Example: `$.email_verified`
+
 ### Username Path <Badge type="info" text="Optional" />
 
 The Path to use to extract the username from the Info URL response (https://serdejsonpath.live)
@@ -189,6 +195,14 @@ Enable this if you want users to be able to access the panel via the custom prov
 
 Enable this if you don't want people registering accounts via your OIDC provider.
 
+### Require Verified Email for Registration
+
+Only creates new accounts when the Email Verified Path claim is `true`. Does nothing while Email Verified Path is empty.
+
+### Bypass 2FA on Login
+
+Lets users who sign in through this provider skip their panel two-factor authentication. Leave it off unless the provider enforces its own second factor.
+
 ### Link Viewable to User
 
 Allows the User to see the Connection and its identifier in the Client UI.
@@ -196,6 +210,14 @@ Allows the User to see the Connection and its identifier in the Client UI.
 ### Link Manageable by User
 
 Allows the User to connect and disconnect with this provider
+
+### Linkable with API Keys
+
+Lets API keys with the `users.oauth-links` and `users.impersonate` permissions link accounts they could impersonate to this provider. Billing integrations like [Paymenter](../../integrations/paymenter.md) use this. Only turn it on if you trust the integration to assign the right identifiers.
+
+### Viewable on Login
+
+Shows a button for this provider on the login page. Turned off, the provider still works from the account page and its direct redirect URL.
 
 ---
 

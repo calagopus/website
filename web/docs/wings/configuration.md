@@ -72,7 +72,7 @@ Default: `8080`
 
 ### api.ssl.enabled <Badge type="info" text="Optional" />
 
-Determines whether HTTPS is enabled for the Wings API to ensure encrypted communication.
+Whether the Wings API is served over HTTPS.
 
 Default: `false`
 
@@ -209,7 +209,7 @@ Default: `0`
 
 ### api.max_jwt_uses <Badge type="info" text="Optional" />
 
-The number of times a single JWT can be used for a download or backup before it is invalidated. This provides a security layer to prevent the reuse of temporary access tokens for file and backup downloads.
+The number of times a single JWT can be used for a download or backup before it is invalidated. This limits how often a temporary access token for a file or backup download can be reused.
 
 Default: `5`
 
@@ -380,7 +380,7 @@ The Group ID (GID) on the host system that Wings uses when managing server files
 
 ### system.passwd.enabled <Badge type="info" text="Optional" /> <Badge type="info" text="Unix only" />
 
-Whether to enable dynamic generation of `/etc/passwd` files inside containers to ensure proper username resolution.
+Whether to enable dynamic generation of `/etc/passwd` files inside containers, so usernames resolve correctly.
 
 Default: `false`
 
@@ -586,6 +586,8 @@ Default: `false`
 
 ## Crash Detection
 
+An egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.
+
 ### system.crash_detection.enabled <Badge type="info" text="Optional" />
 
 Enables or disables the automatic crash detection system for all servers on the node.
@@ -594,7 +596,7 @@ Default: `true`
 
 ### system.crash_detection.detect_clean_exit_as_crash <Badge type="info" text="Optional" />
 
-Whether to treat a "clean" exit (an exit code of `0`) as a server crash.
+Whether to treat a clean exit (an exit code listed in `clean_exit_codes`) as a server crash.
 
 Default: `true`
 
@@ -603,6 +605,17 @@ Default: `true`
 The amount of time in seconds, that Wings waits after a server process stops before determining it has crashed and attempting a restart.
 
 Default: `60`
+
+### system.crash_detection.clean_exit_codes <Badge type="info" text="Optional" />
+
+The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code.
+
+Default:
+
+```yaml
+clean_exit_codes:
+  - 0
+```
 
 ## File History Configuration
 
@@ -1134,7 +1147,7 @@ Default: `1500`
 
 ### docker.network.interfaces.v4.enabled <Badge type="info" text="Optional" />
 
-Whether to enable IPv4 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true` - Wings refuses to create the network if both are disabled.
+Whether to enable IPv4 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true`; Wings refuses to create the network if both are disabled.
 
 Default: `true`
 
@@ -1152,7 +1165,7 @@ Default: `"172.18.0.1"`
 
 ### docker.network.interfaces.v6.enabled <Badge type="info" text="Optional" />
 
-Whether to enable IPv6 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true` - Wings refuses to create the network if both are disabled.
+Whether to enable IPv6 on the Docker network bridge. At least one of `docker.network.interfaces.v4.enabled` and `docker.network.interfaces.v6.enabled` must stay `true`; Wings refuses to create the network if both are disabled.
 
 Default: `true`
 
@@ -1278,6 +1291,18 @@ Default: `5120`
 Whether to apply a modified seccomp profile with additional syscalls toggled from the panel, this can break on podman.
 
 Default: `true`
+
+### docker.container_no_new_privileges_whitelist <Badge type="info" text="Optional" />
+
+UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust.
+
+Default: `[]`
+
+### docker.container_namespaces_whitelist <Badge type="info" text="Optional" />
+
+UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off.
+
+Default: `[]`
 
 ### docker.container_apparmor_profile <Badge type="info" text="Optional" />
 
@@ -1436,13 +1461,13 @@ Default: `1.05`
 
 ### docker.overhead.multipliers <Badge type="info" text="Optional" />
 
-A map of specific memory thresholds to custom multipliers, allowing for granular overhead control based on server size.
+A map of specific memory thresholds to custom multipliers, so the overhead can vary with server size.
 
 Default: `{}`
 
 ### docker.userns_mode <Badge type="info" text="Optional" />
 
-The user namespace mode for containers, used to isolate container users from host users for enhanced security. Left empty with `system.user.rootless.enabled` on, Wings derives `keep-id:uid=<container_uid>,gid=<container_gid>` from the rootless settings; setting it explicitly opts out of that and is passed through untouched.
+The user namespace mode for containers, used to isolate container users from host users. Left empty with `system.user.rootless.enabled` on, Wings derives `keep-id:uid=<container_uid>,gid=<container_gid>` from the rootless settings; setting it explicitly opts out of that and is passed through untouched.
 
 Default: `""`
 
@@ -1501,6 +1526,18 @@ This replaces `api.server_remote_download_limit`. A config that still sets the o
 The maximum number of file operations one server can run at once: archiving, extracting, copies (including to other servers), remote pulls and backup exports, whether started from the file manager or a schedule. Pulls count toward this limit as well as their own. Set to `0` for no limit.
 
 Default: `0`
+
+### limits.file_patch_size <Badge type="info" text="Optional" />
+
+The largest file, in MiB, that a single file patch can read or write.
+
+Default: `64`
+
+### limits.file_patch_total_size <Badge type="info" text="Optional" />
+
+The maximum amount of data, in MiB, that one patch request can read and write across all its files.
+
+Default: `256`
 
 ## Throttles
 
@@ -1680,7 +1717,7 @@ sudo systemctl restart wings
 
 ## Example Config
 
-The following is an example of a standard generated `config.yml` for Wings with standard values. A handful of defaults differ between platforms (mainly paths and the Unix-only `passwd`/`machine_id` sections), so both are shown below.
+This is a standard generated `config.yml` for Wings with default values. A handful of defaults differ between platforms (mainly paths and the Unix-only `passwd`/`machine_id` sections), so both are shown below.
 
 ::::: details Show the example config
 
@@ -1825,6 +1862,8 @@ system:
     enabled: true
     detect_clean_exit_as_crash: true
     timeout: 60
+    clean_exit_codes:
+      - 0
   file_history:
     enabled: true
     zstd_level: 9
@@ -1956,6 +1995,8 @@ docker:
   shm_size: 0
   container_pid_limit: 5120
   container_apply_seccomp: true
+  container_no_new_privileges_whitelist: []
+  container_namespaces_whitelist: []
   container_apparmor_profile: ''
   container_ulimits: []
   container_sysctls: {}
@@ -1999,6 +2040,8 @@ docker:
 limits:
   server_concurrent_pulls: 3
   server_concurrent_operations: 0
+  file_patch_size: 64
+  file_patch_total_size: 256
 throttles:
   enabled: true
   lines: 2000
@@ -2159,6 +2202,8 @@ system:
     enabled: true
     detect_clean_exit_as_crash: true
     timeout: 60
+    clean_exit_codes:
+      - 0
   file_history:
     enabled: true
     zstd_level: 9
@@ -2290,6 +2335,8 @@ docker:
   shm_size: 0
   container_pid_limit: 5120
   container_apply_seccomp: true
+  container_no_new_privileges_whitelist: []
+  container_namespaces_whitelist: []
   container_apparmor_profile: ''
   container_ulimits: []
   container_sysctls: {}
@@ -2330,6 +2377,8 @@ docker:
 limits:
   server_concurrent_pulls: 3
   server_concurrent_operations: 0
+  file_patch_size: 64
+  file_patch_total_size: 256
 throttles:
   enabled: true
   lines: 2000
