@@ -145,6 +145,12 @@ The Path to use to extract the email from the Info URL response (https://serdejs
 
 Example: `$.email`
 
+### Email Verified Path <Badge type="info" text="Optional" />
+
+The Path to the claim that says whether the provider has verified the user's email (https://serdejsonpath.live). New accounts whose claim is `true` start out verified. Any other new account gets a placeholder email, and the user confirms the real address from a link the Panel emails after their first sign-in. Leave it empty if your provider doesn't return such a claim.
+
+Example: `$.email_verified`
+
 ### Username Path <Badge type="info" text="Optional" />
 
 The Path to use to extract the username from the Info URL response (https://serdejsonpath.live)
@@ -189,6 +195,14 @@ Enable this if you want users to be able to access the panel via the custom prov
 
 Enable this if you don't want people registering accounts via your OIDC provider.
 
+### Require Verified Email for Registration
+
+Only creates new accounts when the Email Verified Path claim is `true`. Does nothing while Email Verified Path is empty.
+
+### Bypass 2FA on Login
+
+Lets users who sign in through this provider skip their panel two-factor authentication. Leave it off unless the provider enforces its own second factor.
+
 ### Link Viewable to User
 
 Allows the User to see the Connection and its identifier in the Client UI.
@@ -196,6 +210,14 @@ Allows the User to see the Connection and its identifier in the Client UI.
 ### Link Manageable by User
 
 Allows the User to connect and disconnect with this provider
+
+### Linkable with API Keys
+
+Lets API keys with the `users.oauth-links` and `users.impersonate` permissions link accounts they could impersonate to this provider. Billing integrations like [Paymenter](../../integrations/paymenter.md) use this. Only turn it on if you trust the integration to assign the right identifiers.
+
+### Viewable on Login
+
+Shows a button for this provider on the login page. Turned off, the provider still works from the account page and its direct redirect URL.
 
 ---
 

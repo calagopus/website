@@ -588,6 +588,7 @@ export const wingsConfigDoc: ConfigDoc = {
     },
     {
       title: 'Crash Detection',
+      body: "An egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.",
       options: [
         {
           key: 'system.crash_detection.enabled',
@@ -596,7 +597,7 @@ export const wingsConfigDoc: ConfigDoc = {
         },
         {
           key: 'system.crash_detection.detect_clean_exit_as_crash',
-          description: 'Whether to treat a "clean" exit (an exit code of `0`) as a server crash.',
+          description: 'Whether to treat a clean exit (an exit code listed in `clean_exit_codes`) as a server crash.',
           default: true,
         },
         {
@@ -604,6 +605,12 @@ export const wingsConfigDoc: ConfigDoc = {
           description:
             'The amount of time in seconds, that Wings waits after a server process stops before determining it has crashed and attempting a restart.',
           default: 60,
+        },
+        {
+          key: 'system.crash_detection.clean_exit_codes',
+          description:
+            'The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code.',
+          default: [0],
         },
       ],
     },
@@ -1262,6 +1269,18 @@ export const wingsConfigDoc: ConfigDoc = {
           default: true,
         },
         {
+          key: 'docker.container_no_new_privileges_whitelist',
+          description:
+            "UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust.",
+          default: [],
+        },
+        {
+          key: 'docker.container_namespaces_whitelist',
+          description:
+            'UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off.',
+          default: [],
+        },
+        {
           key: 'docker.container_apparmor_profile',
           description:
             'The name of an AppArmor profile to confine server containers with, passed to Docker as `apparmor=<profile>`. The profile must already be loaded on the host. Leaving this empty lets Docker apply its own `docker-default` profile.',
@@ -1479,6 +1498,17 @@ export const wingsConfigDoc: ConfigDoc = {
           description:
             'The maximum number of file operations one server can run at once: archiving, extracting, copies (including to other servers), remote pulls and backup exports, whether started from the file manager or a schedule. Pulls count toward this limit as well as their own. Set to `0` for no limit.',
           default: 0,
+        },
+        {
+          key: 'limits.file_patch_size',
+          description: 'The largest file, in MiB, that a single file patch can read or write.',
+          default: 64,
+        },
+        {
+          key: 'limits.file_patch_total_size',
+          description:
+            'The maximum amount of data, in MiB, that one patch request can read and write across all its files.',
+          default: 256,
         },
       ],
     },

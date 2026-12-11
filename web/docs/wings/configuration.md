@@ -586,6 +586,8 @@ Default: `false`
 
 ## Crash Detection
 
+An egg can turn crash detection off for its servers or set its own `detect_clean_exit_as_crash`, `timeout` and `clean_exit_codes`, which replace the node's values for those servers.
+
 ### system.crash_detection.enabled <Badge type="info" text="Optional" />
 
 Enables or disables the automatic crash detection system for all servers on the node.
@@ -594,7 +596,7 @@ Default: `true`
 
 ### system.crash_detection.detect_clean_exit_as_crash <Badge type="info" text="Optional" />
 
-Whether to treat a "clean" exit (an exit code of `0`) as a server crash.
+Whether to treat a clean exit (an exit code listed in `clean_exit_codes`) as a server crash.
 
 Default: `true`
 
@@ -603,6 +605,17 @@ Default: `true`
 The amount of time in seconds, that Wings waits after a server process stops before determining it has crashed and attempting a restart.
 
 Default: `60`
+
+### system.crash_detection.clean_exit_codes <Badge type="info" text="Optional" />
+
+The exit codes that count as a clean exit. A process killed for running out of memory never exits cleanly, whatever its code.
+
+Default:
+
+```yaml
+clean_exit_codes:
+  - 0
+```
 
 ## File History Configuration
 
@@ -1279,6 +1292,18 @@ Whether to apply a modified seccomp profile with additional syscalls toggled fro
 
 Default: `true`
 
+### docker.container_no_new_privileges_whitelist <Badge type="info" text="Optional" />
+
+UUIDs of servers whose containers start without Docker's `no-new-privileges` option. Every other container gets it, which stops processes inside from gaining privileges through setuid binaries such as `sudo`. Only list servers whose users you trust.
+
+Default: `[]`
+
+### docker.container_namespaces_whitelist <Badge type="info" text="Optional" />
+
+UUIDs of servers whose seccomp profile also allows the syscalls for creating namespaces and mounts (`clone`, `unshare`, `setns`, `mount`, `pivot_root` and related calls), which nested containers and sandboxes inside a server need. Has no effect while `container_apply_seccomp` is off.
+
+Default: `[]`
+
 ### docker.container_apparmor_profile <Badge type="info" text="Optional" />
 
 The name of an AppArmor profile to confine server containers with, passed to Docker as `apparmor=<profile>`. The profile must already be loaded on the host. Leaving this empty lets Docker apply its own `docker-default` profile.
@@ -1501,6 +1526,18 @@ This replaces `api.server_remote_download_limit`. A config that still sets the o
 The maximum number of file operations one server can run at once: archiving, extracting, copies (including to other servers), remote pulls and backup exports, whether started from the file manager or a schedule. Pulls count toward this limit as well as their own. Set to `0` for no limit.
 
 Default: `0`
+
+### limits.file_patch_size <Badge type="info" text="Optional" />
+
+The largest file, in MiB, that a single file patch can read or write.
+
+Default: `64`
+
+### limits.file_patch_total_size <Badge type="info" text="Optional" />
+
+The maximum amount of data, in MiB, that one patch request can read and write across all its files.
+
+Default: `256`
 
 ## Throttles
 
@@ -1825,6 +1862,8 @@ system:
     enabled: true
     detect_clean_exit_as_crash: true
     timeout: 60
+    clean_exit_codes:
+      - 0
   file_history:
     enabled: true
     zstd_level: 9
@@ -1956,6 +1995,8 @@ docker:
   shm_size: 0
   container_pid_limit: 5120
   container_apply_seccomp: true
+  container_no_new_privileges_whitelist: []
+  container_namespaces_whitelist: []
   container_apparmor_profile: ''
   container_ulimits: []
   container_sysctls: {}
@@ -1999,6 +2040,8 @@ docker:
 limits:
   server_concurrent_pulls: 3
   server_concurrent_operations: 0
+  file_patch_size: 64
+  file_patch_total_size: 256
 throttles:
   enabled: true
   lines: 2000
@@ -2159,6 +2202,8 @@ system:
     enabled: true
     detect_clean_exit_as_crash: true
     timeout: 60
+    clean_exit_codes:
+      - 0
   file_history:
     enabled: true
     zstd_level: 9
@@ -2290,6 +2335,8 @@ docker:
   shm_size: 0
   container_pid_limit: 5120
   container_apply_seccomp: true
+  container_no_new_privileges_whitelist: []
+  container_namespaces_whitelist: []
   container_apparmor_profile: ''
   container_ulimits: []
   container_sysctls: {}
@@ -2330,6 +2377,8 @@ docker:
 limits:
   server_concurrent_pulls: 3
   server_concurrent_operations: 0
+  file_patch_size: 64
+  file_patch_total_size: 256
 throttles:
   enabled: true
   lines: 2000
