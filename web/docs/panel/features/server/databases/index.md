@@ -5,9 +5,14 @@ description: Classic databases on shared database hosts and fully managed databa
 
 # Databases
 
-Calagopus has two kinds of server databases. **Classic Databases** are single databases provisioned on a shared database host, the familiar setup from other panels. **Managed Databases** are full database instances run for you by [DB Agent](../../../../db-agent/index.md), with their own container, power controls, and live stats.
+Calagopus has two kinds of server databases:
 
-Both kinds count toward the same limit, shown at the top of the page as "6 of 15 maximum databases created."; the limit is part of the server's [feature limits](../../admin/servers.md#feature-limits). The page splits into a **Databases** tab for classic databases and a **Managed Databases** tab at `/databases/instances`, each with its own search box and **Create** button.
+- **Classic Databases** are single databases provisioned on a shared database host, the familiar setup from other panels.
+- **Managed Databases** are full database instances run for you by [DB Agent](../../../../db-agent/index.md), with their own container, power controls, and live stats.
+
+Both kinds count toward the same limit, shown at the top of the page as "6 of 15 maximum databases created." The limit is part of the server's [feature limits](../../admin/servers.md#feature-limits).
+
+The page splits into a **Databases** tab for classic databases and a **Managed Databases** tab at `/databases/instances`, each with its own search box and **Create** button.
 
 A tab only appears when it's relevant to your server: classic when you have databases or a database host to create on, managed when you have instances or templates to create from. With only one relevant, the tab bar hides and you get a single plain list.
 
@@ -31,7 +36,7 @@ See [Managed Databases](./managed.md).
 
 ## Data Explorer
 
-**Explore Data** on a classic database or on a database inside a managed instance opens a database browser built into the panel, no external tool needed. MongoDB databases cannot be explored, nor can Redis or ClickHouse instances.
+**Explore Data** on a classic database or on a database inside a managed instance opens a database browser built into the panel. MongoDB databases cannot be explored, nor can Redis or ClickHouse instances.
 
 A searchable **Tables** sidebar (collapsible via **Hide Tables**) lists the database's tables with estimated row counts; views carry a **View** badge. Three tabs work on the selected table:
 

@@ -5,7 +5,9 @@ description: Manage the server's IPv4 and IPv6 allocations, the addresses and po
 
 # Allocations
 
-The first tab under [Network](./index.md) lists the server's allocations: the IP and port combinations it can be reached on. A counter at the top shows something like "2 of 5 maximum allocations assigned."; the limit is part of the server's [feature limits](../../admin/servers.md#feature-limits), set by an admin.
+The first tab under [Network](./index.md) lists the server's allocations: the IP and port combinations it can be reached on.
+
+A counter at the top shows something like "2 of 5 maximum allocations assigned." The limit is part of the server's [feature limits](../../admin/servers.md#feature-limits), set by an admin.
 
 ![Network page Allocations tab listing hostnames, ports, notes, and creation times with the primary allocation starred](./images/allocations/list.webp)
 

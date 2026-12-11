@@ -5,7 +5,9 @@ description: A tour of the Calagopus user dashboard, the part of the Panel every
 
 # Dashboard
 
-The Dashboard is what every user lands on after logging in. It covers your own account (password, email, two-factor, avatar), your servers, and account-level self-service like API keys, SSH keys, and security keys. It's separate from the **Admin** area, which is only visible to users with admin permissions and covers instance-wide management like nodes, locations, and other users.
+The Dashboard is what every user lands on after logging in. It covers your own account (password, email, two-factor, avatar), your servers, and account-level self-service like API keys, SSH keys, and security keys.
+
+It's separate from the **Admin** area, which only users with admin permissions can see. Admin covers instance-wide management like nodes, locations, and other users.
 
 | Page                                          | Description                                                   |
 | --------------------------------------------- | ------------------------------------------------------------- |

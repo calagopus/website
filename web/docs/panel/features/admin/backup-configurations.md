@@ -8,18 +8,18 @@ description: Manage the storage backends server backups are written to, and see 
 Backup configurations (**Storage** > **Backup Configurations**) define where and how server backups are stored: local disk, S3, restic, Proxmox Backup Server, Kopia, or a filesystem snapshot.
 
 ::: info
-This page only describes the admin UI surface. The full walkthrough, including every per-disk field, driver comparison, and assignment guide, lives at [Setting up Backup Configurations](../../../wings/advanced/backup-configurations.md).
+Every disk and its fields, and how to assign a configuration, are explained in [Setting up Backup Configurations](../../../wings/advanced/backup-configurations.md).
 :::
 
 The list shows each configuration's **ID**, **Name**, **Disk**, and **Created**.
 
-![Backup configurations list](./images/backup-configurations/list.webp)
+![Backup configurations list with an S3, Restic, Proxmox Backup Server, Kopia and Local configuration](./images/backup-configurations/list.webp)
 
 ## Creating a Configuration
 
 Click **Create**. The common fields are **Name**, **Backup Disk** (Local, S3, Ddup-Bak, Btrfs, ZFS, Restic, Proxmox Backup Server, or Kopia), **Description**, and two switches:
 
-![Create backup configuration form](./images/backup-configurations/create.webp)
+![Create Backup Configuration form with Name, Backup Disk, Description, and the Maintenance Enabled and Shared switches](./images/backup-configurations/create.webp)
 
 - **Maintenance Enabled**: "If enabled, any server using this backup configuration will not be able to create new backups, or manage existing ones." Since Panel 1.2.10 it also pauses the configuration's restic [prune jobs](../../../wings/advanced/backup-configurations.md#disk-specific-settings), so you can work on the repository by hand without a scheduled prune starting underneath you. Older Panels kept starting prunes during maintenance.
 - **Shared**: "If enabled, backups on this backup configuration will not be transferred between nodes, they will be assumed to be accessible by all nodes."
@@ -32,11 +32,11 @@ Finish with **Save** or **Save & Stay**; **View Documentation** links to the wal
 
 ## Where Configurations Attach
 
-A configuration takes effect once it's assigned to a **location**, **node**, or **server**; the panel picks the most specific one when a backup is created (server first, then node, then location). Assignment happens on those resources' own edit forms, each of which has a **Backup Configuration** field. Since Panel 1.2.11 a [database agent host](./database-agent-hosts.md#backup-configuration) can have one too, used for database dumps of its instances between the server and the node. See [Assigning a Backup Configuration](../../../wings/advanced/backup-configurations.md#assigning-a-backup-configuration).
+A configuration takes effect once it's assigned to a **location**, **node**, or **server**; the panel picks the most specific one when a backup is created (server first, then node, then location). Set it in the **Backup Configuration** field on the edit form of a [location](./locations.md#general), [node](./nodes.md#general) or [server](./servers.md#general). Since Panel 1.2.11 a [database agent host](./database-agent-hosts.md#backup-configuration) can have one too, used for database dumps of its instances between the server and the node. See [Assigning a Backup Configuration](../../../wings/advanced/backup-configurations.md#assigning-a-backup-configuration).
 
 Opening a configuration shows tabs for **General** (the edit form, plus **Duplicate** and **Delete**), **Stats**, **Backups**, and read-only **Locations**, **Nodes**, **Servers**, and (since Panel 1.2.11) **Database Agent Hosts** lists showing where it's currently assigned; the tab lists are all searchable. The Database Agent Hosts tab needs `database-agent-hosts.read`.
 
-![Configuration general tab](./images/backup-configurations/general.webp)
+![General tab of a configuration with the edit form and the Test, Duplicate and Delete buttons](./images/backup-configurations/general.webp)
 
 **Stats** counts total, successful, failed, and deleted backups, with stored sizes, across all time, today, this week, and this month.
 
@@ -58,4 +58,4 @@ A backup whose deletion still fails after the panel's eight automatic attempts i
 
 ![Database Agent Hosts tab](./images/backup-configurations/database-agent-hosts.webp)
 
-Managing configurations requires the `backup-configurations.create`, `backup-configurations.update`, and `backup-configurations.delete` admin permissions; **Test** works with either create or update, and the Backups tab uses `backup-configurations.backups`. See the [Permissions Reference](../dashboard/permissions.md).
+Managing configurations requires the `backup-configurations.create`, `backup-configurations.update`, and `backup-configurations.delete` admin permissions; **Test** works with either create or update, and the Backups tab uses `backup-configurations.backups`. See the [Permissions Reference](../dashboard/permissions.md#admin-permissions).

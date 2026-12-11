@@ -5,7 +5,9 @@ description: Logging in, registering, and resetting your password on a Calagopus
 
 # Authentication
 
-Everything you can do without a session lives under `/auth/`. These pages share the same centered card layout: the panel icon and name (or the configured banner) on top, a heading and subtitle, and the form. Below the form is an **OR** separator with alternate actions, shown on every page except the final [choose a new password](./password-reset.md#choosing-a-new-password) form.
+Everything you can do without a session lives under `/auth/`.
+
+These pages share a centered card layout: the panel icon and name (or the configured banner) on top, a heading and subtitle, and the form. Below the form is an **OR** separator with alternate actions, shown on every page except the final [choose a new password](./password-reset.md#choosing-a-new-password) form.
 
 If the panel's configured application URL doesn't match the address in your browser, a warning banner shows above the card on [Login](./login.md), [Register](./register.md), [requesting a password reset](./password-reset.md#requesting-a-reset), and the [two-factor checkpoint](./login.md#two-factor-checkpoint). It doesn't show on the [choose a new password](./password-reset.md#choosing-a-new-password) form or the [OAuth login](./login.md#oauth-login) page.
 
@@ -17,7 +19,7 @@ If the panel's configured application URL doesn't match the address in your brow
 
 ## What Admins Control
 
-What actually shows up on these pages depends on panel settings:
+Panel settings decide what shows up on these pages:
 
 | Behavior                                     | Where                                                                                                                       |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |

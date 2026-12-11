@@ -60,7 +60,7 @@ The checkpoint stays valid for five minutes after the password step; take longer
 
 ![Two-Factor Authentication step with a 6-digit code entry, Verify Code, and Use Recovery Code buttons](./images/login/checkpoint.webp)
 
-Lost the authenticator? **Use Recovery Code** switches the form to a **Recovery Code** field. Recovery codes are ten characters and single-use, each one is deleted the moment it's accepted. **Use TOTP** switches back.
+If you've lost your authenticator, **Use Recovery Code** switches the form to a **Recovery Code** field. Recovery codes are ten characters and single-use, each one is deleted the moment it's accepted. **Use TOTP** switches back.
 
 ### Email Codes
 
@@ -69,7 +69,7 @@ When the administrator has enabled email two-factor and you've turned it on for 
 Nothing is sent until you press **Send Code**. The code is six digits, lands in the six boxes like a TOTP code, stays valid for 10 minutes, and allows 5 attempts before it's burned. **Resend Code** counts down 60 seconds between sends.
 
 ::: info
-A security key is **not** a checkpoint factor. It replaces the password rather than following it, so if a security key is your only second factor, a successful password login finishes without a checkpoint step, while still counting towards an administrator's two-factor requirement.
+A security key is not a checkpoint factor. It replaces the password rather than following it, so if a security key is your only second factor, a successful password login finishes without a checkpoint step, while still counting towards an administrator's two-factor requirement.
 :::
 
 ::: info
