@@ -14,6 +14,7 @@ cmd: []
 volumes:
   data: /var/lib/postgresql
 socket_path: /var/run/postgresql/.s.PGSQL.5432
+control_socket_path: null
 memory: 512
 swap: -1
 disk: 5120
