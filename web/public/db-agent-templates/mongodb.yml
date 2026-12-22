@@ -19,6 +19,7 @@ cmd:
 volumes:
   data: /data/db
 socket_path: /run/mongodb/mongodb-27017.sock
+control_socket_path: null
 memory: 512
 swap: -1
 disk: 5120

@@ -15,6 +15,7 @@ cmd: []
 volumes:
   data: /var/lib/mysql
 socket_path: /run/mysqld/mysqld.sock
+control_socket_path: null
 memory: 512
 swap: -1
 disk: 5120

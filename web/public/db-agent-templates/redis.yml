@@ -16,6 +16,7 @@ cmd:
 volumes:
   data: /data
 socket_path: /run/redis/redis.sock
+control_socket_path: null
 memory: 256
 swap: -1
 disk: 1024
