@@ -74,19 +74,28 @@ These commands target the named package and any required dependencies. Schedule 
 sudo systemctl stop calagopus-panel
 sudo curl -L "https://github.com/calagopus/panel/releases/latest/download/panel-rs-$(uname -m)-linux" -o /usr/local/bin/calagopus-panel
 sudo chmod +x /usr/local/bin/calagopus-panel
-sudo /usr/local/bin/calagopus-panel version
+cd /etc/calagopus && sudo /usr/local/bin/calagopus-panel version
 sudo systemctl start calagopus-panel
+```
+
+```sh [FreeBSD]
+service calagopus-panel stop
+fetch -o /usr/local/bin/calagopus-panel https://github.com/calagopus/panel/releases/latest/download/panel-rs-x86_64-freebsd
+chmod +x /usr/local/bin/calagopus-panel
+cd /usr/local/etc/calagopus && /usr/local/bin/calagopus-panel version
+service calagopus-panel start
 ```
 
 ```powershell [Windows]
 nssm stop "Calagopus Panel"
 Invoke-WebRequest "https://github.com/calagopus/panel/releases/latest/download/panel-rs-x86_64-windows.exe" -OutFile "C:\bin\calagopus-panel.exe"
+cd C:\bin
 calagopus-panel version
 nssm start "Calagopus Panel"
 ```
 :::
 
-Compare the printed version with the [latest release](https://github.com/calagopus/panel/releases/latest) to confirm the update applied. On Windows, run this in an administrator PowerShell, and change `C:\bin` if you keep the executable somewhere else.
+Compare the printed version with the [latest release](https://github.com/calagopus/panel/releases/latest) to confirm the update applied. The `version` check runs from the folder with the `.env`, because the panel won't start any command without it. On FreeBSD, run this as root. On Windows, run this in an administrator PowerShell, and change `C:\bin` if you keep the executable somewhere else.
 
 ::::
 
