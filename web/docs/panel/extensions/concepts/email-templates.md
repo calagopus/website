@@ -113,6 +113,8 @@ Template content is a [MiniJinja](https://docs.rs/minijinja) template, close to 
 
 <code v-pre>{{ user.name }}</code> and <code v-pre>{{ user.invite_expiry_hours }}</code> use field access: MiniJinja can walk into structs that get serialized into the rendering context. The shape of `user` is whatever the sending code passed; if you registered `available_variables: vec!["user"]` and your sender passes `user => some_user_struct`, the template can access any of that struct's serialized fields. <code v-pre>{{ invite_link }}</code> is a simple string variable; <code v-pre>{{ settings.app.name }}</code> is the implicit settings variable, accessible without you passing anything.
 
+Rendering is capped. A template that loops or produces output far beyond what any email needs fails with "engine ran out of fuel".
+
 ::: warning Default templates should be in English
 The `default_content` you ship with your extension should be written in English, regardless of where you or your users are. Don't register a separate identifier per language; operators can't sensibly customize that. If you want your mails translated, keep the layout in the template and move the wording into [variables](#variables-and-translations), which carry a value per language.
 :::
@@ -232,6 +234,55 @@ A few notes on this pattern:
 - **The 15-second cache still applies.** Template content and the enabled/disabled state are cached from the database for 15 seconds. A save from the admin UI invalidates the cache on the instance that handled it, so that instance sees the change at once; other instances behind a load balancer, and edits made straight in the database, take up to 15 seconds to show.
 - **`send_template` vs `send_template_foreground` is about who handles failures.** `send_template` returns almost immediately and spawns a tokio task for the actual send. SMTP, network and rendering errors are logged from inside the task, and the user-facing request is unaffected. `send_template_foreground` does everything in your async context and propagates errors back. Use `send_template` for fire-and-forget notifications; use `send_template_foreground` when your code needs the result, such as an SMTP connection test.
 
+## Previewing Templates
+
+Since Panel 1.3.0, operators can check a template without sending it: the **Preview** tab of the template editor renders the subject and body with their unsaved edits, in any language. A preview has no real recipient, so the Panel renders it against sample data that you register with `set_template_preview_context`:
+
+```rs
+use shared::{models::user::User, prelude::*};
+
+builder
+    .add_template(EmailTemplate {
+        identifier: "dev.0x7d8.test.welcome",
+        available_variables: vec!["user", "invite_link"],
+        default_subject: "{{ settings.app.name }} - {{ vars.subject }}",
+        default_content: include_str!("../mails/welcome.html"),
+        default_enabled: true,
+    })
+    .set_template_preview_context("dev.0x7d8.test.welcome", |settings| {
+        serde_json::json!({
+            "user": User::preview_sample(settings),
+            "invite_link": format!("{}/auth/invite?token=example", settings.app.url),
+        })
+    })
+```
+
+The closure receives the Panel's `AppSettings` and returns a JSON object, which becomes the rendering context. Use the same keys and shapes your sending code passes, so a template that previews cleanly also renders cleanly when it is sent. A template without a preview context still sends as usual, but its **Preview** tab tells operators that the template does not provide preview data.
+
+`User::preview_sample` comes from the `PreviewSample` trait in `shared::prelude`. `User`, `Server`, `Team`, `Node`, `Location`, `Nest` and `NestEgg` implement it and return a stand-in of the real model, which serializes exactly like one, so a template that reads <code v-pre>{{ server.name }}</code> or <code v-pre>{{ user.username }}</code> sees the same structure in a preview as in a real send. If your emails pass your own models, implement the trait on them too:
+
+```rs
+use shared::{prelude::*, settings::AppSettings};
+
+impl PreviewSample for Invoice {
+    fn preview_sample(_settings: &AppSettings) -> Self {
+        Self {
+            uuid: uuid::Uuid::nil(),
+            amount: 1250,
+            currency: "EUR".into(),
+        }
+    }
+}
+```
+
+Write the sample as a full struct literal without `..Default::default()`, so adding a field to the model fails to compile until the sample sets it.
+
+A few details:
+
+- **Secrets are censored in previews.** The `settings` a preview renders with has its secrets (SMTP credentials, storage keys, captcha secrets, release tokens) blanked, so <code v-pre>{{ settings.mail_mode.password }}</code> renders as an empty string. Real sends still get the uncensored settings.
+- **Previews ignore `default_enabled`** and the operator's toggle, so a disabled template can still be previewed.
+- **The call replaces any existing context** for that identifier, so it also works on core templates. A `mutate_template` call on a core template keeps the core preview context, which is correct as long as you leave `available_variables` alone.
+
 ## Overriding Core Templates
 
 You can also modify a template the core Panel ships, rather than registering a new one. The use case is narrow: for example, an extension that applies a deployment's email branding by replacing the default password-reset template, so operators don't have to paste content into the admin UI by hand.
@@ -286,6 +337,7 @@ From there they can:
 - Edit the subject line, replacing your default with their own customized version (the subject supports the same MiniJinja syntax as the body)
 - Edit the body content, replacing your default with their own customized version
 - Reset the subject and/or content back to the default at any time
+- Preview the template with their unsaved edits, in any language, if it has a [preview context](#previewing-templates)
 - Edit every variable per language, add custom variables, and reset a variable back to your defaults
 
 Overrides are per-template and stored in the Panel's database, so they persist across restarts and are shared across panel instances. Resetting a subject or body clears the stored value, so the template falls back to whatever `default_subject` / `default_content` your current release ships, immediately and on every later release too. (Panels before 1.2.3 copied the default text into the row instead, which froze it at that version.)

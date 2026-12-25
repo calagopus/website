@@ -225,6 +225,14 @@ Stores a `string[]` value. Users can type entries and press Enter to add them to
 
 The same input for a `number[]` value, with optional bounds on each entry.
 
+### Color
+
+```ts
+{ type: 'color', name: '...', label: '...', props?: Partial<ColorInputProps> }
+```
+
+Stores a color `string`, `#rrggbb` when chosen with the picker. Typed values are kept as entered, so validate the format in your schema. Set `props.format` to use another color format.
+
 ### Size
 
 ```ts

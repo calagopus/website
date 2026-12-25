@@ -156,8 +156,9 @@ export default withMermaid({
   lang: 'en-US',
   lastUpdated: true,
   title: 'Calagopus',
+  appearance: 'dark',
   description:
-    'Calagopus is an open-source game server management panel built in Rust. Deploy, monitor, and manage Minecraft, Hytale, and other game servers from one web interface.',
+    'Calagopus is an open-source server control panel built in Rust. Deploy and manage apps, bots and game servers in Docker containers from one self-hosted dashboard.',
   head: [
     [
       'link',
@@ -217,7 +218,7 @@ export default withMermaid({
             '@type': 'SoftwareApplication',
             '@id': `${SITE_URL}/#software`,
             name: 'Calagopus',
-            description: 'An open-source game server management panel built in Rust.',
+            description: 'An open-source, self-hosted server control panel built in Rust.',
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Linux',
             offers: {
@@ -243,11 +244,13 @@ export default withMermaid({
     externalLinkIcon: true,
 
     nav: [
-      { text: 'Home', link: '/' },
-      { text: 'What is Calagopus?', link: '/docs/about/what-is-calagopus' },
+      { text: 'Features', link: '/#features' },
       {
-        text: 'Compare',
+        text: 'Why Calagopus?',
+        activeMatch: '^/compare(?:/|$)',
         items: [
+          { text: 'Extensions and themes', link: '/#extensions' },
+          { text: 'What is Calagopus?', link: '/docs/about/what-is-calagopus' },
           {
             text: 'Comparisons',
             items: [
@@ -268,16 +271,23 @@ export default withMermaid({
           },
         ],
       },
-      { text: 'Releases', link: '/docs/releases/' },
-      { text: 'Blog', link: '/blog/' },
-      { text: 'Documentation', link: '/docs' },
+      { text: 'Docs', link: '/docs', activeMatch: '^/docs(?:/|$)' },
+      {
+        text: 'Insights',
+        activeMatch: '^/blog(?:/|$)',
+        items: [
+          { text: 'Blog', link: '/blog/' },
+          { text: 'Releases', link: '/docs/releases/' },
+          { text: 'Usage statistics', link: '/docs/about/telemetry' },
+        ],
+      },
     ],
 
     sidebar,
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/calagopus' },
       { icon: 'discord', link: 'https://discord.gg/uSM8tvTxBV' },
+      { icon: 'github', link: 'https://github.com/calagopus' },
     ],
 
     footer: {

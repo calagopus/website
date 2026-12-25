@@ -1,191 +1,130 @@
 <script setup lang="ts">
-import {
-  faBolt,
-  faCircleInfo,
-  faDesktop,
-  faGlobe,
-  faLock,
-  faPuzzlePiece,
-  faRocket,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import Card from './ui/Card.vue';
-import ThemeIcon from './ui/ThemeIcon.vue';
-
-const features = [
-  {
-    icon: faLock,
-    title: 'Security',
-    details:
-      'Every game server runs in its own sandbox, and is never able to escape to the host machine. The panel supports best security practices, like passkeys, rate limiting and detailed access control.',
-    link: {
-      href: '/docs/about/security',
-      label: 'Learn more about security',
-    },
-  },
-  {
-    icon: faBolt,
-    title: 'Performance',
-    details:
-      'Calagopus provides high-performance game server management with low-level control and minimal overhead. Its panel API achieves up to 583x the throughput of alternatives. We keep binaries small through optimized compilation and use caching and other performance optimizations to reduce overhead and improve responsiveness.',
-    link: {
-      href: '/docs/about/benchmarks',
-      label: 'See the benchmarks',
-    },
-  },
-  {
-    icon: faPuzzlePiece,
-    title: 'Modularity',
-    details:
-      'The extension API uses Rust traits to let extensions add backend logic, custom routes, CLI commands, and database migrations. They are not limited to fixed slots: they can intercept or replace built-in UI elements and add fields to admin forms. They even install from the admin area with a live build log.',
-    link: {
-      href: '/docs/panel/extensions/',
-      label: 'Explore the Extension API',
-    },
-  },
-  {
-    icon: faGlobe,
-    title: 'Open Source',
-    details:
-      'Calagopus is open source and available on GitHub, allowing the community to contribute to its development and improvement. We welcome contributions from developers of all skill levels and encourage collaboration to make Calagopus the best game server management solution available.',
-    link: {
-      href: '/docs/about/licenses',
-      label: 'View the licenses',
-    },
-  },
-  {
-    icon: faDesktop,
-    title: 'User-Friendly Interface',
-    details:
-      'A first-run wizard takes you from install to a running server. Day to day you get collaborative file editing, a disk usage treemap, file history with one-click restore, and 14+ languages with right-to-left support. Expert options stay hidden until you turn on Advanced Mode.',
-    link: {
-      href: '/docs/about/features',
-      label: 'Browse the feature reference',
-    },
-  },
-  {
-    icon: faRocket,
-    title: 'Easy Deployment',
-    details:
-      'Install with Docker, from the APT, RPM, APK or AUR packages, or as a single binary. The All-in-One Docker image runs the panel and Wings together, and TrueNAS, Unraid, umbrelOS, Runtipi and Hostinger have their own guides.',
-    link: {
-      href: '/docs/panel/installation/docker',
-      label: 'Read the Docker install guide',
-    },
-  },
-];
+import { data as systems } from '../data/throughput.data.mts';
+import { formatCount } from '../lib/format.ts';
 </script>
 
 <template>
-  <section class="custom-features-wrapper" aria-labelledby="features-heading">
-    <h2 id="features-heading" class="section-heading">Why Calagopus?</h2>
-    <div class="custom-features-grid">
-      <Card v-for="feature in features" :key="feature.title" component="article" class="feature-card" padding="lg">
-        <ThemeIcon size="xl" variant="light" class="feature-icon" aria-hidden="true">
-          <FontAwesomeIcon :icon="feature.icon" class="fa-icon" />
-        </ThemeIcon>
-        <h3 class="title">{{ feature.title }}</h3>
-        <p class="details">{{ feature.details }}</p>
-        <a v-if="feature.link" :href="feature.link.href" class="link">
-          <FontAwesomeIcon :icon="faCircleInfo" class="fa-icon" aria-hidden="true" />
-          {{ feature.link.label }}
-        </a>
-      </Card>
+  <section class="performance" aria-labelledby="performance-heading">
+    <div>
+      <h2 id="performance-heading">API performance</h2>
+      <p>
+        We limited each panel to one CPU core and measured how many requests per second it could serve on its public
+        settings endpoint.
+      </p>
+      <a href="/docs/about/benchmarks">See all benchmarks and test conditions</a>
     </div>
+    <table>
+      <caption>
+        Requests per second
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">CPU</th>
+          <th scope="col">Calagopus</th>
+          <th scope="col">Pterodactyl</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="system in systems" :key="system.name">
+          <th scope="row">{{ system.name }}</th>
+          <td>
+            <span class="meter" aria-hidden="true">
+              <span :style="{ width: (system.calagopus / systems[0].calagopus) * 100 + '%' }"></span>
+            </span>
+            {{ formatCount(system.calagopus) }}
+          </td>
+          <td>{{ formatCount(system.pterodactyl) }}</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 </template>
 
 <style scoped>
-.custom-features-wrapper {
-  padding: 0 24px;
-}
-
-.section-heading {
-  margin: 0 auto 32px;
-  max-width: 1152px;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-  text-align: center;
-  border: none;
-  padding: 0;
-}
-
-.custom-features-grid {
+.performance {
   display: grid;
-  gap: 24px;
-  margin: 0 auto;
-  max-width: 1152px;
-}
-
-@media (min-width: 640px) {
-  .custom-features-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 960px) {
-  .custom-features-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.feature-card {
-  height: 100%;
-}
-
-.feature-icon {
-  margin-bottom: var(--mantine-spacing-md);
-}
-
-.fa-icon {
-  font-size: 20px;
-  transition: transform 0.25s ease;
-}
-
-.feature-card:hover .fa-icon {
-  transform: scale(1.1);
-}
-
-.title {
-  margin: 0;
-  line-height: var(--mantine-h5-line-height);
-  font-size: var(--mantine-h5-font-size);
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  border: none;
-  padding: 0;
-}
-
-.details {
-  margin: 0;
-  padding-top: var(--mantine-spacing-xs);
-  line-height: var(--mantine-line-height-sm);
-  font-size: var(--mantine-font-size-sm);
-  color: var(--vp-c-text-2);
-  flex-grow: 1;
-}
-
-.link {
-  display: inline-flex;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 8%;
   align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: 500;
+  padding-block: clamp(32px, 4vw, 64px);
+  border-block: 1px solid var(--vp-c-divider);
+}
+p {
+  margin: 20px 0;
+  color: var(--vp-c-text-2);
+  line-height: 1.55;
+}
+a {
   color: var(--vp-c-brand-1);
-  text-decoration: none;
 }
-
-.link .fa-icon {
-  font-size: 12px;
+a:hover {
+  text-decoration: underline;
 }
-
-.link:hover {
-  color: var(--vp-c-brand-2);
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
-
-.link:hover .fa-icon {
-  color: var(--vp-c-brand-2);
+caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+th,
+td {
+  padding: 10px 0;
+}
+th {
+  font-weight: 500;
+  text-align: inherit;
+}
+tr > :first-child {
+  text-align: left;
+}
+tr > :last-child {
+  padding-left: 12px;
+}
+thead {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+tbody tr {
+  border-top: 1px solid var(--vp-c-divider);
+}
+td:nth-child(2) {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+.meter {
+  display: inline-block;
+  vertical-align: middle;
+  width: clamp(72px, 22vw - 100px, 225px);
+  margin-right: 16px;
+  background: var(--vp-c-default-soft);
+}
+.meter,
+.meter span {
+  border-radius: 3px;
+  height: 6px;
+}
+.meter span {
+  display: block;
+  background: var(--vp-c-brand-2);
+}
+@media (max-width: 760px) {
+  .performance {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 540px) {
+  .meter {
+    display: none;
+  }
+  table,
+  thead {
+    font-size: 13px;
+  }
 }
 </style>

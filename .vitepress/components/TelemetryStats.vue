@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { formatCount } from '../lib/format.ts';
+import { fetchStats, formatMemory, type Stats, telemetryApi } from '../lib/telemetry.ts';
 import BenchChart from './BenchChart.vue';
 import Card from './ui/Card.vue';
 import SegmentedControl from './ui/SegmentedControl.vue';
@@ -14,21 +15,11 @@ interface DayPoint {
   nodes: number;
 }
 
-interface Stats {
-  status: string;
-  generated_at: string;
-  window_hours: number;
-  instances: number;
-  totals: Record<string, number>;
-}
-
 interface History {
   status: string;
   range: string;
   daily: DayPoint[];
 }
-
-const API = 'https://calagopus.com/api/telemetry';
 
 const RANGES = [
   { id: '30d', label: '30 days' },
@@ -39,7 +30,7 @@ const RANGES = [
 
 const METRICS = [
   { id: 'instances', label: 'Panels reporting', unit: 'panels' },
-  { id: 'servers', label: 'Game servers', unit: 'servers' },
+  { id: 'servers', label: 'Managed servers', unit: 'servers' },
   { id: 'nodes', label: 'Nodes', unit: 'nodes' },
   { id: 'backups', label: 'Backups', unit: 'backups' },
   { id: 'users', label: 'Users', unit: 'users' },
@@ -62,7 +53,9 @@ const enough = computed(() => stats.value?.status === 'ok');
 const activeMetric = computed(() => METRICS.find((entry) => entry.id === metric.value) ?? METRICS[0]);
 
 async function loadHistory(): Promise<void> {
-  const response = await fetch(`${API}/history?range=${range.value}`, { headers: { accept: 'application/json' } })
+  const response = await fetch(`${telemetryApi}/history?range=${range.value}`, {
+    headers: { accept: 'application/json' },
+  })
     .then((result) => (result.ok ? result.json() : null))
     .catch(() => null);
 
@@ -82,16 +75,14 @@ onMounted(async () => {
   observer = new MutationObserver(update);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-  const snapshot = await fetch(`${API}/stats`, { headers: { accept: 'application/json' } })
-    .then((result) => (result.ok ? result.json() : null))
-    .catch(() => null);
+  const snapshot = await fetchStats();
 
   if (!snapshot) {
     failed.value = true;
     return;
   }
 
-  stats.value = snapshot as Stats;
+  stats.value = snapshot;
   if (snapshot.status === 'ok') await loadHistory();
 });
 
@@ -108,13 +99,11 @@ const tiles = computed(() => {
   const current = stats.value;
   if (!current) return [];
 
-  const memory = current.totals.node_memory_bytes / 1024 ** 4;
-
   return [
     { value: formatCount(current.instances), label: `panels reporting in the last ${current.window_hours} hours` },
-    { value: formatCount(current.totals.servers), label: 'game servers under management' },
+    { value: formatCount(current.totals.servers), label: 'servers under management' },
     { value: formatCount(current.totals.nodes), label: 'nodes attached to those panels' },
-    { value: `${memory.toFixed(memory >= 10 ? 0 : 1)} TiB`, label: 'memory across those nodes' },
+    { value: formatMemory(current.totals.node_memory_bytes), label: 'memory across those nodes' },
   ];
 });
 
@@ -172,7 +161,7 @@ const historyOption = computed(() => {
       </p>
     </div>
 
-    <p v-else-if="!stats" class="loading">Loading statistics…</p>
+    <p v-else-if="!stats" class="loading">Loading statistics...</p>
 
     <template v-else>
       <div class="tiles">

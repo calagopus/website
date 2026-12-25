@@ -1,0 +1,282 @@
+:root {
+  --site-header: 4rem;
+  --vp-nav-height: var(--site-header);
+  --vp-nav-logo-height: 36px;
+  --docs-search-width: clamp(216px, 25vw, 378px);
+}
+
+:root:has(.docs-strip) {
+  --vp-nav-height: calc(var(--site-header) + 52px);
+}
+
+.VPNavBar .wrapper {
+  --vp-nav-height: var(--site-header);
+}
+
+.VPNavBar .container {
+  max-width: 1352px;
+}
+
+.VPNavBar.has-sidebar .container > .title {
+  min-width: 0;
+  max-width: none;
+}
+
+.VPNavBar .VPNavBarTitle .logo {
+  margin-right: 0;
+}
+
+.VPNavBarTitle .title {
+  margin-right: 18px;
+  color: var(--vp-c-text-2);
+  font-weight: 700;
+}
+
+html:not(.dark) :is(.VPNavBarTitle .logo, .docs-strip img, .home-footer img) {
+  filter: brightness(0.35);
+}
+
+.VPNavBar .content-body {
+  position: static;
+}
+
+.VPNavBar .VPNavBarMenu {
+  justify-content: flex-start;
+}
+
+.VPNavBar .content-body > .appearance::before,
+.VPNavBar .content-body > .social-links::before {
+  display: none;
+}
+
+.VPNavBar .social-links {
+  margin: 0;
+}
+
+.VPNavBar .site-actions {
+  padding-left: 12px;
+}
+
+.dark .VPNavBar.home.top::before {
+  background-color: #222;
+}
+
+.site-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 500;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-1);
+  transition: background-color 0.15s;
+}
+
+.dark .site-actions a:not(.start) {
+  background: var(--mantine-color-dark-5);
+  color: #fff;
+}
+
+.dark .site-actions a:not(.start):hover {
+  background: var(--mantine-color-dark-4);
+}
+
+.site-actions a.start {
+  background: #006abb;
+  color: #fff;
+}
+
+.site-actions svg {
+  font-size: 18px;
+}
+
+.site-actions a:hover {
+  background: var(--vp-c-divider);
+}
+
+.site-actions a.start:hover {
+  background: #087ad2;
+}
+
+.VPNavScreen .site-actions {
+  flex-direction: column-reverse;
+  margin-bottom: 12px;
+}
+
+.VPNavScreen .site-actions a {
+  width: 100%;
+}
+
+.docs-strip {
+  width: 0;
+}
+
+.docs-strip nav {
+  position: absolute;
+  inset: var(--site-header) 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  height: 52px;
+  padding-inline: max(24px, (100% - 1352px) / 2);
+  background: var(--vp-c-bg-soft);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.docs-strip a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.docs-strip a[aria-current] {
+  border-color: currentColor;
+}
+
+.docs-strip a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 640px) {
+  .docs-strip nav {
+    padding-inline: 8px;
+    justify-content: space-evenly;
+    gap: 6px;
+  }
+
+  .docs-strip a {
+    flex-direction: column;
+    justify-content: center;
+    font-size: 12px;
+    line-height: 1;
+    gap: 5px;
+  }
+
+  .docs-strip svg,
+  .docs-strip img {
+    height: 15px;
+  }
+
+  .docs-strip .long-title {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .docs-strip .short-title {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  .VPNavBar .site-actions {
+    display: none;
+  }
+}
+
+@media (48rem <= width < 78rem) {
+  .VPNavBar .site-actions {
+    gap: 8px;
+  }
+  .VPNavBar .site-actions a {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --site-header: clamp(4.5rem, 7vw, 6.25rem);
+    --vp-nav-logo-height: 40px;
+    --docs-gutter: max(5.25%, (100% - 1352px) / 2);
+  }
+
+  .VPNavBar .wrapper {
+    padding-inline: 5.25%;
+  }
+
+  .VPNavBar .VPNavBarSearch {
+    order: 1;
+    margin: 0;
+    padding: 0;
+  }
+
+  .VPNavBar .content-body > .search {
+    margin-inline-end: 0;
+  }
+
+  .VPNavBar .content-body .VPNavBarSearchButton {
+    background: transparent;
+    border: 0;
+    color: var(--vp-c-text-2);
+  }
+
+  .VPNavBar .VPNavBarSearchButton :is(.text, .keys) {
+    display: none;
+  }
+
+  .VPNavBar :is(.appearance, .social-links, .extra, .site-actions) {
+    order: 2;
+  }
+
+  .docs-strip nav {
+    padding-inline: var(--docs-gutter);
+  }
+}
+
+@media (min-width: 60rem) {
+  .Layout .VPSidebar {
+    top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height));
+    padding-top: 0;
+  }
+
+  .VPSidebar > .curtain,
+  .VPNavBar.has-sidebar .divider::before {
+    display: none;
+  }
+
+  .VPNav .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: 0px;
+  }
+
+  .docs-strip nav {
+    padding-right: calc(var(--docs-gutter) + var(--docs-search-width) + 24px);
+  }
+
+  .VPNavBar .docs-strip + .search {
+    width: 0;
+  }
+
+  .VPNavBar .docs-strip + .search .VPNavBarSearchButton {
+    position: absolute;
+    top: calc(var(--site-header) + 8px);
+    right: var(--docs-gutter);
+    background: var(--vp-c-bg);
+    width: var(--docs-search-width);
+  }
+
+  .VPNavBar .docs-strip + .search .text {
+    display: inline;
+  }
+
+  .VPNavBar .docs-strip + .search .keys {
+    display: flex;
+    margin-left: auto;
+  }
+}

@@ -314,6 +314,7 @@ export default new MyExtension();
 | `category`             | The id of the [category](#categories) to list the variant under. Leave it out to list the variant at the top level.                                                                              |
 | `mantineTheme`         | A Mantine theme override applied while the variant is active. See [Mantine changes](#mantine-changes).                                                                                           |
 | `cssVariablesResolver` | A CSS variables resolver applied while the variant is active.                                                                                                                                    |
+| `stylesheets`          | CSS loaded only while the variant is active. See [Large stylesheets](#large-stylesheets). Since 1.3.0.                                                                                           |
 | `enter`                | Runs when the variant becomes active. See [Entering and exiting](#entering-and-exiting).                                                                                                         |
 
 The selection is stored per browser, next to the light/dark choice, and is not synced to the user's account. The Panel applies it before the first paint, so a reload doesn't flash the stock colors first.
@@ -349,7 +350,7 @@ If the current scheme still ends up outside `schemes`, the Panel treats the vari
 
 ### Styling a variant
 
-Ship the styles in your extension's `src/app.css`, scoped by both the scheme and the variant:
+Ship the styles in your extension's `src/app.css`, or in [`stylesheets`](#large-stylesheets) once they grow past a handful of rules, scoped by both the scheme and the variant:
 
 ```css
 :root[data-mantine-color-scheme='dark'][data-theme-variant='my-extension-solarized'] {
@@ -367,6 +368,38 @@ Ship the styles in your extension's `src/app.css`, scoped by both the scheme and
 The `data-theme-variant` attribute always holds the selected variant, even while its scheme is unsupported. The scheme half of the selector is what keeps a dark-only variant's colors off the light scheme, so don't drop it. Two attributes also make the selector more specific than the Panel's own scheme rules, so your values win without `!important`.
 
 Pure Black is built the same way: it lowers the `--mantine-color-dark-*` shades and `--mantine-color-body` under `:root[data-mantine-color-scheme='dark'][data-theme-variant='pure-black']`. If your extension restyles the dark palette globally, check how it looks with Pure Black selected, or [disable variants](#full-themes) if your extension is a complete theme.
+
+### Large stylesheets
+
+Everything in `app.css` is loaded on every page, and the browser checks every rule against the page each time styles are recalculated, whatever the selector is scoped to. A few variable overrides cost nothing, but thousands of rules slow down the whole Panel even for users who never pick your variant. The console is hit hardest, since the terminal measures text constantly.
+
+Ship anything sizeable through `stylesheets` instead. Each entry is a function that imports a CSS file with Vite's `?inline` suffix:
+
+```ts
+const base = () => import('./styles/base.css?inline');
+
+themes
+  .addVariant({
+    id: 'my-extension-retro',
+    label: 'Retro',
+    schemes: ['dark'],
+    stylesheets: [base, () => import('./styles/retro.css?inline')],
+  })
+  .addVariant({
+    id: 'my-extension-neon',
+    label: 'Neon',
+    schemes: ['dark'],
+    stylesheets: [base, () => import('./styles/neon.css?inline')],
+  });
+```
+
+- The files are only downloaded once the variant becomes active, and they're removed again when it stops being active. Variants that pass the same function share one parsed copy, so put shared rules in their own file and reuse the loader, like `base` above.
+- On page load the Panel waits for the selected variant's stylesheets before it renders, so there's no flash of unstyled content. When the user switches variants, the previous one stays applied until the new files have loaded.
+- These stylesheets come after all other Panel and extension CSS, so they win ties against rules of equal specificity. Cascade layers keep working as usual.
+- Local `@import`s and `url()`s (fonts, images) are bundled as usual. A remote `@import url(https://...)` is dropped, so link remote fonts from `app.css`.
+- If a file fails to load, for example right after an update, the Panel falls back to Standard for the session and reloads to fetch the new files.
+
+Keep `@font-face` rules and the few rules that have to apply outside the variant in `app.css`. Font files are only downloaded once something uses them, so `@font-face` rules are cheap.
 
 ### Mantine changes
 

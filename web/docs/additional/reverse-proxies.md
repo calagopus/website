@@ -26,7 +26,7 @@ graph LR
 
   subgraph Host [Your server]
     direction LR
-    Proxy{{"Reverse proxy<br/>Nginx, Caddy, …"}}:::proxy
+    Proxy{{"Reverse proxy<br/>Nginx, Caddy, ..."}}:::proxy
     App["Panel, Wings or DB Agent<br/>127.0.0.1:port"]:::app
   end
 

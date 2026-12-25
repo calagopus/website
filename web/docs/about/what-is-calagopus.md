@@ -1,6 +1,6 @@
 ---
 title: What is Calagopus?
-description: Calagopus is an open-source game server management panel built in Rust. How it compares to Pterodactyl and Pelican, and what games it supports.
+description: Calagopus is an open-source server control panel built in Rust. Learn what you can host and how it compares to Pterodactyl and Pelican.
 prev: false
 ---
 
@@ -8,7 +8,7 @@ prev: false
 
 # What is Calagopus?
 
-Calagopus is an open-source game server management panel. The backend is written in Rust and the frontend in React. You use it to create, run and maintain game servers, from a single Minecraft server at home to a hosting business with many nodes.
+Calagopus is an open-source server control panel with a Rust backend and a React frontend. You can use one dashboard to deploy and manage web apps, bots and game servers across one or more hosts.
 
 It takes ideas from Pterodactyl, including its egg format, but was written from scratch. The panel can be extended with [extensions](../panel/extensions/index.md), and contributions are welcome on [GitHub](https://github.com/calagopus).
 
@@ -22,8 +22,8 @@ Calagopus is built in Rust, where Pterodactyl uses PHP. That shows in performanc
 Pelican is a Pterodactyl fork that retains the same PHP/Laravel architecture. Calagopus is a complete rewrite in a different language stack, so the two share goals but very little code. If you're already on Pelican, see the [migration guide](../additional/migrations/pelican.md). For a side-by-side breakdown, see [Calagopus vs Pelican](/compare/calagopus-vs-pelican).
 :::
 
-::: details What games does Calagopus support?
-Calagopus uses eggs, the same format Pterodactyl uses, to describe how a game is installed and started. Anything that runs in a Linux Docker container can be managed, including Minecraft (Java and Bedrock), Rust, ARK, Valheim, FiveM and Source engine games. See [egg repositories](../panel/next-steps/egg-repos.md) for available presets.
+::: details What can I host with Calagopus?
+Calagopus runs services in Linux Docker containers. A template called an egg describes how to install and start each service. You can use Pterodactyl eggs for web apps, Discord bots and game servers such as Minecraft (Java and Bedrock), Rust, ARK, Valheim and FiveM. See the [egg repositories](../panel/next-steps/egg-repos.md) for available presets.
 :::
 
 ::: details Is Calagopus open source?
@@ -47,11 +47,11 @@ No. Blueprint is built for Pterodactyl's PHP codebase and can't run on Calagopus
 :::
 
 ::: details What is Calagopus Wings?
-[Wings](../wings/index.md) is the node daemon that runs your game servers. It sits on each host, manages the Docker containers on behalf of the panel, and reports status back. One panel can drive many Wings nodes.
+[Wings](../wings/index.md) is the node daemon that runs your servers. It sits on each host, manages the Docker containers on behalf of the panel, and reports status back. One panel can drive many Wings nodes.
 :::
 
 ::: details Can I run Calagopus on Windows?
-The panel runs natively on Windows and via Docker Desktop. [Wings](../wings/index.md) (the daemon that runs game servers) requires Linux. WSL2 works for local testing, but use a real Linux host for anything people depend on.
+The panel runs natively on Windows and via Docker Desktop. [Wings](../wings/index.md) (the daemon that runs your containers) requires Linux. WSL2 works for local testing, but use a real Linux host for anything people depend on.
 :::
 
 ::: details Can I run Calagopus on a Raspberry Pi?

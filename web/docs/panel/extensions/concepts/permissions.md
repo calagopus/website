@@ -116,6 +116,22 @@ Registering an icon for a group name that doesn't exist is harmless: the icon is
 
 It also works for core groups you've mutated. If you add a permission to the existing `settings` group (see the next section), you usually _don't_ want to replace its core icon, but you can.
 
+## Hiding Server Permissions From Subusers
+
+Since Panel 1.3.0, you can hide server permissions from the subuser permission picker when they don't apply to a server. The core Panel does this for `firewall.*` and `connections.*` when the server's egg configuration disables the firewall or private networking.
+
+Filters are registered on the subusers page registry. Each one gets the full permission key and the server, and a permission is offered only if every filter returns `true`:
+
+```tsx
+public initialize(ctx: ExtensionContext): void {
+  ctx.extensionRegistry.pages.server.subusers.addPermissionFilter(
+    (permission, server) => !permission.startsWith('my-feature.') || server.egg.features.includes('my-feature'),
+  );
+}
+```
+
+Filtering only changes what the picker shows. A subuser who already holds a hidden permission keeps it when the owner saves, and the backend still accepts it, so the filter is not a security boundary. If the feature shouldn't work on that server, refuse it in your route handler too. API keys, roles and team presets have no single server to check against, so they always show every permission.
+
 ## Mutating Core Permission Groups
 
 Instead of creating a new group for one or two permissions, you can **add your permission to an existing core group**. That is usually the right choice when the permission belongs to an existing area. For example, a permission that lets a subuser change their server's egg fits into the existing `settings` group on server permissions.

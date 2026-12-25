@@ -22,7 +22,7 @@ interface Item {
   height: number;
 }
 
-const ROOT = '.vp-doc';
+const GALLERY_BUTTON = 'button[aria-haspopup="dialog"]';
 const IGNORE = '[data-viewer-ignore], .no-viewer';
 const SVG_MIN_AREA = 100 * 100;
 const MIN_SCALE = 0.1;
@@ -47,10 +47,13 @@ const svgHost = ref<HTMLElement | null>(null);
 const closeButton = ref<HTMLButtonElement | null>(null);
 
 const current = computed(() => items.value[index.value]);
+const dimensions = computed(() => {
+  const { width, height } = current.value;
+  return rotation.value % 180 === 0 ? { width, height } : { width: height, height: width };
+});
 const percent = computed(() => `${Math.round(scale.value * 100)}%`);
 const transform = computed(
-  () =>
-    `translate(-50%, -50%) translate(${x.value}px, ${y.value}px) rotate(${rotation.value}deg) scale(${scale.value})`,
+  () => `translate(${x.value}px, ${y.value}px) rotate(${rotation.value}deg) scale(${scale.value})`,
 );
 
 let restoreFocus: HTMLElement | null = null;
@@ -81,8 +84,8 @@ const isViewableSvg = (svg: SVGSVGElement) => {
 const toItem = (img: HTMLImageElement): Item => ({
   src: imageUrl(img),
   title: img.alt || img.title || 'Image',
-  width: img.naturalWidth || img.width,
-  height: img.naturalHeight || img.height,
+  width: img.naturalWidth,
+  height: img.naturalHeight,
 });
 
 function fit() {
@@ -90,9 +93,7 @@ function fit() {
   const box = canvas.value?.getBoundingClientRect();
   if (!item || !box || !item.width || !item.height) return;
 
-  const turned = rotation.value % 180 !== 0;
-  const width = turned ? item.height : item.width;
-  const height = turned ? item.width : item.height;
+  const { width, height } = dimensions.value;
   fitScale.value = Math.min(item.svg ? 4 : 1, (box.width - 32) / width, (box.height - 32) / height);
   scale.value = fitScale.value;
   x.value = 0;
@@ -151,12 +152,24 @@ function go(step: number) {
   void load();
 }
 
+function constrainPan() {
+  if (!canvas.value || !matchMedia('(max-width: 760px), (pointer: coarse)').matches) return;
+
+  const { width, height } = dimensions.value;
+  const box = canvas.value.getBoundingClientRect();
+  const maxX = Math.max(0, (width * scale.value - box.width) / 2);
+  const maxY = Math.max(0, (height * scale.value - box.height) / 2);
+  x.value = Math.max(-maxX, Math.min(maxX, x.value));
+  y.value = Math.max(-maxY, Math.min(maxY, y.value));
+}
+
 function zoomTo(next: number, originX = 0, originY = 0) {
   const clamped = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next));
   const ratio = clamped / scale.value;
   x.value = originX - (originX - x.value) * ratio;
   y.value = originY - (originY - y.value) * ratio;
   scale.value = clamped;
+  constrainPan();
 }
 
 function canvasPoint(event: { clientX: number; clientY: number }) {
@@ -208,6 +221,7 @@ function onPointerMove(event: PointerEvent) {
 
   x.value += event.clientX - previous.x;
   y.value += event.clientY - previous.y;
+  constrainPan();
 }
 
 function onPointerUp(event: PointerEvent) {
@@ -240,16 +254,20 @@ function onDocumentClick(event: MouseEvent) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
   const target = event.target as Element | null;
-  const root = target?.closest(ROOT);
+  const root = target?.closest('.vp-doc, [data-image-gallery]');
   if (!target || !root) return;
 
-  if (target instanceof HTMLImageElement) {
-    if (!isViewableImage(target)) return;
-    const gallery = [...root.querySelectorAll('img')].filter(isViewableImage);
+  const buttonsOnly = root.hasAttribute('data-image-gallery');
+  const image = buttonsOnly ? target.closest(GALLERY_BUTTON)?.querySelector('img') : target;
+  if (image instanceof HTMLImageElement) {
+    if (!isViewableImage(image)) return;
+    const selector = buttonsOnly ? `${GALLERY_BUTTON} img` : 'img';
+    const gallery = [...root.querySelectorAll<HTMLImageElement>(selector)].filter(isViewableImage);
     event.preventDefault();
-    void show(gallery.map(toItem), gallery.indexOf(target));
+    void show(gallery.map(toItem), gallery.indexOf(image));
     return;
   }
+  if (buttonsOnly) return;
 
   const svg = outermostSvg(target);
   if (!svg || !isViewableSvg(svg)) return;
@@ -266,7 +284,7 @@ function onDocumentClick(event: MouseEvent) {
 
 function onDocumentPointerOver(event: PointerEvent) {
   const target = event.target as Element | null;
-  if (!target?.closest(ROOT) || target instanceof HTMLImageElement) return;
+  if (!target?.closest('.vp-doc') || target instanceof HTMLImageElement) return;
   const svg = outermostSvg(target);
   if (svg && !svg.style.cursor && isViewableSvg(svg)) svg.style.cursor = 'zoom-in';
 }
@@ -342,10 +360,10 @@ onUnmounted(() => {
               >
                 <FontAwesomeIcon :icon="faArrowsRotate" />
               </button>
-              <button ref="closeButton" type="button" class="close" aria-label="Close" @click="close">
-                <FontAwesomeIcon :icon="faXmark" />
-              </button>
             </div>
+            <button ref="closeButton" type="button" class="close" aria-label="Close" @click="close">
+              <FontAwesomeIcon :icon="faXmark" />
+            </button>
           </header>
           <div
             ref="canvas"
@@ -483,7 +501,6 @@ html.image-viewer-open {
 }
 
 .close {
-  margin-inline-start: var(--mantine-spacing-xs);
   font-size: 18px;
   color: var(--mantine-color-gray-7);
 }
@@ -528,8 +545,36 @@ html.image-viewer-open {
   background-color: var(--mantine-color-default-border);
 }
 
+@media (max-width: 760px) {
+  .header {
+    padding: var(--mantine-spacing-xs);
+  }
+
+  .title {
+    flex: 1;
+  }
+
+  .controls {
+    order: 1;
+    flex: 1 0 100%;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .zoom {
+    min-width: 0;
+    padding: 0 2px;
+  }
+}
+
 .canvas {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -543,10 +588,7 @@ html.image-viewer-open {
 }
 
 .stage {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform-origin: center;
+  flex: none;
 }
 
 .stage img,
