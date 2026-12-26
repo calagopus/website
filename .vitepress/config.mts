@@ -131,6 +131,10 @@ export default withMermaid({
           find: /^.*\/VPNavSocialLinks\.vue$/,
           replacement: fileURLToPath(new URL('./components/NavSocialLinks.vue', import.meta.url)),
         },
+        {
+          find: /^\.\/mermaid$/,
+          replacement: fileURLToPath(new URL('./lib/mermaid.ts', import.meta.url)),
+        },
       ],
     },
   },
@@ -158,7 +162,7 @@ export default withMermaid({
   title: 'Calagopus',
   appearance: 'dark',
   description:
-    'Calagopus is an open-source server control panel built in Rust. Deploy and manage apps, bots and game servers in Docker containers from one self-hosted dashboard.',
+    'Calagopus is an open-source game server panel built in Rust. Deploy and manage apps, bots and game servers in Docker containers from one self-hosted dashboard.',
   head: [
     [
       'link',
@@ -218,7 +222,7 @@ export default withMermaid({
             '@type': 'SoftwareApplication',
             '@id': `${SITE_URL}/#software`,
             name: 'Calagopus',
-            description: 'An open-source, self-hosted server control panel built in Rust.',
+            description: 'An open-source, self-hosted game server panel built in Rust.',
             applicationCategory: 'DeveloperApplication',
             operatingSystem: 'Linux',
             offers: {

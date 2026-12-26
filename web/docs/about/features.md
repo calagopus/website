@@ -7,7 +7,9 @@ description: A full list of Calagopus features and a side-by-side comparison wit
 
 A categorized overview of what Calagopus offers, followed by a comparison with other panels wherever we're confident of the other panel's behavior. Categories with a comparison table are followed by an "Also included" list of further Calagopus-specific capabilities in that area.
 
-Pterodactyl and Pelican are compared against the current state of their public main branches, which may include features not yet in a tagged release. AMP is closed-source, so cells we cannot verify from source are left blank rather than guessed.
+The tables compare Calagopus 1.3.0, Pterodactyl 2.0 and Pelican 1.0, checked against their source code in December 2026. AMP is closed-source, so its column covers the stable AMP 2.8 release and relies on CubeCoders' own documentation, release notes, issue tracker and interface texts. Cells we could not confirm are marked as not verified. AMP runs databases as application instances of their own instead of creating them per server.
+
+Only what ships with each panel counts. Pterodactyl and Pelican both have extension catalogs that fill some of the gaps, including official extensions for single sign-on (Pterodactyl) and generic OIDC (Pelican). Pterodactyl 1.x is still in wide use and differs from the 2.0 column in three rows: it has no native extension system, no way for extensions to modify the built-in UI, and no admin audit log.
 
 ## Highlights
 

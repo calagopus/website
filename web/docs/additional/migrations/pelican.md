@@ -9,6 +9,12 @@ Calagopus includes an importer that reads a Pelican database and writes equivale
 
 API keys and active login sessions do not migrate. Users need to sign in again. Generate new API keys and update your integrations: the Calagopus API differs from Pelican's, so existing API scripts also need changes.
 
+::: warning Check your schedule times
+The importer doesn't carry over schedule timezones. Pelican stores a timezone with every schedule, UTC unless the user who saved it had set another one. Calagopus runs schedules in the [server's timezone](../../panel/features/server/settings.md#timezone), and imported servers have none set, so they use their node's [`system.timezone`](../../wings/configuration.md#system-timezone). Where the two differ, a daily restart set for 04:00 still says 04:00 but runs at a different moment.
+
+After the import, and before you point your nodes at Calagopus, either set each server's timezone to the one its schedules used in Pelican, or adjust the schedule times. Setting the timezone also changes the clock inside the server's container. If schedules on one server used different timezones, you have to adjust their times.
+:::
+
 This guide covers the panel database migration only. Your nodes already run Pelican Wings, so they don't need a fresh install: follow [Migrating Wings Nodes](./wings.md) on each one once the panel is done.
 
 ## Pick Your Path

@@ -25,15 +25,15 @@ export const featureCategories: FeatureCategory[] = [
     title: 'Core & Extensibility',
     rows: [
       { name: 'Free & Open Source', calagopus: true, pterodactyl: true, pelican: true, amp: false },
-      { name: 'Native Extension System', calagopus: true, pterodactyl: false, pelican: true, amp: true },
+      { name: 'Native Extension System', calagopus: true, pterodactyl: true, pelican: true, amp: true },
+      { name: 'Extensions Can Modify Built-in UI', calagopus: true, pterodactyl: true, pelican: true, amp: null },
       {
-        name: 'First-Party UI Component Interception API',
+        name: 'Multi-Repository Git-Backed Egg/Template Sync',
         calagopus: true,
         pterodactyl: false,
         pelican: false,
-        amp: null,
+        amp: true,
       },
-      { name: 'Multi-Repository Git-Backed Egg Sync', calagopus: true, pterodactyl: false, pelican: false, amp: null },
     ],
     bullets: [
       {
@@ -81,8 +81,21 @@ export const featureCategories: FeatureCategory[] = [
   {
     id: 'console',
     title: 'Console & Real-Time Management',
-    rows: [{ name: 'Live Console', calagopus: true, pterodactyl: true, pelican: true, amp: true }],
+    rows: [
+      { name: 'Live Console', calagopus: true, pterodactyl: true, pelican: true, amp: true },
+      { name: 'Resource Usage History', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+    ],
     bullets: [
+      {
+        name: 'Resource History with Custom Time Spans',
+        description:
+          'Wings stores CPU, memory, disk and network usage per server, so you can look up a spike from last night.',
+      },
+      {
+        name: 'Crash History',
+        description:
+          'Each crash is kept with its exit code, whether the server ran out of memory, and the console output leading up to it.',
+      },
       {
         name: 'Command Snippet Autocomplete',
         description: 'Type a shortcut in the console input to autocomplete a saved command snippet.',
@@ -105,7 +118,7 @@ export const featureCategories: FeatureCategory[] = [
       {
         name: 'Server Power & Stats Commands over SSH',
         description:
-          'The SSH shell used for console access also accepts commands to start, stop, restart, or check resource stats, for users with the matching permissions.',
+          'The SSH session used for console access also accepts commands to start, stop, restart, or check resource stats, for users with the matching permissions.',
       },
     ],
   },
@@ -122,8 +135,9 @@ export const featureCategories: FeatureCategory[] = [
         pelican: false,
         amp: null,
       },
-      { name: 'Backup Browsing Support', calagopus: true, pterodactyl: false, pelican: false, amp: true },
-      { name: 'Archive Browsing Support', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Backup Browsing Support', calagopus: true, pterodactyl: false, pelican: false, amp: false },
+      { name: 'Archive Browsing Support', calagopus: true, pterodactyl: false, pelican: false, amp: false },
+      { name: 'File Trash Bin', calagopus: true, pterodactyl: false, pelican: false, amp: true },
     ],
     bullets: [
       {
@@ -145,6 +159,14 @@ export const featureCategories: FeatureCategory[] = [
         name: 'SQLite Files Open in the Database Explorer',
         description:
           'A .db, .db3, .sqlite or .sqlite3 file opens the same database explorer the panel uses for provisioned databases rather than a text editor, so its tables can be browsed, edited and queried in place.',
+      },
+      {
+        name: 'Apply Patches to Server Files',
+        description: 'Apply a git diff or bsdiff patch from the file manager, or as a step in a schedule.',
+      },
+      {
+        name: 'Markdown Preview',
+        description: 'Markdown files open with edit, split and preview modes in the editor.',
       },
       {
         name: 'Image and Audio Preview',
@@ -197,10 +219,10 @@ export const featureCategories: FeatureCategory[] = [
     title: 'Databases',
     rows: [
       { name: 'Database Management', calagopus: true, pterodactyl: true, pelican: true, amp: true },
-      { name: 'MySQL Server-Database Support', calagopus: true, pterodactyl: true, pelican: true, amp: null },
-      { name: 'PostgreSQL Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: null },
-      { name: 'MongoDB Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: null },
-      { name: 'Redis Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: false },
+      { name: 'MySQL/MariaDB Server-Database Support', calagopus: true, pterodactyl: true, pelican: true, amp: true },
+      { name: 'PostgreSQL Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: true },
+      { name: 'MongoDB Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: true },
+      { name: 'Redis Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: true },
       { name: 'ClickHouse Server-Database Support', calagopus: true, pterodactyl: false, pelican: false, amp: null },
       { name: 'In-Panel Database Explorer', calagopus: true, pterodactyl: false, pelican: false, amp: null },
       {
@@ -262,6 +284,21 @@ export const featureCategories: FeatureCategory[] = [
           'Local tarballs, ddup-bak deduplicated local storage, Btrfs and ZFS snapshots, S3-compatible object storage, Restic, Kopia, and a dedicated Proxmox Backup Server integration.',
       },
       {
+        name: 'Cancel a Running Backup or Restore',
+        description:
+          'Stop a backup or restore that is still in progress. Creating Btrfs and ZFS snapshots is the exception, since it finishes almost immediately.',
+      },
+      {
+        name: 'Client-Side Encryption for Proxmox Backup Server',
+        description:
+          'Give a Proxmox Backup Server target a key file and backups are encrypted on the node before they are uploaded.',
+      },
+      {
+        name: 'Admin-Enforced Backup Exclusions',
+        description:
+          'An egg configuration can list files that are left out of every backup of a server, including scheduled and system backups, whatever the user picks.',
+      },
+      {
         name: 'Scheduled Restic Prune Jobs',
         description:
           'Schedule recurring Restic repository prune jobs per backup configuration, on a cron, targeting selected nodes - configured from the panel instead of a cron entry on every node.',
@@ -297,6 +334,7 @@ export const featureCategories: FeatureCategory[] = [
     rows: [
       { name: 'Schedule Tasks', calagopus: true, pterodactyl: true, pelican: true, amp: true },
       { name: 'Advanced Schedule Triggers', calagopus: true, pterodactyl: false, pelican: false, amp: true },
+      { name: 'Schedule Import/Export', calagopus: true, pterodactyl: false, pelican: true, amp: null },
     ],
     bullets: [
       {
@@ -342,8 +380,9 @@ export const featureCategories: FeatureCategory[] = [
     rows: [
       { name: 'Extra Allocations', calagopus: true, pterodactyl: true, pelican: true, amp: true },
       { name: 'SFTP Support', calagopus: true, pterodactyl: true, pelican: true, amp: true },
-      { name: 'SSH (Shell) Support', calagopus: true, pterodactyl: false, pelican: false, amp: false },
+      { name: 'SSH Console Access', calagopus: true, pterodactyl: false, pelican: false, amp: null },
       { name: 'Per-Server Firewall Rules', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Per-Server Bandwidth Limits', calagopus: true, pterodactyl: false, pelican: false, amp: null },
       { name: 'Private Server-to-Server Network', calagopus: true, pterodactyl: false, pelican: false, amp: null },
     ],
     bullets: [
@@ -384,9 +423,15 @@ export const featureCategories: FeatureCategory[] = [
     title: 'Subusers & Roles',
     rows: [
       { name: 'Subuser Management', calagopus: true, pterodactyl: true, pelican: true, amp: true },
-      { name: 'Role Management', calagopus: true, pterodactyl: false, pelican: true, amp: null },
+      { name: 'Role Management', calagopus: true, pterodactyl: false, pelican: true, amp: true },
+      { name: 'Teams with Permission Presets', calagopus: true, pterodactyl: false, pelican: false, amp: null },
     ],
     bullets: [
+      {
+        name: 'Teams for Shared Server Access',
+        description:
+          'Group servers into a team and invite people once instead of adding subusers server by server. Each member gets a preset of permissions and hidden files that applies to every server in the team, and members can be allowed to manage the presets and people ranked below them.',
+      },
       {
         name: 'Per-Subuser File Access Restrictions',
         description:
@@ -404,20 +449,16 @@ export const featureCategories: FeatureCategory[] = [
     title: 'Authentication & Security',
     rows: [
       { name: 'WebAuthn Authentication', calagopus: true, pterodactyl: false, pelican: true, amp: true },
-      { name: 'OAuth Support', calagopus: true, pterodactyl: false, pelican: true, amp: true },
+      { name: 'Built-in OAuth Login', calagopus: true, pterodactyl: false, pelican: true, amp: true },
+      { name: 'Email Address Verification', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Passwordless Login', calagopus: true, pterodactyl: false, pelican: true, amp: null },
+      { name: 'Session Management', calagopus: true, pterodactyl: false, pelican: true, amp: true },
       {
-        name: 'Email Verification & Optional Passwordless Login',
+        name: 'OAuth Claim-Based Role Assignment',
         calagopus: true,
         pterodactyl: false,
         pelican: false,
-        amp: null,
-      },
-      {
-        name: 'OAuth Claim-Based Auto Role/Subuser Provisioning',
-        calagopus: true,
-        pterodactyl: false,
-        pelican: false,
-        amp: null,
+        amp: true,
       },
     ],
     bullets: [
@@ -439,6 +480,11 @@ export const featureCategories: FeatureCategory[] = [
         name: 'Session Management',
         description:
           'View all active login sessions with IP, device, and last-used time, and revoke any of them individually. A password reset revokes every other session automatically, and changing your password offers to do the same.',
+      },
+      {
+        name: 'Identity Confirmation for Sensitive Changes',
+        description:
+          'Changes such as disabling two-factor authentication, removing a security key or deleting an account ask for a fresh confirmation with a password and second factor, a security key, or, for accounts with none of those, an OAuth provider.',
       },
       {
         name: 'Scoped, Expiring API Keys',
@@ -464,6 +510,7 @@ export const featureCategories: FeatureCategory[] = [
   {
     id: 'account-onboarding',
     title: 'Account & Onboarding',
+    rows: [{ name: 'Self-Service Account Deletion', calagopus: true, pterodactyl: false, pelican: true, amp: null }],
     bullets: [
       {
         name: 'Guided First-Run Setup Wizard',
@@ -489,8 +536,11 @@ export const featureCategories: FeatureCategory[] = [
     rows: [
       { name: 'User Management', calagopus: true, pterodactyl: true, pelican: true, amp: true },
       { name: 'User Impersonation', calagopus: true, pterodactyl: false, pelican: false, amp: null },
-      { name: 'Admin-Action Audit Log', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Admin-Action Audit Log', calagopus: true, pterodactyl: true, pelican: true, amp: true },
       { name: 'Asset Management', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Editable Email Templates', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Outgoing Webhooks', calagopus: false, pterodactyl: false, pelican: true, amp: null },
+      { name: 'One-Click Panel Update', calagopus: false, pterodactyl: false, pelican: true, amp: true },
     ],
     bullets: [
       {
@@ -524,7 +574,17 @@ export const featureCategories: FeatureCategory[] = [
       {
         name: 'Custom Email Templates',
         description:
-          'Every transactional email is a live-editable template with a variable reference sidebar, its own enable/disable toggle, and reset-to-default, plus a choice of SMTP, sendmail, or file mail drivers.',
+          'Every transactional email is a live-editable template with a variable reference sidebar, a rendered preview, its own enable/disable toggle, and reset-to-default, plus a choice of SMTP, sendmail, or file mail drivers.',
+      },
+      {
+        name: 'Admin API Keys',
+        description:
+          'API keys that belong to the panel instead of a person, with their own admin and server permissions, IP allowlist and expiry, so an integration keeps working when the admin who set it up leaves.',
+      },
+      {
+        name: 'API Documentation Controls',
+        description:
+          'Choose who can open the built-in API documentation, which endpoint groups it lists, and which paths stay out of it.',
       },
       {
         name: 'Per-Endpoint API Rate Limits',
@@ -552,6 +612,8 @@ export const featureCategories: FeatureCategory[] = [
     rows: [
       { name: 'Support for multiple Nodes', calagopus: true, pterodactyl: true, pelican: true, amp: true },
       { name: 'Mount Management', calagopus: true, pterodactyl: true, pelican: true, amp: null },
+      { name: 'Device Passthrough', calagopus: true, pterodactyl: false, pelican: false, amp: null },
+      { name: 'Bulk Server Transfers', calagopus: true, pterodactyl: false, pelican: true, amp: null },
     ],
     bullets: [
       {
@@ -608,9 +670,9 @@ export const featureCategories: FeatureCategory[] = [
           'The panel is fully responsive: a drawer sidebar on small screens, touch selection and long-press menus in the console and file manager, and a touch-oriented code editor by default.',
       },
       {
-        name: 'Available in 14+ Languages',
+        name: 'Available in 20 Languages',
         description:
-          'The panel ships with 14 languages, with right-to-left text direction applied automatically and locale-aware number formatting, pluralization, and date formatting.',
+          'The panel ships with 20 languages, translated by the community to varying degrees of completeness, with right-to-left text direction applied automatically and locale-aware number formatting, pluralization, and date formatting.',
       },
       {
         name: 'Per-Field Localized Content',

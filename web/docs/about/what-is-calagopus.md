@@ -1,6 +1,6 @@
 ---
 title: What is Calagopus?
-description: Calagopus is an open-source server control panel built in Rust. Learn what you can host and how it compares to Pterodactyl and Pelican.
+description: Calagopus is an open-source game server panel built in Rust. Learn what you can host and how it compares to Pterodactyl and Pelican.
 prev: false
 ---
 
@@ -8,18 +8,18 @@ prev: false
 
 # What is Calagopus?
 
-Calagopus is an open-source server control panel with a Rust backend and a React frontend. You can use one dashboard to deploy and manage web apps, bots and game servers across one or more hosts.
+Calagopus is an open-source game server panel with a Rust backend and a React frontend. You can use one dashboard to deploy and manage web apps, bots and game servers across one or more hosts.
 
 It takes ideas from Pterodactyl, including its egg format, but was written from scratch. The panel can be extended with [extensions](../panel/extensions/index.md), and contributions are welcome on [GitHub](https://github.com/calagopus).
 
 ## Frequently Asked Questions
 
 ::: details How is Calagopus different from Pterodactyl?
-Calagopus is built in Rust, where Pterodactyl uses PHP. That shows in performance: on the public settings endpoint, the one scenario every panel answers with real `200`s, Calagopus serves between 162x and 583x the requests per second Pterodactyl does, depending on hardware and CPU quota, as of v1.2.11 (November 2026). That figure measures control-plane throughput under concurrent load, not game-server tick rate or player capacity. See the [benchmarks page](./benchmarks.md) for the full methodology and the per-system numbers. Extensions are written against a Rust trait API instead of a PHP plugin system. Existing Pterodactyl installs can move over with the [migration guide](../additional/migrations/pterodactyl.md). For a feature-by-feature breakdown, see the full [Calagopus vs Pterodactyl comparison](/compare/calagopus-vs-pterodactyl).
+Calagopus is built in Rust, where Pterodactyl uses PHP. On the public settings endpoint, the one scenario every panel answers with real `200`s, Calagopus 1.2.11 serves between 162x and 583x the requests per second Pterodactyl 1.15.2 does, depending on hardware and CPU quota (November 2026). That figure measures control-plane throughput under concurrent load, not game-server tick rate or player capacity. See the [benchmarks page](./benchmarks.md) for the full methodology and the per-system numbers. Extensions are written against a Rust trait API, where Pterodactyl 2.0 extensions are PHP and React packages. Existing Pterodactyl installs can move over with the [migration guide](../additional/migrations/pterodactyl.md). For a feature-by-feature breakdown, see the full [Calagopus vs Pterodactyl comparison](/compare/calagopus-vs-pterodactyl).
 :::
 
 ::: details How is Calagopus different from Pelican?
-Pelican is a Pterodactyl fork that retains the same PHP/Laravel architecture. Calagopus is a complete rewrite in a different language stack, so the two share goals but very little code. If you're already on Pelican, see the [migration guide](../additional/migrations/pelican.md). For a side-by-side breakdown, see [Calagopus vs Pelican](/compare/calagopus-vs-pelican).
+Pelican is a Pterodactyl fork that retains the same PHP/Laravel architecture. Calagopus is a complete rewrite in a different language stack, so the two share goals and concepts, but no code. If you're already on Pelican, see the [migration guide](../additional/migrations/pelican.md). For a side-by-side breakdown, see [Calagopus vs Pelican](/compare/calagopus-vs-pelican).
 :::
 
 ::: details What can I host with Calagopus?

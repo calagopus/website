@@ -6,8 +6,9 @@ defineProps<{ value: boolean }>();
 </script>
 
 <template>
-  <span class="feature-mark" :class="value ? 'is-yes' : 'is-no'" role="img" :aria-label="value ? 'Yes' : 'No'">
+  <span class="feature-mark" :class="value ? 'is-yes' : 'is-no'">
     <FontAwesomeIcon :icon="value ? faCheck : faXmark" />
+    <span class="visually-hidden">{{ value ? 'Yes' : 'No' }}</span>
   </span>
 </template>
 

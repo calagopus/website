@@ -220,6 +220,7 @@
   --table-border-color: var(--mantine-color-gray-3);
   --table-hover-color: var(--mantine-color-gray-1);
 
+  position: relative;
   margin: 1.25rem 0;
   overflow-x: auto;
   border: 1px solid var(--mantine-color-default-border);

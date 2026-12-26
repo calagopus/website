@@ -82,7 +82,7 @@ const markLogoFailed = (section: SponsorSection): void => {
     </div>
 
     <p class="featured-more">
-      <a href="/docs/about/sponsors">See everyone who sponsors Calagopus →</a>
+      <a href="/docs/about/sponsors">See everyone who sponsors Calagopus</a>
     </p>
   </section>
 </template>

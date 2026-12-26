@@ -6,12 +6,14 @@ import { featureCategories } from '../data/features.ts';
 
 const props = defineProps<{ id: string }>();
 
+const panels = ['calagopus', 'pterodactyl', 'pelican', 'amp'] as const;
+
 const category = computed(() => featureCategories.find((c) => c.id === props.id));
 
-function icon(value: boolean | null) {
-  if (value === true) return { icon: faCheck, class: 'feature-yes' };
-  if (value === false) return { icon: faXmark, class: 'feature-no' };
-  return { icon: faMinus, class: 'feature-unknown' };
+function mark(value: boolean | null) {
+  if (value === true) return { icon: faCheck, class: 'feature-yes', label: 'Yes' };
+  if (value === false) return { icon: faXmark, class: 'feature-no', label: 'No' };
+  return { icon: faMinus, class: 'feature-unknown', label: 'Not verified' };
 }
 </script>
 
@@ -25,7 +27,7 @@ function icon(value: boolean | null) {
           <tr>
             <th class="feature-col-name">Feature</th>
             <th>Calagopus</th>
-            <th>Pterodactyl</th>
+            <th>Pterodactyl 2.0</th>
             <th>Pelican</th>
             <th>AMP</th>
           </tr>
@@ -33,17 +35,9 @@ function icon(value: boolean | null) {
         <tbody>
           <tr v-for="row in category.rows" :key="row.name">
             <td class="feature-col-name">{{ row.name }}</td>
-            <td>
-              <FontAwesomeIcon v-bind="icon(row.calagopus)" />
-            </td>
-            <td>
-              <FontAwesomeIcon v-bind="icon(row.pterodactyl)" />
-            </td>
-            <td>
-              <FontAwesomeIcon v-bind="icon(row.pelican)" />
-            </td>
-            <td>
-              <FontAwesomeIcon v-bind="icon(row.amp)" />
+            <td v-for="panel in panels" :key="panel">
+              <FontAwesomeIcon :icon="mark(row[panel]).icon" :class="mark(row[panel]).class" />
+              <span class="visually-hidden">{{ mark(row[panel]).label }}</span>
             </td>
           </tr>
         </tbody>

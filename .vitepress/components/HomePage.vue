@@ -75,7 +75,7 @@ function selectEditorFeature(index: number) {
 <template>
   <main class="landing" data-image-gallery>
     <section class="intro">
-      <h1>Calagopus - Open-Source <br />Server Control Panel</h1>
+      <h1>Calagopus - Open-Source <br />Game Server Panel</h1>
       <p>Deploy and manage apps, bots and game servers from one self-hosted dashboard.</p>
       <div class="site-actions">
         <a href="https://demo.calagopus.com">Live Demo</a>

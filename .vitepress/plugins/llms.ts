@@ -42,7 +42,7 @@ function featureTableMarkdown(id: string): string {
   if (category.rows?.length) {
     parts.push(
       [
-        '| Feature | Calagopus | Pterodactyl | Pelican | AMP |',
+        '| Feature | Calagopus | Pterodactyl 2.0 | Pelican | AMP |',
         '| --- | --- | --- | --- | --- |',
         ...category.rows.map(
           (r) =>

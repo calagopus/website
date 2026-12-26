@@ -15,7 +15,7 @@ import NavActions from '../components/NavActions.vue';
 import { AnchorHandler } from './anchors.ts';
 import { createAppearanceToggle } from './appearance.ts';
 import { setupDetailsToggle } from './details-toggle.ts';
-import { setupPageTransition, useFirstLoadFade } from './page-transition.ts';
+import { setupPageTransition } from './page-transition.ts';
 import { setupSearchClose } from './search.ts';
 import { registerWebMcpTools } from './webmcp.ts';
 import './colors.css';
@@ -35,9 +35,6 @@ export default {
       'layout-bottom': () => [h(ImageViewer), h(AnchorHandler)],
       'sidebar-nav-after': () => h(CompareSidebarLinks),
     });
-  },
-  setup() {
-    useFirstLoadFade();
   },
   enhanceApp({ app, router }) {
     enhanceAppWithTabs(app);

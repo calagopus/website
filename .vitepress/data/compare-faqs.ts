@@ -12,7 +12,11 @@ export const compareFaqs: Record<string, Faq[]> = {
     },
     {
       q: 'Does Calagopus support Blueprint extensions?',
-      a: "No. Blueprint targets Pterodactyl's PHP architecture and isn't compatible with Calagopus. Calagopus extensions are written against its own native extension API instead, which doesn't patch panel source files.",
+      a: "No. Blueprint targets Pterodactyl 1.x and isn't compatible with Calagopus, and neither are Pterodactyl 2.0 extensions. Calagopus extensions are written against its own native extension API instead.",
+    },
+    {
+      q: 'Does this comparison cover Pterodactyl 2.0?',
+      a: 'Yes. The page compares Calagopus with Pterodactyl 2.0 and notes where 1.x differs. The one exception is the benchmark, which was measured against Pterodactyl 1.15.2. The Calagopus importer reads both 1.x and 2.x databases.',
     },
     {
       q: 'Can I run both panels simultaneously during migration?',
@@ -26,11 +30,11 @@ export const compareFaqs: Record<string, Faq[]> = {
   'compare/calagopus-vs-pelican.md': [
     {
       q: 'Is Calagopus compatible with Pelican eggs?',
-      a: "Yes. Pelican inherits Pterodactyl's egg format, and Calagopus is compatible with it. Community eggs from existing repositories work in Calagopus without modification.",
+      a: 'Yes. Calagopus reads both the Pterodactyl egg format and the newer format Pelican exports, as JSON or YAML, and community eggs from existing repositories work in it.',
     },
     {
       q: 'Can I use Blueprint extensions with Calagopus?',
-      a: 'No. Blueprint only targets Pterodactyl\'s PHP/Laravel internals. Calagopus uses a native Rust extension API instead. See the <a href="/docs/panel/extensions/">extension development guide</a> for how to build extensions for Calagopus.',
+      a: 'No. Blueprint only targets Pterodactyl 1.x. Calagopus uses a native Rust extension API instead. See the <a href="/docs/panel/extensions/">extension development guide</a> for how to build extensions for Calagopus.',
     },
     {
       q: 'Does Calagopus use the same Wings as Pelican?',
@@ -42,43 +46,51 @@ export const compareFaqs: Record<string, Faq[]> = {
     },
     {
       q: 'Which panel has better performance?',
-      a: 'Calagopus, by a wide margin over PHP-based panels: the Rust backend serves between 358x and 1552x the panel API throughput of Pelican on the same hardware and CPU quota, measured on the endpoint every panel answers without rate limiting. Go-based PufferPanel is closer, and faster on some configurations. Small deployments will hardly notice; for hosting providers it means fewer CPU cores for the same load.',
+      a: 'Calagopus, by a wide margin over PHP-based panels: Calagopus 1.2.11 serves between 358x and 1552x the panel API throughput of Pelican 1.0.0-rc.4 on the same hardware and CPU quota, measured on the endpoint every panel answers without rate limiting. Go-based PufferPanel is closer, and faster on some configurations. Small deployments will hardly notice; for hosting providers it means fewer CPU cores for the same load.',
     },
   ],
   'compare/index.md': [
     {
       q: 'What is the best Pterodactyl alternative?',
-      a: 'It depends on what you want to change. Pelican keeps the PHP stack and adds plugins, OAuth and admin roles. AMP is a paid, closed-source panel with per-game integrations and native Windows support. Calagopus is a Rust rewrite that keeps the egg format and adds performance, an extension API, more database types and deeper administration. The page above maps each to the situations it fits.',
+      a: 'It depends on what you want to change. Pelican keeps the PHP stack and adds OAuth, passkeys, admin roles and webhooks. AMP is a paid, closed-source panel with per-game integrations and native Windows support. Calagopus is a Rust rewrite that keeps the egg format, runs faster than the PHP panels and adds more database types, event-driven schedules, teams and admin roles. If you only miss extensions and themes, Pterodactyl 2.0 now has both. The page above maps each to the situations it fits.',
     },
     {
       q: 'Is Pelican just Pterodactyl with a new interface?',
-      a: 'No. The Filament interface is the most visible change, but Pelican also adds a first-party plugin system, OAuth and passkey login, admin roles, webhooks and PostgreSQL or SQLite for the panel database. It keeps the PHP runtime, the Go Wings daemon and MySQL-only game-server databases.',
+      a: 'No. The Filament interface is the most visible change, but Pelican also has built-in OAuth and passkey login, admin roles, webhooks and PostgreSQL or SQLite for the panel database. It keeps the PHP runtime, a Go daemon forked from Wings and MySQL/MariaDB-only game-server databases.',
     },
     {
       q: 'Do Pterodactyl eggs work on the alternatives?',
-      a: 'Pelican and Calagopus both read the Pterodactyl egg format without modification. AMP does not use eggs; it has its own per-game templates.',
+      a: 'Pelican and Calagopus both read Pterodactyl eggs. Pelican converts them to its own format on import. AMP does not use eggs; it has its own per-game templates.',
     },
     {
       q: 'Which alternatives are free for commercial hosting?',
       a: 'Pterodactyl (MIT), Pelican (AGPL-3.0) and Calagopus (MIT) can all be used to sell hosting at no cost. AMP requires its Enterprise Edition for commercial reselling.',
     },
     {
+      q: 'Should I upgrade to Pterodactyl 2.0 or switch panels?',
+      a: 'Upgrade if what you missed was extensions, themes or an admin activity log, since 2.0 adds all three. Look at Pelican or Calagopus if you need admin roles or passkeys built in, and at Calagopus if the problem is panel performance, database types or time-only schedules. Either way, 1.x themes and addons do not carry over.',
+    },
+    {
       q: 'Can I try an alternative without losing my Pterodactyl setup?',
-      a: 'Yes. Calagopus imports users, servers, nodes and eggs from a Pterodactyl database into a fresh install, and both panels can run side by side while you move nodes one at a time. See the <a href="/docs/additional/migrations/pterodactyl">Pterodactyl migration guide</a>.',
+      a: 'Yes. Calagopus imports users, servers, nodes, eggs, subusers, schedules, databases and backup records from a Pterodactyl database into a fresh install, and both panels can run side by side while you move nodes one at a time. See the <a href="/docs/additional/migrations/pterodactyl">Pterodactyl migration guide</a>.',
     },
   ],
   'compare/pterodactyl-vs-pelican.md': [
     {
       q: 'Is Pelican a fork of Pterodactyl?',
-      a: 'Yes. Pelican started in March 2024 as a fork of the Pterodactyl panel. It rebuilt the interface with Filament and added features, but it shares the same PHP/Laravel lineage and uses the Go Wings daemon it inherited.',
+      a: 'Yes. Pelican started in March 2024 as a fork of the Pterodactyl panel. It rebuilt the interface with Filament and added features, but it shares the same PHP/Laravel lineage, and its Go daemon is a fork of Wings.',
     },
     {
       q: 'Is Pelican faster than Pterodactyl?',
-      a: 'Not in a way that shows under load. Both panels are PHP applications behind PHP-FPM, so panel throughput is similar. The performance difference between the two and a Rust panel such as Calagopus is documented on the <a href="/docs/about/benchmarks">benchmarks page</a>.',
+      a: 'No. In our November 2026 benchmarks, Pterodactyl 1.15.2 answered 2.1 to 2.7 times as many requests per second as Pelican 1.0.0-rc.4 on the same hardware. Both are PHP applications behind PHP-FPM, and the final 2.0 and 1.0 releases have not been measured yet. The numbers, including Calagopus, are on the <a href="/docs/about/benchmarks">benchmarks page</a>.',
     },
     {
       q: 'Do Blueprint extensions work on Pelican?',
-      a: 'No. Blueprint patches Pterodactyl source files and is not compatible with Pelican. Pelican has its own first-party plugin system, so extensions have to be rebuilt for it.',
+      a: 'No. Blueprint patches Pterodactyl 1.x source files and is not compatible with Pelican or with Pterodactyl 2.0. Both have their own first-party extension system, so extensions have to be rebuilt.',
+    },
+    {
+      q: 'Can I move from Pterodactyl 2.0 to Pelican?',
+      a: "Pelican's migration guide covers Pterodactyl 1.11.4 or newer and does not mention 2.x, so ask the Pelican team before you try it. From 1.x the move is documented and runs in place.",
     },
     {
       q: 'What does the license change from MIT to AGPL-3.0 mean?',
@@ -104,7 +116,7 @@ export const compareFaqs: Record<string, Faq[]> = {
     },
     {
       q: 'Does Calagopus have a commercial support option?',
-      a: 'Calagopus is community-supported. The <a href="https://discord.gg/uSM8tvTxBV" target="_blank" rel="noreferrer">Discord server</a> is active, and issues can be filed on <a href="https://github.com/calagopus" target="_blank" rel="noreferrer">GitHub</a>. If you need guaranteed SLAs or dedicated support contracts, AMP or a managed hosting solution may be a better fit.',
+      a: 'Calagopus is community-supported. The <a href="https://discord.gg/uSM8tvTxBV" target="_blank" rel="noreferrer">Discord server</a> is active, and issues can be filed on <a href="https://github.com/calagopus" target="_blank" rel="noreferrer">GitHub</a>. If you need paid support, AMP Advanced or Enterprise or a managed hosting provider may be a better fit.',
     },
   ],
 };
