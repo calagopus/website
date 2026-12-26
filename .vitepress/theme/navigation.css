@@ -32,7 +32,7 @@
   font-weight: 700;
 }
 
-html:not(.dark) :is(.VPNavBarTitle .logo, .docs-strip img, .home-footer img) {
+html:not(.dark) .home-footer img {
   filter: brightness(0.35);
 }
 
